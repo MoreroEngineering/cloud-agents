@@ -1,14 +1,7 @@
-A siphon is already running and emptying an open upper tank into an open lower tank. Both tanks are open to the air. The pipe is 50.0 mm in diameter, stays full of water, and has no friction loss and no minor losses.
+A stepped steel shaft sits in two bearings. Call the gear seat $\text{G}$ and the pulley seat $\text{P}$. The shaft stays linear elastic, and the bearings do not move.
 
-Use one elevation datum for every height below.
+In the first test a downward load of $400\ \text{N}$ is put at $\text{G}$ only. Seat $\text{G}$ moves down $0.200\ \text{mm}$ and seat $\text{P}$ moves down $0.120\ \text{mm}$. That load is then removed.
 
-- Upper tank free surface: 3.20 m
-- Highest point of the pipe (the crest): 12.60 m
-- Lower tank free surface: 1.70 m
-- Pipe exit, which sits under the lower tank free surface: 0.850 m
+In the second test a downward load of $650\ \text{N}$ is put at $\text{P}$ only. Find the downward movement of seat $\text{G}$ in this second test, in $\text{mm}$.
 
-Water density is 998 kg/m^3. Air pressure is 101.3 kPa. Water vapor pressure is 2.34 kPa. Take g = 9.81 m/s^2.
-
-Find the volume flow rate through the siphon in litres per second.
-
-Give the answer as a number with three significant figures. Do not include units.
+The answer should be expressed in $\text{mm}$. Report your final answer as a 3 significant figure number without units. Any intermediate calculations should be carried out to 6 significant figures. All unstated fundamental physical constants should be used to 4 significant figures.
