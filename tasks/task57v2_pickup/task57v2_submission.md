@@ -14,7 +14,9 @@ $$
 
 That gives $T = 945.712\ \text{K}$, so the drop is $50.2879\ \text{K}$, which is $50.3\ \text{K}$ to 3 significant figures. The dilute form $R T_m^2 (1-x)/\Delta H_{\text{fus}}$ gives $46.0\ \text{K}$, a different number. So $50.3\ \text{K}$ is the exact ideal-solution result for the prompt as written.
 
-Temkin mixing of the ions would set $a = 0.750^2 = 0.5625$ and give a drop of $95.7\ \text{K}$. The prompt never says the melt is ionic and never names Temkin. The earlier draft that keyed $95.7$ and treated $50.3$ as the trap is not judge-safe. If platform block 1 returned $50.3$, that block used the stated ideal-solution model and solved the problem.
+Temkin mixing of the ions would set $a = 0.750^2 = 0.5625$ and give a drop of $95.7\ \text{K}$. The prompt never says the melt is ionic and never names Temkin. The earlier draft that keyed $95.7$ and treated $50.3$ as the trap is not judge-safe.
+
+Platform result, 2026-12-24: blocks 1 and 2 both returned $50.3$. Both blocks used the stated ideal-solution model and solved the problem. The carbonate prompt is dead. Block 3 was not reported.
 
 The sealed argon cell stays out as well. Its golden uses $c_p/c_v = 5/3$, and the prompt does not give that ratio.
 
