@@ -1,0 +1,3 @@
+The picture shows a calibration fixture. A thin circular source sits on a backing plate, and a small detector P faces it. The activity is spread uniformly over the active disk. The detector face lies on the axis of the disk. The source emits particles isotropically. The space between the source and the detector is empty, so there is no attenuation and no scatter. The source activity is $3.60\ \text{GBq}$. What is the particle fluence rate at P?
+
+The answer should be expressed in $10^{11}\ \text{m}^{-2}\ \text{s}^{-1}$. Report your final answer as a 3 significant figure number without units. Any intermediate calculations should be carried out to 6 significant figures. All unstated fundamental physical constants should be used to 4 significant figures.
