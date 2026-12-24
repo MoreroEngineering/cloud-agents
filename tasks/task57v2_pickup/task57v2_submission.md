@@ -1,125 +1,148 @@
-# Task 57 v2 submission package
+# Task 57 v2 submission
 
-Lane: text, fluids, thermodynamics, chemical engineering. Slot 57a1e.
+## Why the catalyst plate was replaced
 
-## Molten-carbonate check
+I read the Hurricane memory at `/cursor/stores/bot/hurricane-memory/`, including the error type registry and the form rules.
 
-The Dec 24 carbonate prompt asked how far below $996\ \text{K}$ solid first appears in a $75.0\ \text{mol}\%$ $\text{Li}_2\text{CO}_3$ / $25.0\ \text{mol}\%$ $\text{K}_2\text{CO}_3$ melt. Pure $\text{Li}_2\text{CO}_3$ melts at $996\ \text{K}$, the enthalpy of fusion is $44.8\ \text{kJ/mol}$, the solid is pure $\text{Li}_2\text{CO}_3$, and the melt is an ideal solution.
+The catalyst plate prompt, answer $0.896$, trap $1.00$, does not pass that audit.
 
-Schröder-van Laar with activity equal to the formula mole fraction:
+The main trap leaves out the gas film. The film coefficient is named in the prompt. That is the used "missed real effect" family: a stated correction is dropped and the answer moves. The second trap puts the first-order slab formula on zero-order kinetics. That is the used "textbook formula used without its condition" family.
 
-$$
-\ln 0.750 = -\frac{44800}{8.314}\left(\frac{1}{T} - \frac{1}{996}\right).
-$$
+The package also broke form rules. The closing paragraph was not the four required sentences. The golden was not in Step N form. The distractor $1.00$ is outside the decade of $0.896$ and does not have the same number of decimal places.
 
-That gives $T = 945.712\ \text{K}$, so the drop is $50.2879\ \text{K}$, which is $50.3\ \text{K}$ to 3 significant figures. The dilute form $R T_m^2 (1-x)/\Delta H_{\text{fus}}$ gives $46.0\ \text{K}$, a different number. So $50.3\ \text{K}$ is the exact ideal-solution result for the prompt as written.
+So I replaced the task. The new prompt is below.
 
-Temkin mixing of the ions would set $a = 0.750^2 = 0.5625$ and give a drop of $95.7\ \text{K}$. The prompt never says the melt is ionic and never names Temkin. The earlier draft that keyed $95.7$ and treated $50.3$ as the trap is not judge-safe.
-
-Platform result, 2026-12-24: blocks 1, 2 and 3 all returned $50.3$. All three blocks used the stated ideal-solution model and solved the problem. The carbonate prompt is dead, 0 of 3 failed.
-
-The sealed argon cell stays out as well. Its golden uses $c_p/c_v = 5/3$, and the prompt does not give that ratio.
-
-The first catalyst draft gave the face concentration and asked only for the zero-order depth. That is one square root. This version hides the face concentration behind a gas film, and the film is what creates the dead core.
+The carbonate check from the earlier pickup still stands. All three platform blocks returned $50.3\ \text{K}$, which is the ideal-solution liquidus drop. That prompt is dead.
 
 ## Subdomain
 
-Chemical reaction engineering (catalysis).
+Fluid mechanics.
 
 ## Prompt
 
 ```
-A flat porous catalyst plate is $4.00\ \text{mm}$ thick. The edges are sealed. Both faces sit in a gas whose bulk reactant concentration is $20.0\ \text{mol/m}^3$. Reactant reaches each face through a gas film with mass-transfer coefficient $2.00 \times 10^{-3}\ \text{m/s}$. Inside the pores the reactant moves only by diffusion, with effective diffusivity $1.00 \times 10^{-6}\ \text{m}^2/\text{s}$. The plate is isothermal and the pores are at steady state.
+Two straight horizontal pipes are joined end to end. The first pipe has an inside diameter of $40.0\ \text{mm}$ and a length of $10.0\ \text{m}$. The second pipe has an inside diameter of $20.0\ \text{mm}$ and a length of $5.00\ \text{m}$. The same oil flows steadily through both pipes. The flow is laminar and fully developed in each pipe. The oil is Newtonian and incompressible. The pressure at the inlet of the first pipe is $60.0\ \text{kPa}$ above the pressure at the outlet of the second pipe. Entrance and exit losses are negligible. What is the shear stress at the wall of the second pipe?
 
-Wherever the reactant concentration is above zero, the reaction rate is $8.00\ \text{mol}$ per cubic metre of plate per second. Where the concentration has fallen to zero, the rate is zero.
-
-The effectiveness factor is the actual rate of reaction in the plate divided by the rate the same plate would have if the reactant concentration were $20.0\ \text{mol/m}^3$ everywhere in the pores. What is the effectiveness factor?
-
-The answer is a dimensionless number. Report your final answer as a 3 significant figure number without units. Any intermediate calculations should be carried out to 6 significant figures. All unstated fundamental physical constants should be used to 4 significant figures.
+The answer should be expressed in $\text{Pa}$. Report your final answer as a 3 significant figure number without units. Any intermediate calculations should be carried out to 6 significant figures. All unstated fundamental physical constants should be used to 4 significant figures.
 ```
 
-Answer type: Decimal. Final answer: $0.896$.
+Answer type: Decimal. Final answer: $53.3$.
 
 ## Golden solution
 
-See `task57v2_solution.md`. Short form:
+```
+Step 1: I convert the first diameter to metres. $D_A = 0.0400\ \text{m}$.
 
-1. Half thickness $L = 2.00000 \times 10^{-3}\ \text{m}$.
-2. With no film the plate would stay fully penetrated, and the effectiveness would be $1$.
-3. With the film, a full-penetration guess puts the face at $12.0000\ \text{mol/m}^3$ and the midplane at $-4.00000\ \text{mol/m}^3$. That guess fails.
-4. Dead-core balance: $k_g (C_b - C_s) = \sqrt{2 D k_0 C_s}$.
-5. $C_s = 12.8348\ \text{mol/m}^3$, $\delta = 1.79128 \times 10^{-3}\ \text{m}$.
-6. $\eta = \delta / L = 0.895640$, which is $0.896$.
+Step 2: I convert the second diameter to metres. $D_B = 0.0200\ \text{m}$.
+
+Step 3: I convert the pressure drop to pascals. $\Delta P = 60000.0\ \text{Pa}$.
+
+Step 4: The flow is laminar, Newtonian, steady and fully developed, so the pressure drop on a pipe is proportional to $\frac{L}{D^4}$. The viscosity and the flow rate are the same in both pipes, so they cancel in the ratio.
+
+Step 5: The fourth power of the first diameter is $D_A^4 = (0.0400)^4 = 2.56000 \times 10^{-6}\ \text{m}^4$.
+
+Step 6: The fourth power of the second diameter is $D_B^4 = (0.0200)^4 = 1.60000 \times 10^{-7}\ \text{m}^4$.
+
+Step 7: For the first pipe, $\frac{L_A}{D_A^4} = \frac{10.0}{2.56000 \times 10^{-6}} = 3.90625 \times 10^{6}\ \text{m}^{-3}$.
+
+Step 8: For the second pipe, $\frac{L_B}{D_B^4} = \frac{5.00}{1.60000 \times 10^{-7}} = 3.12500 \times 10^{7}\ \text{m}^{-3}$.
+
+Step 9: The ratio of the two pressure drops is $\frac{\Delta P_A}{\Delta P_B} = \frac{3.90625 \times 10^{6}}{3.12500 \times 10^{7}} = 0.125000$.
+
+Step 10: The two drops add up to the given total, so $\Delta P_B = \frac{60000.0}{1.12500} = 53333.3\ \text{Pa}$.
+
+Step 11: In fully developed pipe flow the wall shear follows from a force balance on the oil in the pipe. It does not need the viscosity. For the second pipe, $\tau_B = \frac{\Delta P_B D_B}{4 L_B}$.
+
+Step 12: I put in the numbers from the displayed drop: $\tau_B = \frac{53333.3 \times 0.0200}{4 \times 5.00} = 53.3333\ \text{Pa}$.
+
+Step 13: To $3$ significant figures the wall shear stress is $53.3\ \text{Pa}$.
+
+Final Answer: $53.3$
+```
+
+Final Answer field: `$53.3$`
 
 ## Trap answer
 
-$1.00$.
+$30.0$.
 
-Zero-order kinetics keep the rate constant while any reactant remains. With no film, the midplane stays at $4.00\ \text{mol/m}^3$, the whole plate reacts, and the effectiveness is $1$. The film lowers the face concentration far enough for the reactant to run out inside the plate. The active depth is then $1.79\ \text{mm}$, not $2.00\ \text{mm}$, and the effectiveness falls to $0.896$.
-
-A second trap is the first-order slab formula. Linearising the rate at the bulk concentration gives $0.674$ with no film, or $0.531$ with the film Biot number. Both use the wrong kinetics.
+The total drop is split equally between the two pipes, $30.0\ \text{kPa}$ each. The second pipe then has wall shear $30.0\ \text{Pa}$. The laminar drop is not equal. It follows $L/D^4$, so the second pipe takes $53.3333\ \text{kPa}$ and the wall shear is $53.3\ \text{Pa}$.
 
 ## Distractors
 
-$1.00$, $0.674$, $0.531$, $0.866$, $0.791$.
+```
+$20.0$
+$30.0$
+$40.0$
+$48.0$
+$60.0$
+```
 
-- $1.00$: film ignored, or full penetration kept after the film drop (the trap).
-- $0.674$: first-order slab, face taken at the bulk concentration.
-- $0.531$: first-order slab with the given film coefficient.
-- $0.866$: dead-core depth from the inconsistent face value $12.0\ \text{mol/m}^3$.
-- $0.791$: the earlier draft, face fixed at $10.0\ \text{mol/m}^3$ and no film.
+- $20.0$: the drop is split by length alone, so the second pipe takes $20.0\ \text{kPa}$.
+- $30.0$: the drop is split equally. This is the trap.
+- $40.0$: the drop is split by $L/D^2$ instead of $L/D^4$.
+- $48.0$: the drop is split by $L/D^3$ instead of $L/D^4$.
+- $60.0$: the whole $60.0\ \text{kPa}$ is put on the second pipe.
+
+Each value has one decimal place, sits between $10.0$ and $99.9$, and is more than 2 percent from $53.3$ and from the other distractors.
 
 ## Error type
 
-New type: a gas film ignored on a zero-order catalyst, so a dead core created by the film is missed.
+Conceptual or reasoning error.
 
-The model sees zero-order kinetics, checks the bulk concentration, finds the plate fully penetrated, and returns $1$. The stated film coefficient drops the face concentration. The full-penetration profile then asks for a negative midplane concentration, so the core is dead and the effectiveness is $0.896$.
+The mistake is implicit data inference. The prompt does not give the viscosity or the flow rate. A solver that treats those as missing data stops, or guesses them. They are not needed. The laminar drops split in the ratio $L/D^4$, and the wall shear then follows from the force balance on the second pipe.
 
-No material constant is missing. Bulk concentration, film coefficient, diffusivity, rate, and thickness are all given. The effectiveness factor is defined in the prompt.
+Kinship, said plainly: Task 57 v1 used a cousin of this family, a describing word that carried a radiation condition. This prompt does not use a describing word, and it does not use mirror walls. The missing-looking data are the viscosity and the flow rate, and the stated laminar series closes both.
 
-This is not core saturation timing and not a stability problem.
+This is not a missed real effect, not a formula used outside its condition, not core saturation, and not a stability problem.
 
 ## Fairness check
 
 - Every number the golden uses is in the prompt.
-- The kinetics are stated, including the cutoff at zero concentration.
-- The film coefficient is stated, so the face concentration is determined.
-- Isothermal and steady state are stated.
-- The asked quantity is defined against the bulk concentration.
-- The answer is unique: the full-penetration guess is inconsistent, and the dead-core balance has one positive root.
-- Hand solution is a quadratic and a square root.
-- `verify_task57v2.py` matches the golden, and a bisection on the same flux balance gives the same face concentration.
+- Laminar, Newtonian, steady, fully developed, horizontal flow is stated, so the $L/D^4$ split is the right one.
+- Entrance and exit losses are stated as negligible.
+- The pipes are horizontal, so the golden does not use $g$.
+- The wall shear does not need the viscosity.
+- The answer is unique.
+- A person can do it by hand with a calculator.
+- `verify_task57v2.py` checks the displayed golden lines and the five distractors.
 
 ## Why this does not repeat the registry
 
-The cloud-agents repo has no Hurricane registry file. The synced practice notes and `picture_claims.md` were checked instead.
+I checked the new prompt against every type listed in `hurricane-error-type-registry.md`.
 
-Used or banned types kept off this prompt:
+Kept off:
 
-- mirror walls and specular radiation (Task 57 v1)
-- continuum transport used in free-molecular flow
-- sealed-cell conduction with the constant-pressure diffusivity
-- ionic activity counted as a formula mole fraction, including the carbonate Temkin draft
-- salt dissociation in a centrifuge
-- square-entry rotational gap flow
-- ion migration, skin depth, plating
-- shell-edge bending and end restraint
-- a part that the solver's own result switches on
-- fibre layer treated as a continuous sheet
-- missed effect, added mass, cycle pairing
-- core saturation timing
-- stability family
-
-The old Task 57 note about diffusion-limited pellets gave effectiveness factors in the prompt and asked for a yield. This prompt gives no effectiveness factor.
+- picture reads, counting, sampled records
+- stability family and core saturation timing
+- missed real effect, including friction heating
+- rainflow and cycle pairing
+- stroke-start value held for the whole stroke
+- added mass and co-moving fluid
+- fibre or thread layer treated as a sheet
+- tension field in a thin film
+- lumped model for a fast event
+- mirror walls
+- ion migration
+- overlap joints and shear lag
+- shell edge bending
+- welded joints as pins
+- default layout
+- photon-assisted tunnelling
+- body diode and other threshold parts
+- hydrogen isotopes sharing sites in a metal
+- carbonate Temkin activity
+- sealed-cell $c_p/c_v$
+- catalyst effectiveness and pore diffusion
 
 ## QC answers, if a judge asks
 
-If asked why the effectiveness is not 1:
+If asked why viscosity is not given:
 ```
-Zero-order kinetics give an effectiveness of 1 only while the reactant stays above zero everywhere. The film balance and the pore balance have to hold together. The full-penetration guess puts the face at 12.0 mol/m3, and the internal drop is 16.0 mol/m3, so the midplane would be negative. The reactant runs out inside the plate, and the effectiveness is 0.896.
+The viscosity cancels. Both pipes carry the same laminar flow, so the pressure drops split as $L/D^4$. The wall shear on the second pipe is then $\Delta P_B D_B / (4 L_B)$, which is a force balance and does not use the viscosity.
 ```
 
-If asked why the first-order formula is wrong:
+If asked why the drops are not equal:
 ```
-The prompt says the rate is 8.00 mol per cubic metre per second wherever the concentration is above zero, and zero where the concentration is zero. That is zero-order kinetics with a cutoff. The first-order slab formula assumes the rate is proportional to concentration, which this plate does not do.
+The pipes have different diameters and lengths. In laminar flow the narrower pipe takes most of the drop. Here the second pipe takes $53.3333\ \text{kPa}$ of the $60.0\ \text{kPa}$, not half.
 ```
