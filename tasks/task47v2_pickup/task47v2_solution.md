@@ -1,38 +1,31 @@
 # Golden solution
 
-Step 1: From the picture the active disk has a diameter of $40.0\ \text{mm}$, so its radius is $R = 20.0\ \text{mm} = 0.0200000\ \text{m}$. The detector face sits $20.0\ \text{mm}$ from the disk face, so the axial distance is $d = 0.0200000\ \text{m}$.
+Step 1: The outer-face view gives the narrow opening diameter as $16.0\ \text{mm}$, so the narrow radius is $r = 8.00000\ \text{mm} = 0.00800000\ \text{m}$.
 
-Step 2: The activity is $A = 3.60\ \text{GBq} = 3.60000 \times 10^{9}\ \text{Bq}$. Spread uniformly over the disk, the activity per unit area is
-$$\sigma = \frac{A}{\pi R^{2}} = \frac{3.60000 \times 10^{9}}{\pi \times (0.0200000)^{2}} = 2.86479 \times 10^{12}\ \text{m}^{-2}\ \text{s}^{-1}.$$
+Step 2: The section gives the shield thickness as $400.0\ \text{mm}$, so the distance from the source to the outer face is $L = 0.400000\ \text{m}$.
 
-Step 3: The disk radius equals the standoff, so a point-source model does not hold. Each surface element is at its own distance from P. Take a ring of radius $\rho$ and width $d\rho$. Its activity is $\sigma \cdot 2\pi\rho\, d\rho$, and every point on the ring is at distance $\sqrt{d^{2}+\rho^{2}}$ from P.
+Step 3: The wide bore diameter is $40.0\ \text{mm}$, so its radius is $20.0000\ \text{mm}$.
 
-Step 4: With isotropic emission and no attenuation, the fluence rate at P is
-$$\phi = \int_{0}^{R} \frac{\sigma \cdot 2\pi\rho\, d\rho}{4\pi (d^{2}+\rho^{2})} = \frac{\sigma}{2} \int_{0}^{R} \frac{\rho\, d\rho}{d^{2}+\rho^{2}}.$$
+Step 4: The step is $250.0\ \text{mm}$ from the inner face.
 
-Step 5: The integral is $\frac{1}{2}\ln(d^{2}+R^{2}) - \frac{1}{2}\ln(d^{2})$, so
-$$\phi = \frac{\sigma}{4} \ln\left(1+\frac{R^{2}}{d^{2}}\right).$$
+Step 5: A ray from the source to the rim of the outer opening is $5.00000\ \text{mm}$ off the axis at the step.
 
-Step 6: Here $R/d = 1.00000$, so
-$$\phi = \frac{2.86479 \times 10^{12}}{4} \ln(2) = 7.16197 \times 10^{11} \times 0.693147 = 4.96430 \times 10^{11}\ \text{m}^{-2}\ \text{s}^{-1}.$$
+Step 6: That offset is inside the $8.00000\ \text{mm}$ narrow radius, so the outer rim sets the limiting angle.
 
-Step 7: In the requested unit that is $4.96430$. To 3 significant figures the answer is $4.96$.
+Step 7: The half-angle obeys $\frac{r}{L} = \frac{0.00800000}{0.400000} = 0.0200000$.
 
-A direct midpoint sum of the same ring integral, with $200000$ rings, gives $4.96430 \times 10^{11}\ \text{m}^{-2}\ \text{s}^{-1}$ as well.
+Step 8: So $\alpha = \arctan(0.0200000) = 0.0199973\ \text{rad}$.
 
-Final Answer: $4.96$
+Step 9: Half of that angle is $\frac{\alpha}{2} = 0.00999865\ \text{rad}$.
 
-# Python verification
+Step 10: Then $\sin\left(\frac{\alpha}{2}\right) = 0.00999848$.
 
-```python
-import math
+Step 11: The share of isotropic emissions that enter the cone is $\sin^{2}\left(\frac{\alpha}{2}\right) = 9.99696 \times 10^{-5}$.
 
-A = 3.60e9
-R = 0.0200
-d = 0.0200
-sigma = A / (math.pi * R * R)
-phi = (sigma / 4.0) * math.log(1.0 + (R / d) ** 2)
-print(sigma, phi, phi / 1e11)
-```
+Step 12: The activity is $A = 1.60\ \text{GBq} = 1.60000 \times 10^{9}\ \text{s}^{-1}$.
 
-The printed fluence rate is $4.96430 \times 10^{11}\ \text{m}^{-2}\ \text{s}^{-1}$.
+Step 13: The exit rate is $1.60000 \times 10^{9} \times 9.99696 \times 10^{-5} = 1.59951 \times 10^{5}\ \text{s}^{-1}$.
+
+Step 14: In the requested unit that is $1.59951$. To 3 significant figures the answer is $1.60$.
+
+Final Answer: $1.60$

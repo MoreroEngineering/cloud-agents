@@ -1,16 +1,16 @@
-# Task 47 slot (v2 pickup), picture task: fluence rate on the axis of a disk source
+# Task 47 slot (v2 pickup), picture task: particles leaving a stepped hole in a concrete shield
 
 Picture: `task47v2_diagram.png` (made by `make_diagram.py`). Check script: `verify_task47v2.py`.
 
 ## Subdomain
 
-Nuclear Engineering, radiation sources and fluence. If the form list has no nuclear entry, use Mechanical Engineering.
+Nuclear Engineering. The answer is a particle leak rate through a shield hole.
 
 ## Prompt
 
-The picture shows a calibration fixture. A thin circular source sits on a backing plate, and a small detector P faces it. The activity is spread uniformly over the active disk. The detector face lies on the axis of the disk. The source emits particles isotropically. The space between the source and the detector is empty, so there is no attenuation and no scatter. The source activity is $3.60\ \text{GBq}$. What is the particle fluence rate at P?
+The picture shows a concrete shield with a stepped hole. A point source sits on the axis at the inner face. Its activity is $1.60\ \text{GBq}$. The source emits particles isotropically. Concrete absorbs every particle that reaches it. There is no scatter, and the hole is empty. How many particles leave the shield each second through the opening on the outer face?
 
-The answer should be expressed in $10^{11}\ \text{m}^{-2}\ \text{s}^{-1}$. Report your final answer as a 3 significant figure number without units. Any intermediate calculations should be carried out to 6 significant figures. All unstated fundamental physical constants should be used to 4 significant figures.
+The answer should be expressed in $10^{5}\ \text{s}^{-1}$. Report your final answer as a 3 significant figure number without units. Any intermediate calculations should be carried out to 6 significant figures. All unstated fundamental physical constants should be used to 4 significant figures.
 
 ## Answer type
 
@@ -19,84 +19,107 @@ Decimal.
 ## Final Answer field
 
 ```
-$4.96$
+$1.60$
 ```
 
 ## Image description
 
-The picture has two views of a calibration fixture, with a title at the top and a note that dimensions are in mm.
+The picture has two views of a concrete shield. A note says that the dimensions are in $\text{mm}$.
 
-The left view is a front view. A hatched circular disk sits inside a thin outer ring. Crossed centre lines mark the middle of the disk. A label under the disk reads "Active disk". A horizontal dimension under that label gives the disk diameter as $40.0$.
+The left view shows the outer face. The face is square. A circular opening sits at the centre of that face. Crossed centre lines mark the middle of the opening. The label under the face reads $\text{Narrow opening}$. A horizontal dimension under that label gives the opening diameter as $16.0$.
 
-The right view is a side view. On the left of this view a vertical backing plate carries the active disk on its right face. The disk is drawn as a thin hatched strip. A dashed centre line runs to the right from the middle of the disk. A small rectangular detector sits on that centre line, and a dot marks the detector face that looks toward the disk. The detector is labelled "Detector P". A horizontal dimension under the gap gives the distance from the disk face to the detector face as $20.0$. A vertical dimension to the right of the detector gives the disk diameter as $40.0$. A note under the side view says that the detector face lies on the disk axis and that the active layer is the hatched disk.
+The right view is a section through the shield. The inner face is on the left of this view, and the outer face is on the right. A centre line runs along the axis from the inner face to past the outer face. A black dot sits on the inner face, on that centre line. The label next to the dot reads $\text{Source}$.
+
+The hole through the shield has two bores. From the inner face, a wide bore runs inward to a step. The label in the concrete above that bore reads $\text{Wide bore}$. A vertical dimension to the left of the inner face gives the wide bore diameter as $40.0$. The extension lines of that dimension meet the top and bottom of the wide bore at the inner face.
+
+At the step, the hole becomes narrower. From the step to the outer face, a narrow bore continues. The label in the concrete above that bore reads $\text{Narrow bore}$. The narrow bore opens on the outer face. The outer-face view is the view of that same opening.
+
+A horizontal dimension under the section gives the distance from the inner face to the step as $250.0$. A second horizontal dimension under that one gives the distance from the inner face to the outer face as $400.0$.
+
+The concrete fills the shield above the wide bore, below the wide bore, above the narrow bore, and below the narrow bore. The source dot lies on the axis, in the plane of the inner face. The wide bore is open from the inner face to the step. The narrow bore is open from the step to the outer face. The step is the flat face where the wide bore ends and the narrow bore begins. The axis passes through the centre of both bores and through the centre of the opening on the outer face.
 
 ## Golden solution
 
-Step 1: From the picture the active disk has a diameter of $40.0\ \text{mm}$, so its radius is $R = 20.0\ \text{mm} = 0.0200000\ \text{m}$. The detector face sits $20.0\ \text{mm}$ from the disk face, so the axial distance is $d = 0.0200000\ \text{m}$.
+Step 1: The outer-face view gives the narrow opening diameter as $16.0\ \text{mm}$, so the narrow radius is $r = 8.00000\ \text{mm} = 0.00800000\ \text{m}$.
 
-Step 2: The activity is $A = 3.60\ \text{GBq} = 3.60000 \times 10^{9}\ \text{Bq}$. Spread uniformly over the disk, the activity per unit area is
-$$\sigma = \frac{A}{\pi R^{2}} = \frac{3.60000 \times 10^{9}}{\pi \times (0.0200000)^{2}} = 2.86479 \times 10^{12}\ \text{m}^{-2}\ \text{s}^{-1}.$$
+Step 2: The section gives the shield thickness as $400.0\ \text{mm}$, so the distance from the source to the outer face is $L = 0.400000\ \text{m}$.
 
-Step 3: The disk radius equals the standoff, so a point-source model does not hold. Each surface element is at its own distance from P. Take a ring of radius $\rho$ and width $d\rho$. Its activity is $\sigma \cdot 2\pi\rho\, d\rho$, and every point on the ring is at distance $\sqrt{d^{2}+\rho^{2}}$ from P.
+Step 3: The wide bore diameter is $40.0\ \text{mm}$, so its radius is $20.0000\ \text{mm}$.
 
-Step 4: With isotropic emission and no attenuation, the fluence rate at P is
-$$\phi = \int_{0}^{R} \frac{\sigma \cdot 2\pi\rho\, d\rho}{4\pi (d^{2}+\rho^{2})} = \frac{\sigma}{2} \int_{0}^{R} \frac{\rho\, d\rho}{d^{2}+\rho^{2}}.$$
+Step 4: The step is $250.0\ \text{mm}$ from the inner face.
 
-Step 5: The integral is $\frac{1}{2}\ln(d^{2}+R^{2}) - \frac{1}{2}\ln(d^{2})$, so
-$$\phi = \frac{\sigma}{4} \ln\left(1+\frac{R^{2}}{d^{2}}\right).$$
+Step 5: A ray from the source to the rim of the outer opening is $5.00000\ \text{mm}$ off the axis at the step.
 
-Step 6: Here $R/d = 1.00000$, so
-$$\phi = \frac{2.86479 \times 10^{12}}{4} \ln(2) = 7.16197 \times 10^{11} \times 0.693147 = 4.96430 \times 10^{11}\ \text{m}^{-2}\ \text{s}^{-1}.$$
+Step 6: That offset is inside the $8.00000\ \text{mm}$ narrow radius, so the outer rim sets the limiting angle.
 
-Step 7: In the requested unit that is $4.96430$. To 3 significant figures the answer is $4.96$.
+Step 7: The half-angle obeys $\frac{r}{L} = \frac{0.00800000}{0.400000} = 0.0200000$.
 
-Final Answer: $4.96$
+Step 8: So $\alpha = \arctan(0.0200000) = 0.0199973\ \text{rad}$.
+
+Step 9: Half of that angle is $\frac{\alpha}{2} = 0.00999865\ \text{rad}$.
+
+Step 10: Then $\sin\left(\frac{\alpha}{2}\right) = 0.00999848$.
+
+Step 11: The share of isotropic emissions that enter the cone is $\sin^{2}\left(\frac{\alpha}{2}\right) = 9.99696 \times 10^{-5}$.
+
+Step 12: The activity is $A = 1.60\ \text{GBq} = 1.60000 \times 10^{9}\ \text{s}^{-1}$.
+
+Step 13: The exit rate is $1.60000 \times 10^{9} \times 9.99696 \times 10^{-5} = 1.59951 \times 10^{5}\ \text{s}^{-1}$.
+
+Step 14: In the requested unit that is $1.59951$. To 3 significant figures the answer is $1.60$.
+
+Final Answer: $1.60$
 
 ## Distractors
 
 ```
-$7.16$
-$9.93$
-$2.88$
-$1.79$
-$3.58$
+$3.20$
+$4.09$
+$4.99$
+$6.39$
+$9.98$
 ```
 
-- $7.16$: treats the whole activity as a point source at the disk centre and uses $A/(4\pi d^{2})$.
-- $9.93$: uses $\frac{\sigma}{2}\ln(1+R^{2}/d^{2})$ and drops the factor $1/2$ from the ring integral.
-- $2.88$: reads the $40.0\ \text{mm}$ diameter as a radius.
-- $1.79$: puts the point source at the far rim, with distance $d+R$.
-- $3.58$: takes half of the point-source value.
+- $3.20$: uses $1 - \cos\alpha$ and drops the factor $\frac{1}{2}$.
+- $4.09$: sets the limiting angle at the step, with length $250.0\ \text{mm}$ and the narrow radius.
+- $4.99$: takes half of the wide-bore rate.
+- $6.39$: uses the $16.0\ \text{mm}$ diameter as the radius.
+- $9.98$: uses the $40.0\ \text{mm}$ wide bore over the full $400.0\ \text{mm}$ thickness.
 
 ## Trap answer
 
-$7.16$
+$9.98$
 
 ## Error type
 
-Implicitly broken approximation: the point-source inverse-square formula is used where the disk radius equals the standoff.
+Reasoning error (image read correctly).
 
 ## Failure justification (draft until a platform block is picked)
 
-The mistake is in the step that turns activity into fluence rate. The response reads the $40.0\ \text{mm}$ disk and the $20.0\ \text{mm}$ gap, then writes $\phi = A/(4\pi d^{2})$ and reports $7.16$.
+The mistake is in the step that picks the opening. The response reads the $40.0\ \text{mm}$ wide bore and the $400.0\ \text{mm}$ thickness, then uses that wide cone and reports $9.98$.
 
-That formula holds when every bit of activity sits at one distance from P. Here the activity is spread over a disk whose radius equals the standoff. A ring near the rim is farther from P than the centre, so it contributes less than the point-source formula assigns to it.
+That rate counts every ray that clears the wide bore. The picture shows a step, and past the step the hole is only $16.0\ \text{mm}$ across.
 
-The integral over the disk gives $4.96$ in the requested unit. The point-source value is $44\%$ high.
+A ray that clears the wide bore can still hit the step or the narrow wall. Only rays inside the narrow outer rim leave the shield.
+
+The exit rate from the narrow cone is $1.60$ in the requested unit. The wide-bore value is more than six times that rate.
 
 ## Fairness check
 
-The prompt states uniform activity, isotropic emission, an empty gap, and a detector on the axis. The picture gives both lengths needed for the disk integral. A reader who uses the point-source formula is applying a model whose geometric condition fails on the drawing. A reader who integrates the disk reaches $4.96$ by hand. The two values differ by $44\%$, so the 3 significant figure answers cannot be confused.
+The prompt states a point source, isotropic emission, no scatter, and absorption in the concrete. The picture gives both bore diameters, the step position, and the shield thickness. A reader who uses the wide bore is using an opening that the drawing shows is not the exit. A reader who checks the step and uses the narrow rim reaches $1.60$ by hand. The two values differ by far more than $2\%$.
 
-The figure is a plain two-view fixture drawing. Labels are large, dimensions are written as numbers, and nothing has to be counted or measured off the page.
+The figure is a plain face view and a plain section. Labels are large, and every length needed for the solve is written as a number.
 
 ## Why this does not repeat the registry
 
-The live Task 47 slot already used rotor growth and a lumped lightning model. Those types are dead. The v3 writer list also keeps off transmission-line models, target burn-up, thin versus thick walls, saturation, and stability. This item is a disk-source fluence integral. It is not a wave or travel-time model, not burn-up, and not a wall-thickness formula. The local Claude session hit its spend limit before any v3 candidate was written, so this package fills the empty hunt.
+The disk-source fluence draft used a point-source formula on a finite disk. That is the near-zone inverse-square miss, and a light-panel near-zone probe is already on the dead list. It also let one comparison of the disk radius and the standoff give the trap away.
+
+This item asks for the particle rate through a stepped shield hole. The miss is the wrong aperture, not a point-source fluence, not a lumped wave model, not rotor growth, and not a stability or saturation check. The Task 47 slot may use one new kin of a broken approximation. This package does not reuse the kins already logged.
 
 ## Notes (not for the form)
 
-- Local repo `cloud-agents` had no Hurricane files. The registry, picture claims, Task 47 notes, and v3 writer script were read from OneDrive.
-- v3 `hunt/gs/*/gen.txt` files only contain the monthly spend-limit message. No candidate problems were available to screen.
-- `verify_task47v2.py` checks the closed form against a 200000-ring sum and locks the 3 significant figure values $4.96$ and $7.16$.
-- Platform models were not run from this environment.
+- Read `/cursor/stores/bot/hurricane-memory/` before this audit, including the registry, the picture rules, and the Task 47 files.
+- The disk-source package was replaced. Its answer $4.96$ and trap $7.16$ are withdrawn.
+- `verify_task47v2.py` checks the cone fraction, the step clearance, and the 3 significant figure values.
+- Platform models and local Claude solvers were not run from this environment.
+- Golden values use the half-angle identity so $1 - \cos\alpha$ does not lose the rate when $\cos\alpha$ is rounded to 6 significant figures.
