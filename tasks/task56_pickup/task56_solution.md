@@ -1,135 +1,31 @@
-# Task 56 golden solution
+Step 1: The inner radius is $a = 12.0\ \text{mm} = 0.0120000\ \text{m}$.
 
-The coil is swung about its near side. The far side is therefore not $64.0\ \text{mm}$ farther from the wire. Its distance from the wire axis comes from the triangle formed by the wire, the near side and the far side.
+Step 2: The outer radius is $b = 84.0\ \text{mm} = 0.0840000\ \text{m}$.
 
-## Step 1
+Step 3: The height is $h = 18.0\ \text{mm} = 0.0180000\ \text{m}$.
 
-Write the given lengths in metres.
+Step 4: The radius ratio is $\frac{b}{a} = \frac{0.0840000}{0.0120000} = 7.00000$.
 
-$$
-a = 16.0\ \text{mm} = 0.0160000\ \text{m}
-$$
+Step 5: The log of that ratio is $\ln 7.00000 = 1.94591$.
 
-$$
-b = 64.0\ \text{mm} = 0.0640000\ \text{m}
-$$
+Step 6: The ampere-turns are $N I = 250 \times 1.50 = 375.000\ \text{A}$.
 
-$$
-L = 50.0\ \text{mm} = 0.0500000\ \text{m}
-$$
+Step 7: Then $\mu_0 N I = 1.25700 \times 10^{-6} \times 375.000 = 4.71375 \times 10^{-4}\ \text{T}\cdot\text{m}$.
 
-The near side stays $a$ from the wire. The coil width is $b$. The swing angle is $80.0^\circ$.
+Step 8: The full turn is $2\pi = 6.28319$.
 
-## Step 2
+Step 9: So $\frac{\mu_0 N I}{2\pi} = \frac{4.71375 \times 10^{-4}}{6.28319} = 7.50216 \times 10^{-5}\ \text{T}\cdot\text{m}$.
 
-Find the distance $\rho$ from the wire axis to the far side. The wire, the near side and the far side form a triangle with sides $a$, $b$ and $\rho$. The angle at the near side, between the line back to the wire and the coil, is $180^\circ - 80.0^\circ$. The law of cosines then gives
+Step 10: On a circle of radius $r$ inside the core, Ampere's law gives $B(r) = \frac{\mu_0 N I}{2\pi r}$. The field is larger near the hole than at the outer rim.
 
-$$
-\rho^{2} = a^{2} + b^{2} + 2ab\cos 80.0^\circ
-$$
+Step 11: A strip of the section has area $h\, dr$, so the flux through one turn is $\Phi_1 = \frac{\mu_0 N I}{2\pi} h \ln\frac{b}{a}$.
 
-$$
-\cos 80.0^\circ = 0.173648
-$$
+Step 12: The height factor is $7.50216 \times 10^{-5} \times 0.0180000 = 1.35039 \times 10^{-6}\ \text{Wb}$.
 
-$$
-a^{2} = 2.56000 \times 10^{-4}\ \text{m}^{2}
-$$
+Step 13: One turn then links $\Phi_1 = 1.35039 \times 10^{-6} \times 1.94591 = 2.62774 \times 10^{-6}\ \text{Wb}$.
 
-$$
-b^{2} = 4.09600 \times 10^{-3}\ \text{m}^{2}
-$$
+Step 14: The $250$ turns link $\lambda = 250 \times 2.62774 \times 10^{-6} = 6.56935 \times 10^{-4}\ \text{Wb}$.
 
-$$
-2ab\cos 80.0^\circ = 2 \times 0.0160000 \times 0.0640000 \times 0.173648 = 3.55631 \times 10^{-4}\ \text{m}^{2}
-$$
+Step 15: That is $656.935\ \mu\text{Wb}$, which is $657\ \mu\text{Wb}$ to 3 significant figures.
 
-$$
-\rho^{2} = 4.70763 \times 10^{-3}\ \text{m}^{2}
-$$
-
-$$
-\rho = 0.0686122\ \text{m}
-$$
-
-The flat reading would have put the far side at $a + b = 0.0800000\ \text{m}$. The swing pulls it in to $0.0686122\ \text{m}$.
-
-## Step 3
-
-The wire field is azimuthal. At a point a distance $s$ out along the coil, the field component normal to the coil is
-
-$$
-B_n = \frac{\mu_0 I}{2\pi\rho(s)^{2}}\left(s + a\cos 80.0^\circ\right)
-$$
-
-with
-
-$$
-\rho(s)^{2} = a^{2} + s^{2} + 2as\cos 80.0^\circ
-$$
-
-The two sides that run across the coil add no extra term. The field has no component along the wire.
-
-## Step 4
-
-Integrate $B_n$ across the width and along the length. The integrand is an exact derivative:
-
-$$
-\frac{d}{ds}\ln\rho(s) = \frac{s + a\cos 80.0^\circ}{\rho(s)^{2}}
-$$
-
-so the flux through one turn is
-
-$$
-\Phi_1 = \frac{\mu_0 I L}{2\pi}\ln\frac{\rho}{a}
-$$
-
-The swing enters only through $\rho$. It does not change the form of the log.
-
-## Step 5
-
-$$
-\frac{\rho}{a} = \frac{0.0686122}{0.0160000} = 4.28826
-$$
-
-$$
-\ln 4.28826 = 1.45588
-$$
-
-## Step 6
-
-Use $\mu_0 = 4\pi \times 10^{-7}\ \text{H/m}$, so $\mu_0 / 2\pi = 2.00000 \times 10^{-7}\ \text{H/m}$.
-
-$$
-\frac{\mu_0 I L}{2\pi} = 2.00000 \times 10^{-7} \times 100 \times 0.0500000 = 1.00000 \times 10^{-6}\ \text{Wb}
-$$
-
-$$
-\Phi_1 = 1.00000 \times 10^{-6} \times 1.45588 = 1.45588 \times 10^{-6}\ \text{Wb}
-$$
-
-## Step 7
-
-The coil has $100$ turns, and the same flux links every turn.
-
-$$
-\lambda = 100 \times 1.45588 \times 10^{-6} = 1.45588 \times 10^{-4}\ \text{Wb} = 145.588\ \mu\text{Wb}
-$$
-
-To 3 significant figures the flux linkage is $146$.
-
-## Step 8
-
-Check the coplanar limit. If the swing is set to zero, $\rho = a + b = 0.0800000\ \text{m}$ and the same formula gives the textbook result for a flat coil in the plane of the wire. The swing is what changes the number.
-
-A direct midpoint sum of $B_n$ over the tilted rectangle, with $200000$ strips, gives $145.588\ \mu\text{Wb}$ as well. The closed form and the sum agree.
-
-If $\mu_0$ is taken to 4 significant figures as $1.257 \times 10^{-6}\ \text{H/m}$, the linkage is $145.630\ \mu\text{Wb}$, which is still $146$ to 3 significant figures.
-
-## Final Answer
-
-$146$
-
-## Python verification
-
-Run `python3 verify_task56.py`. The script recomputes $\rho$, the log, the flux linkage, the surface integral, the coplanar limit, the 4 significant figure value of $\mu_0$, and the trap answers. It also checks that the 3 significant figure key is $146$ under both values of $\mu_0$, and that the flat-width trap is $161$.
+Final Answer: $657$
