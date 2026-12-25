@@ -1,84 +1,65 @@
-"""Draw the Task 47 v2 aircraft flight-path and thrust-line figure."""
+"""Draw the Task 47 v2 stepped lead shield."""
 
-import math
 from pathlib import Path
 
 import matplotlib.pyplot as plt
-from matplotlib.patches import Arc, Polygon
+from matplotlib.patches import Circle, Rectangle
 
 OUT = Path(__file__).resolve().parent / "task47v2_diagram.png"
 
 
+def dim_h(ax, x0, x1, y, text, tick_to):
+    ax.plot([x0, x0], [tick_to, y], color="black", lw=0.7)
+    ax.plot([x1, x1], [tick_to, y], color="black", lw=0.7)
+    ax.annotate("", xy=(x1, y), xytext=(x0, y), arrowprops=dict(arrowstyle="<->", color="black", lw=1.0))
+    ax.text((x0 + x1) / 2.0, y - 2.4, text, ha="center", va="top", fontsize=10)
+
+
+def dim_v(ax, x, y0, y1, text, tick_to):
+    ax.plot([tick_to, x], [y0, y0], color="black", lw=0.7)
+    ax.plot([tick_to, x], [y1, y1], color="black", lw=0.7)
+    ax.annotate("", xy=(x, y1), xytext=(x, y0), arrowprops=dict(arrowstyle="<->", color="black", lw=1.0))
+    ax.text(x + 1.6, (y0 + y1) / 2.0, text, ha="left", va="center", fontsize=10, rotation=90)
+
+
 def main():
-    fig = plt.figure(figsize=(12.2, 7.6), dpi=200, facecolor="white")
-    ax = fig.add_axes([0.03, 0.05, 0.94, 0.88])
-    ax.set_xlim(-6, 130)
-    ax.set_ylim(-16, 86)
+    fig = plt.figure(figsize=(12.4, 7.4), dpi=200, facecolor="white")
+    ax = fig.add_axes([0.04, 0.06, 0.92, 0.86])
+    ax.set_xlim(-18, 188)
+    ax.set_ylim(-28, 78)
     ax.set_aspect("equal")
     ax.axis("off")
 
-    ax.text(62, 80, "Aircraft in steady flight", ha="center", va="center", fontsize=15)
+    ax.text(84, 72, "Stepped lead shield", ha="center", va="center", fontsize=15)
+    ax.text(84, 66.5, "Dimensions in mm", ha="center", va="center", fontsize=10)
 
-    origin = (16.0, 14.0)
-    gamma = 8.0
-    alpha = 5.0
-    cant = 7.0
-    path = math.radians(gamma)
-    body = math.radians(gamma + alpha)
-    thrust = math.radians(gamma + alpha + cant)
+    # Lead: lower lip and upper block.
+    lead = dict(facecolor="#d0d0d0", edgecolor="black", lw=1.2, hatch="////")
+    ax.add_patch(Rectangle((40, 0), 60, 18, **lead))
+    ax.add_patch(Rectangle((70, 18), 30, 32, **lead))
 
-    ax.plot([origin[0], 122], [origin[1], origin[1]], color="black", lw=1.1)
-    ax.text(122, origin[1] - 3.4, "Horizontal", ha="right", va="top", fontsize=11)
+    # Source and detector.
+    ax.add_patch(Circle((0, 6), 1.6, facecolor="black", edgecolor="black"))
+    ax.text(0, 10.5, "Source", ha="center", va="bottom", fontsize=10)
+    ax.add_patch(Circle((150, 42), 1.6, facecolor="white", edgecolor="black", lw=1.2))
+    ax.text(150, 46.5, "Detector", ha="center", va="bottom", fontsize=10)
 
-    ax.plot(
-        [origin[0], origin[0] + 104 * math.cos(path)],
-        [origin[1], origin[1] + 104 * math.sin(path)],
-        color="black",
-        lw=1.1,
-        ls=(0, (5, 2)),
-    )
-    ax.text(origin[0] + 96 * math.cos(path) + 1, origin[1] + 96 * math.sin(path) + 2.4, "Flight path", fontsize=11)
+    # Base line.
+    ax.plot([-8, 168], [0, 0], color="black", lw=0.8)
 
-    # 8 degree arc at the origin, label above the horizontal.
-    ax.add_patch(Arc(origin, 36, 36, angle=0, theta1=0, theta2=gamma, lw=1.1, color="black"))
-    ax.text(origin[0] + 20, origin[1] + 3.6, r"$8.00^\circ$", fontsize=11)
+    # Dimensions, each tied to its own feature.
+    dim_h(ax, 0, 40, 58, r"$40.0$", 6)
+    dim_h(ax, 0, 150, -10, r"$150$", 0)
+    dim_h(ax, 40, 100, -20, r"$60.0$", 0)
+    dim_h(ax, 40, 70, 56, r"$30.0$", 50)
 
-    # Fuselage
-    fx, fy = math.cos(body), math.sin(body)
-    nx, ny = -fy, fx
-    tail = (origin[0] + 28 * fx, origin[1] + 28 * fy)
-    nose = (origin[0] + 78 * fx, origin[1] + 78 * fy)
-    fuselage = [
-        (tail[0] + 2.6 * nx, tail[1] + 2.6 * ny),
-        (nose[0] + 1.6 * nx, nose[1] + 1.6 * ny),
-        (nose[0] - 1.6 * nx, nose[1] - 1.6 * ny),
-        (tail[0] - 2.6 * nx, tail[1] - 2.6 * ny),
-    ]
-    ax.add_patch(Polygon(fuselage, closed=True, facecolor="white", edgecolor="black", lw=1.3))
-    wing = (origin[0] + 52 * fx, origin[1] + 52 * fy)
-    ax.plot([wing[0] - 9 * nx, wing[0] + 9 * nx], [wing[1] - 9 * ny, wing[1] + 9 * ny], color="black", lw=2.2)
-    ax.text(wing[0] + 2, wing[1] + 12, "Aircraft", ha="center", fontsize=11)
+    dim_v(ax, -10, 0, 6, r"$6.00$", 0)
+    dim_v(ax, 162, 0, 42, r"$42.0$", 150)
+    dim_v(ax, 112, 0, 18, r"$18.0$", 100)
+    dim_v(ax, 112, 18, 50, r"$32.0$", 100)
 
-    # 5 degree arc where the fuselage line leaves the flight path, placed ahead of the origin.
-    mark = (origin[0] + 40 * math.cos(path), origin[1] + 40 * math.sin(path))
-    ax.plot([mark[0], mark[0] + 26 * math.cos(body)], [mark[1], mark[1] + 26 * math.sin(body)], color="black", lw=0.8, ls=(0, (3, 2)))
-    ax.add_patch(Arc(mark, 28, 28, angle=0, theta1=gamma, theta2=gamma + alpha, lw=1.1, color="black"))
-    ax.text(mark[0] + 18, mark[1] + 14.5, r"$5.00^\circ$", fontsize=11)
-
-    # Thrust arrow from the tail, forward along the thrust line.
-    tx, ty = math.cos(thrust), math.sin(thrust)
-    ax.annotate(
-        "",
-        xy=(tail[0] + 20 * tx, tail[1] + 20 * ty),
-        xytext=(tail[0], tail[1]),
-        arrowprops=dict(arrowstyle="->", color="black", lw=1.5),
-    )
-    ax.text(tail[0] + 24 * tx + 2, tail[1] + 24 * ty + 1.5, "Thrust", ha="left", va="bottom", fontsize=11)
-
-    # 7 degree arc at the tail, between fuselage and thrust.
-    ax.plot([tail[0], tail[0] + 24 * fx], [tail[1], tail[1] + 24 * fy], color="black", lw=0.8, ls=(0, (3, 2)))
-    ax.add_patch(Arc(tail, 22, 22, angle=0, theta1=gamma + alpha, theta2=gamma + alpha + cant, lw=1.1, color="black"))
-    ax.text(tail[0] - 2, tail[1] + 16.5, r"$7.00^\circ$", fontsize=11)
+    ax.text(58, 8, "Lead", ha="center", va="center", fontsize=10)
+    ax.text(85, 34, "Lead", ha="center", va="center", fontsize=10)
 
     fig.savefig(OUT, dpi=220, facecolor="white")
     plt.close(fig)

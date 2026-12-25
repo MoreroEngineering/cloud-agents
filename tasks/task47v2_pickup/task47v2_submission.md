@@ -1,16 +1,16 @@
-# Task 47 slot (v2 pickup), picture task: lift with a canted thrust line
+# Task 47 slot (v2 pickup), picture task: fluence behind a stepped lead shield
 
 Picture: `task47v2_diagram.png` (made by `make_diagram.py`). Check script: `verify_task47v2.py`.
 
 ## Subdomain
 
-Aerospace flight. The answer is the lift in steady flight.
+Nuclear Engineering. The answer is an uncollided fluence rate behind a lead shield.
 
 ## Prompt
 
-The picture shows an aircraft in steady flight. The weight is $80.0\ \text{kN}$ and the thrust is $18.0\ \text{kN}$. The lift is perpendicular to the flight path. What is the lift?
+The picture shows a lead shield between a source and a detector. The source activity is $2.00\ \text{GBq}$. The source emits particles isotropically. The lead attenuation coefficient is $0.0200\ \text{mm}^{-1}$. There is no scatter, and the space outside the lead is empty. What is the uncollided particle fluence rate at the detector?
 
-The answer should be expressed in $\text{kN}$. Report your final answer as a 3 significant figure number without units. Any intermediate calculations should be carried out to 6 significant figures. All unstated fundamental physical constants should be used to 4 significant figures.
+The answer should be expressed in $10^{9}\ \text{m}^{-2}\ \text{s}^{-1}$. Report your final answer as a 3 significant figure number without units. Any intermediate calculations should be carried out to 6 significant figures. All unstated fundamental physical constants should be used to 4 significant figures.
 
 ## Answer type
 
@@ -19,60 +19,68 @@ Decimal.
 ## Final Answer field
 
 ```
-$75.5$
+$2.94$
 ```
 
 ## Image description
 
-The picture is a side view of an aircraft in flight. A horizontal line runs across the lower part of the picture. The label at the right end of that line reads Horizontal.
+The picture is a side view of a lead shield. A note says that the dimensions are in $\text{mm}$. A horizontal base line runs under the shield.
 
-A dashed line starts at the left end of the horizontal line and rises toward the right. The label at the right end of the dashed line reads Flight path. An arc joins the horizontal line and the flight path. The angle on that arc is $8.00^\circ$.
+The source is a black dot to the left of the shield. The label above the dot reads Source. A vertical dimension to the left of the source gives the source height above the base as $6.00$.
 
-The aircraft is drawn above the flight path. The label above the aircraft reads Aircraft. The fuselage is a long rectangle. A wing crosses the fuselage near the middle.
+The shield has two lead blocks. The lower block runs from the left face of the shield to the right face. The label inside the lower block reads Lead. A vertical dimension to the right of the shield gives the lower block height as $18.0$. A horizontal dimension under the shield gives the lower block length as $60.0$.
 
-A second dashed line runs along the fuselage. An arc joins the flight path and that fuselage line. The angle on that arc is $5.00^\circ$.
+The upper block sits on the right part of the lower block. The label inside the upper block reads Lead. A vertical dimension to the right of the upper block gives its height as $32.0$. A horizontal dimension above the open recess gives the recess length as $30.0$. The recess is the open space above the left part of the lower block and to the left of the upper block.
 
-An arrow leaves the tail and points forward and up. The label at the arrow tip reads Thrust. A third arc joins the fuselage line and the thrust arrow. The angle on that arc is $7.00^\circ$.
+A horizontal dimension above the source and the shield gives the distance from the source to the left face of the shield as $40.0$.
 
-The flight path is $8.00^\circ$ above the horizontal. The fuselage is $5.00^\circ$ above the flight path. The thrust arrow is $7.00^\circ$ above the fuselage. The wing is drawn square to the fuselage. The nose of the fuselage points up and to the right. The tail is the left end of the fuselage, and the thrust arrow starts at the tail.
+The detector is an open circle to the right of the shield. The label above the circle reads Detector. A vertical dimension to the right of the detector gives the detector height above the base as $42.0$. A horizontal dimension under the base gives the distance from the source to the detector as $150$.
+
+The source, the shield, and the detector all stand on the same side of the base line. The upper block starts $30.0\ \text{mm}$ to the right of the left face of the lower block. The right face of the upper block is the right face of the shield.
 
 ## Golden solution
 
-Step 1: The picture gives the flight path as $8.00^\circ$ above the horizontal.
+Step 1: The detector is $150\ \text{mm}$ from the source and $36.0\ \text{mm}$ above it, so the line of sight rises by $0.240000\ \text{mm}$ for each $1\ \text{mm}$ of travel.
 
-Step 2: The fuselage is $5.00^\circ$ above the flight path, and the thrust line is $7.00^\circ$ above the fuselage.
+Step 2: At the source face of the shield, $40.0\ \text{mm}$ from the source, the line of sight is $15.6000\ \text{mm}$ above the base. The lower lip is $18.0\ \text{mm}$ high, so the line enters the lead.
 
-Step 3: The thrust line is $5.00 + 7.00 = 12.0000^\circ$ above the flight path.
+Step 3: The line leaves the top of the lip at $18.0\ \text{mm}$, which is $50.0\ \text{mm}$ from the source. It then crosses the recess and enters the upper block at $70.0\ \text{mm}$ from the source.
 
-Step 4: The weight component perpendicular to the flight path is $80.0 \times \cos 8.00^\circ = 80.0 \times 0.990268 = 79.2214\ \text{kN}$.
+Step 4: The line stays in the upper block to the far face at $100\ \text{mm}$. The lead spans $10.0\ \text{mm} + 30.0\ \text{mm} = 40.0000\ \text{mm}$ along the horizontal.
 
-Step 5: The thrust component along the lift direction is $18.0 \times \sin 12.0000^\circ = 18.0 \times 0.207912 = 3.74242\ \text{kN}$.
+Step 5: The slant factor is $\sqrt{1 + 0.240000^{2}} = 1.02840$, so the lead path is $40.0000 \times 1.02840 = 41.1360\ \text{mm}$.
 
-Step 6: The lift is $79.2214 - 3.74242 = 75.4790\ \text{kN}$.
+Step 6: Then $\mu x = 0.0200000 \times 41.1360 = 0.822720$, and $e^{-\mu x} = 0.439235$.
 
-Step 7: To 3 significant figures the answer is $75.5$.
+Step 7: The source-to-detector distance is $\sqrt{150^{2} + 36.0^{2}} = 154.260\ \text{mm} = 0.154260\ \text{m}$.
 
-Final Answer: $75.5$
+Step 8: The unattenuated fluence rate is $\frac{2.00000 \times 10^{9}}{4\pi \times 0.154260^{2}} = 6.68827 \times 10^{9}\ \text{m}^{-2}\ \text{s}^{-1}$.
+
+Step 9: The fluence rate at the detector is $6.68827 \times 10^{9} \times 0.439235 = 2.93772 \times 10^{9}\ \text{m}^{-2}\ \text{s}^{-1}$.
+
+Step 10: In the requested unit that is $2.93772$. To 3 significant figures the answer is $2.94$.
+
+Final Answer: $2.94$
 
 ## Distractors
 
 ```
-$73.1$
-$76.3$
-$77.7$
-$79.2$
-$80.0$
+$1.95$
+$3.11$
+$3.61$
+$5.44$
+$6.69$
 ```
 
-- $73.1$: measures the thrust angle from the horizontal instead of from the flight path.
-- $76.3$: uses $W - T\sin 12.0000^\circ$ and leaves out the flight-path cosine.
-- $77.7$: uses only the $5.00^\circ$ fuselage angle for the thrust component.
-- $79.2$: leaves out the thrust component and uses $W\cos 8.00^\circ$.
-- $80.0$: reports the weight as the lift.
+- $1.95$: takes the lead path as the full $60.0\ \text{mm}$ shield length.
+- $3.11$: uses the $150\ \text{mm}$ horizontal span as the source-to-detector distance.
+- $3.61$: counts only the upper block and leaves out the lower lip.
+- $5.44$: counts only the lower lip and leaves out the upper block.
+- $6.69$: treats the line of sight as clear and leaves out the lead.
 
 ## Trap answer
 
-$79.2$
+$6.69$
 
 ## Error type
 
@@ -80,26 +88,28 @@ Reasoning error (image read correctly).
 
 ## Failure justification (draft until a platform block is picked)
 
-The mistake is in the lift balance. The response reads the flight-path angle, sets the lift equal to $W\cos 8.00^\circ$, and reports $79.2$.
+The mistake is in the path from the source to the detector. The response reads the recess, treats the line of sight as clear, and reports $6.69$.
 
-The picture shows the thrust line above the fuselage, and the fuselage above the flight path. The thrust therefore has a component along the lift direction. That component carries part of the weight.
+The picture shows the detector above the source and a lower lip in front of the recess. The line of sight enters that lip, crosses the recess, and then passes through the upper block. The lead on that line attenuates the beam.
 
-The lift is $75.5\ \text{kN}$. Leaving out the thrust component makes the lift about $5\%$ high.
+The fluence rate at the detector is $2.94$ in the requested unit. Leaving out the lead makes the rate more than twice as high.
 
 ## Fairness check
 
-The prompt gives the weight and the thrust, and says the lift is perpendicular to the flight path. The picture gives the three angles. A reader who ignores the thrust component gets $79.2$. A reader who adds the two thrust angles and resolves the thrust reaches $75.5$ by hand. The two values differ by more than $2\%$.
+The prompt gives the activity, the attenuation coefficient, and says there is no scatter. The picture gives every length needed to trace the line of sight. A reader who treats the line as clear gets $6.69$. A reader who follows the line through the lip and the upper block reaches $2.94$ by hand. The two values differ by more than $2\%$.
 
-The figure is a plain side view. Each angle has its own arc and its own pair of reference lines.
+A separate ray check of the same rectangles gives a lead path of $41.136\ \text{mm}$, matching the hand path.
+
+The figure is a plain section. Each dimension is tied to the feature it measures.
 
 ## Why this does not repeat the registry
 
-The pipeline prompt is withdrawn. Its simulator count was wrong, and a blind solver still found the missing forwarding path.
+The aircraft-lift prompt is withdrawn. Its angle labels floated, and the lift was a one-line balance.
 
-This item is an aerospace flight diagram. The miss is leaving out the lift component of a thrust line that the picture shows is not along the flight path. It is not a pipeline trace, not a corrosion plot, and not a lumped wave model.
+This item is a stepped shield. The miss is treating the line of sight as clear when the drawing puts lead on that line. The solve then needs the clipped path, the slant length, and the attenuation. It is not a one-line lift balance, not a pipeline trace, and not a lumped wave model.
 
 ## Notes (not for the form)
 
-- Hand check: $\cos 8.00^\circ = 0.990268$, $80.0 \times 0.990268 = 79.2214$. $\sin 12.0000^\circ = 0.207912$, $18.0 \times 0.207912 = 3.74242$. Difference $75.4790$, which rounds to $75.5$.
-- `verify_task47v2.py` checks the same lift and the $79.2$ trap.
+- Hand check: slope $0.240000$, path $41.1360\ \text{mm}$, $\mu x = 0.822720$, transmission $0.439235$, distance $0.154260\ \text{m}$, fluence $2.93772 \times 10^{9}$, which rounds to $2.94$.
+- `verify_task47v2.py` ray-traces the lead rectangles and matches the hand path.
 - This prompt still needs the external blind check.

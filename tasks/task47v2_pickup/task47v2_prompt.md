@@ -1,3 +1,3 @@
-The picture shows an aircraft in steady flight. The weight is $80.0\ \text{kN}$ and the thrust is $18.0\ \text{kN}$. The lift is perpendicular to the flight path. What is the lift?
+The picture shows a lead shield between a source and a detector. The source activity is $2.00\ \text{GBq}$. The source emits particles isotropically. The lead attenuation coefficient is $0.0200\ \text{mm}^{-1}$. There is no scatter, and the space outside the lead is empty. What is the uncollided particle fluence rate at the detector?
 
-The answer should be expressed in $\text{kN}$. Report your final answer as a 3 significant figure number without units. Any intermediate calculations should be carried out to 6 significant figures. All unstated fundamental physical constants should be used to 4 significant figures.
+The answer should be expressed in $10^{9}\ \text{m}^{-2}\ \text{s}^{-1}$. Report your final answer as a 3 significant figure number without units. Any intermediate calculations should be carried out to 6 significant figures. All unstated fundamental physical constants should be used to 4 significant figures.
