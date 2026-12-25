@@ -1,3 +1,10 @@
-The picture shows the anodic and cathodic current-density curves of a galvanic couple. The anode area is $1.00\ \text{cm}^{2}$ and the cathode area is $10.0\ \text{cm}^{2}$. What is the anodic current density of the couple?
+The picture shows a five-stage pipeline. The only forwarding path is the one drawn. The register file writes in the first half of $\text{WB}$ and reads in the second half of $\text{ID}$. The sequence is
 
-The answer should be expressed in $10^{-6}\ \text{A}\,\text{cm}^{-2}$. Report your final answer as a 3 significant figure number without units. Any intermediate calculations should be carried out to 6 significant figures. All unstated fundamental physical constants should be used to 4 significant figures.
+$\text{lw } \$t1, 0(\$t2)$
+$\text{add } \$t3, \$t1, \$t4$
+$\text{sub } \$t5, \$t3, \$t6$
+$\text{lw } \$t7, 4(\$t2)$
+$\text{and } \$t8, \$t7, \$t5$
+$\text{or } \$t9, \$t8, \$t3$
+
+The first instruction enters $\text{IF}$ in cycle $1$. How many cycles pass until the last instruction finishes $\text{WB}$? Answer with the exact integer.

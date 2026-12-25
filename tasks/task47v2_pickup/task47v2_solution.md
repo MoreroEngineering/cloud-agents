@@ -1,17 +1,17 @@
 # Golden solution
 
-Step 1: The picture gives the equal-area intersection current density as $i_0 = 1.00000 \times 10^{-5}\ \text{A}\,\text{cm}^{-2}$.
+Step 1: $\text{lw } \$t1$ is in $\text{WB}$ in cycle $6$.
 
-Step 2: The anodic Tafel slope is $b_a = 0.0600000\ \text{V}$ and the cathodic Tafel slope is $b_c = 0.120000\ \text{V}$.
+Step 2: The picture has no path from $\text{MEM/WB}$ to $\text{EX}$, so $\text{add}$ cannot take $\$t1$ until the register write. $\text{add}$ enters $\text{EX}$ in cycle $8$.
 
-Step 3: The area ratio is $\frac{A_c}{A_a} = \frac{10.0}{1.00} = 10.0000$.
+Step 3: The drawn path forwards $\$t3$ from $\text{EX/MEM}$ to $\text{EX}$, so $\text{sub}$ enters $\text{EX}$ in cycle $10$.
 
-Step 4: Equal total current shifts the cathodic current density by $\log_{10}\left(\frac{i_c}{i_0}\right) = -\frac{0.0600000 \times \log_{10}(10.0000)}{0.0600000 + 0.120000} = -0.333333$.
+Step 4: $\text{lw } \$t7$ is in $\text{WB}$ in cycle $13$.
 
-Step 5: So $i_c = 1.00000 \times 10^{-5} \times 10^{-0.333333} = 4.64159 \times 10^{-6}\ \text{A}\,\text{cm}^{-2}$.
+Step 5: $\text{and}$ cannot take $\$t7$ from $\text{MEM/WB}$, so $\text{and}$ enters $\text{EX}$ in cycle $15$.
 
-Step 6: The anodic current density is $i_a = 10.0000 \times 4.64159 \times 10^{-6} = 4.64159 \times 10^{-5}\ \text{A}\,\text{cm}^{-2}$.
+Step 6: The drawn path forwards $\$t8$ to $\text{or}$, so $\text{or}$ enters $\text{EX}$ in cycle $17$.
 
-Step 7: In the requested unit that is $46.4159$. To 3 significant figures the answer is $46.4$.
+Step 7: $\text{or}$ is in $\text{WB}$ in cycle $19$. The sequence takes $19$ cycles.
 
-Final Answer: $46.4$
+Final Answer: $19$

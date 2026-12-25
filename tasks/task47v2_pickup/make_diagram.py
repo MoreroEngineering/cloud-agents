@@ -1,52 +1,68 @@
-"""Draw the Task 47 v2 Evans polarization diagram."""
+"""Draw the Task 47 v2 five-stage pipeline datapath."""
 
 from pathlib import Path
 
 import matplotlib.pyplot as plt
-import numpy as np
+from matplotlib.patches import FancyBboxPatch, Rectangle
 
 OUT = Path(__file__).resolve().parent / "task47v2_diagram.png"
 
 
+def box(ax, x, y, w, h, text, size=10):
+    ax.add_patch(Rectangle((x, y), w, h, facecolor="white", edgecolor="black", lw=1.2))
+    ax.text(x + w / 2, y + h / 2, text, ha="center", va="center", fontsize=size)
+
+
+def arrow(ax, x0, y0, x1, y1):
+    ax.annotate("", xy=(x1, y1), xytext=(x0, y0), arrowprops=dict(arrowstyle="->", color="black", lw=1.1))
+
+
 def main():
-    fig = plt.figure(figsize=(10.6, 7.4), dpi=200, facecolor="white")
-    ax = fig.add_axes([0.12, 0.12, 0.80, 0.78])
+    fig = plt.figure(figsize=(13.2, 7.2), dpi=200, facecolor="white")
+    ax = fig.add_axes([0.03, 0.05, 0.94, 0.88])
+    ax.set_xlim(0, 170)
+    ax.set_ylim(0, 92)
+    ax.set_aspect("equal")
+    ax.axis("off")
 
-    # Intersection of the equal-area current-density curves.
-    log_i0 = -5.0
-    e0 = -0.400
-    ba = 0.060
-    bc = 0.120
+    ax.text(85, 86, "Five-stage pipeline datapath", ha="center", va="center", fontsize=15)
 
-    log_i = np.linspace(-6.6, -3.4, 200)
-    e_an = e0 + ba * (log_i - log_i0)
-    e_ca = e0 - bc * (log_i - log_i0)
+    # Stage columns
+    stages = [("IF", 8), ("ID", 40), ("EX", 72), ("MEM", 104), ("WB", 136)]
+    for name, x in stages:
+        ax.text(x + 10, 78, name, ha="center", va="center", fontsize=12)
 
-    ax.plot(log_i, e_an, color="black", lw=1.8)
-    ax.plot(log_i, e_ca, color="black", lw=1.8)
-    ax.plot([log_i0], [e0], "ko", ms=6)
+    box(ax, 6, 52, 22, 16, "Instr.\nmemory", 9)
+    box(ax, 38, 52, 22, 16, "Register\nfile", 9)
+    box(ax, 70, 52, 22, 16, "ALU", 10)
+    box(ax, 102, 52, 22, 16, "Data\nmemory", 9)
+    box(ax, 134, 52, 22, 16, "Register\nwrite", 9)
 
-    ax.set_xlim(-6.8, -3.2)
-    ax.set_ylim(-0.78, -0.08)
-    ax.set_xlabel(r"$\log_{10}(i\,/\,\mathrm{A\,cm^{-2}})$", fontsize=12)
-    ax.set_ylabel(r"$E$ vs SHE, V", fontsize=12)
-    ax.set_xticks([-6.5, -6.0, -5.5, -5.0, -4.5, -4.0, -3.5])
-    ax.set_yticks([-0.7, -0.6, -0.5, -0.4, -0.3, -0.2, -0.1])
-    ax.tick_params(labelsize=10)
-    ax.grid(False)
+    # Pipeline registers
+    for x, label in ((30, "IF/ID"), (62, "ID/EX"), (94, "EX/MEM"), (126, "MEM/WB")):
+        ax.add_patch(FancyBboxPatch((x, 48), 6, 24, boxstyle="square,pad=0", facecolor="#f2f2f2", edgecolor="black", lw=1.1))
+        ax.text(x + 3, 44, label, ha="center", va="top", fontsize=8)
 
-    ax.text(-4.05, -0.26, "Anodic", fontsize=12)
-    ax.text(-4.05, -0.62, "Cathodic", fontsize=12)
-    ax.text(-6.65, -0.14, r"$b_a = 0.0600$ V", fontsize=11)
-    ax.text(-6.65, -0.74, r"$b_c = 0.120$ V", fontsize=11)
-    ax.annotate(
-        "Intersection\n" + r"$i = 1.00 \times 10^{-5}$" + "\n" + r"$E = -0.400$",
-        xy=(log_i0, e0),
-        xytext=(-6.35, -0.34),
-        fontsize=10,
-        arrowprops=dict(arrowstyle="->", color="black", lw=1.0),
-        va="center",
-    )
+    arrow(ax, 28, 60, 30, 60)
+    arrow(ax, 36, 60, 38, 60)
+    arrow(ax, 60, 60, 62, 60)
+    arrow(ax, 68, 60, 70, 60)
+    arrow(ax, 92, 60, 94, 60)
+    arrow(ax, 100, 60, 102, 60)
+    arrow(ax, 124, 60, 126, 60)
+    arrow(ax, 132, 60, 134, 60)
+
+    # The only forwarding path: EX/MEM back to the ALU input.
+    ax.plot([97, 97], [48, 30], color="black", lw=1.2)
+    ax.plot([97, 81], [30, 30], color="black", lw=1.2)
+    arrow(ax, 81, 30, 81, 52)
+    ax.text(89, 26, "EX/MEM to EX", ha="center", va="top", fontsize=10)
+
+    # WB write-back to the register file, drawn below and clear of the forwarding path.
+    ax.plot([145, 145], [52, 16], color="black", lw=1.2)
+    ax.plot([145, 49], [16, 16], color="black", lw=1.2)
+    arrow(ax, 49, 16, 49, 52)
+    ax.text(97, 12, "WB to register file", ha="center", va="top", fontsize=10)
 
     fig.savefig(OUT, dpi=220, facecolor="white")
     plt.close(fig)
