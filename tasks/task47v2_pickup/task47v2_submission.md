@@ -1,16 +1,16 @@
-# Task 47 slot (v2 pickup), picture task: output of a sampled loop with a feedback delay
+# Task 47 slot (v2 pickup), picture task: primary alpha in a eutectic alloy
 
 Picture: `task47v2_diagram.png` (made by `make_diagram.py`). Check script: `verify_task47v2.py`.
 
 ## Subdomain
 
-Control Systems. The answer is the loop output at a stated time.
+Materials Science. The answer is the mass percent of primary alpha.
 
 ## Prompt
 
-The picture shows a sampled loop. The reference $r$ is a step of $1.00\ \text{V}$ at $t = 0$. Before the step the loop is at rest, with $y = 0$ and with the delay register at $0$. The zero-order hold keeps each sample constant until the next sample. What is $y$ at $t = 0.800\ \text{s}$?
+The picture is the phase diagram of a binary alloy. The marked alloy is cooled slowly and stays in equilibrium. What is the mass percent of primary $\alpha$ in that alloy just below the eutectic temperature?
 
-The answer should be expressed in $\text{V}$. Report your final answer as a 3 significant figure number without units. Any intermediate calculations should be carried out to 6 significant figures. All unstated fundamental physical constants should be used to 4 significant figures.
+The answer should be expressed in $\%$. Report your final answer as a 3 significant figure number without units. Any intermediate calculations should be carried out to 6 significant figures. All unstated fundamental physical constants should be used to 4 significant figures.
 
 ## Answer type
 
@@ -19,66 +19,58 @@ Decimal.
 ## Final Answer field
 
 ```
-$0.930$
+$62.5$
 ```
 
 ## Image description
 
-The picture is a block diagram of one sampled loop.
+The picture is a binary phase diagram. The horizontal axis is composition in $\text{wt\% B}$. The vertical axis is temperature in $^\circ\text{C}$.
 
-The reference $r$ enters from the left and goes to a summing junction. The summing junction is marked with a plus sign on the reference input and a minus sign on the feedback input.
+The composition axis is marked at $0$, $20.0$, $35.0$, $60.0$, $90.0$, and $100$. The temperature axis is marked at $0$, $180$, $450$, and $650$.
 
-The summing junction output goes to a block labelled $\text{Sampler}$. Under that block the picture gives the sample period as $T = 0.200\ \text{s}$.
+A dashed vertical line stands at $35.0\ \text{wt\% B}$. The label at the top of that line reads Alloy. The label under that line reads $35.0$.
 
-The sampler output goes to a block labelled $\text{ZOH}$. The $\text{ZOH}$ output goes to a block labelled $K = 1.50$. That gain output goes to a block labelled $1/s$. The plant output is $y$, and $y$ leaves to the right.
+The left boundary starts at $650$ on the temperature axis and runs down to the point at $20.0\ \text{wt\% B}$ and $180$. From that point a line runs down and to the left. The field to the left of those lines is labelled $\alpha$.
 
-A branch from $y$ turns down and then left, into a block labelled $z^{-1}$. The output of that delay block runs left and then up into the minus input of the summing junction.
+The right boundary starts at $450$ on the right side and runs down to the point at $90.0\ \text{wt\% B}$ and $180$. From that point a line runs down and to the right. The field to the right of those lines is labelled $\beta$.
 
-The forward path is $r$, the summing junction, the sampler, the $\text{ZOH}$, the gain $K = 1.50$, the plant $1/s$, and $y$. The feedback path is $y$, the delay $z^{-1}$, and the minus input of the summing junction. A note under the diagram says that the delay holds the previous sample of $y$.
+A horizontal line runs from $20.0\ \text{wt\% B}$ to $90.0\ \text{wt\% B}$ at $180$. The field above that line and between the two sloping boundaries is labelled Liquid. The field between the left boundary and the alloy line, above $180$, is labelled $\alpha$ + liquid. The field between the alloy line and the right boundary, above $180$, is labelled liquid + $\beta$. The field below $180$ is labelled $\alpha + \beta$.
 
-The summing junction plus input is the reference. The summing junction minus input is the delayed sample of $y$. The sampler sits after the summing junction and before the $\text{ZOH}$. The gain sits after the $\text{ZOH}$ and before the plant. The plant output is the only signal that enters the delay.
+The alloy line crosses the liquid field, then the $\alpha$ + liquid field, then the horizontal line at $180$, and then the $\alpha + \beta$ field. The horizontal line meets the left boundary at $20.0\ \text{wt\% B}$ and the right boundary at $90.0\ \text{wt\% B}$. The liquid field meets that horizontal line at $60.0\ \text{wt\% B}$.
 
 ## Golden solution
 
-Step 1: The picture gives the sample period as $T = 0.200000\ \text{s}$ and the gain as $K = 1.50000$.
+Step 1: The picture gives the alloy composition as $C_0 = 35.0\ \text{wt\% B}$.
 
-Step 2: At the first sample the delayed feedback is $0$, so the held input is $u = 1.50000 \times 1.00000 = 1.50000\ \text{V}$.
+Step 2: At the eutectic temperature, $\alpha$ holds $20.0\ \text{wt\% B}$ and the liquid holds $60.0\ \text{wt\% B}$.
 
-Step 3: Over the first period, $y$ rises by $0.200000 \times 1.50000 = 0.300000\ \text{V}$, so $y = 0.300000\ \text{V}$ at $t = 0.200000\ \text{s}$.
+Step 3: Just above the eutectic temperature, the mass fraction of liquid is $\frac{35.0 - 20.0}{60.0 - 20.0} = 0.375000$.
 
-Step 4: At the second sample the delayed feedback is still $0$, so $u = 1.50000\ \text{V}$ and $y = 0.600000\ \text{V}$ at $t = 0.400000\ \text{s}$.
+Step 4: The mass fraction of primary $\alpha$ is $1.00000 - 0.375000 = 0.625000$.
 
-Step 5: At the third sample the delayed feedback is $0.300000\ \text{V}$, so $u = 1.50000 \times 0.700000 = 1.05000\ \text{V}$.
+Step 5: As a mass percent that is $62.5000$. To 3 significant figures the answer is $62.5$.
 
-Step 6: Then $y = 0.600000 + 0.200000 \times 1.05000 = 0.810000\ \text{V}$ at $t = 0.600000\ \text{s}$.
-
-Step 7: At the fourth sample the delayed feedback is $0.600000\ \text{V}$, so $u = 1.50000 \times 0.400000 = 0.600000\ \text{V}$.
-
-Step 8: Then $y = 0.810000 + 0.200000 \times 0.600000 = 0.930000\ \text{V}$ at $t = 0.800000\ \text{s}$.
-
-Step 9: To 3 significant figures the answer is $0.930$.
-
-Final Answer: $0.930$
+Final Answer: $62.5$
 
 ## Distractors
 
 ```
-$0.657$
-$0.699$
-$0.760$
-$0.810$
-$1.20$
+$21.4$
+$37.5$
+$50.0$
+$78.6$
+$81.3$
 ```
 
-- $0.657$: traces the loop with no delay and stops one sample early.
-- $0.699$: uses the continuous closed-loop step response at $0.800\ \text{s}$.
-- $0.760$: traces the loop with no delay through $t = 0.800\ \text{s}$.
-- $0.810$: traces the delayed loop and stops one sample early.
-- $1.20$: leaves the loop open and adds four steps of $0.300\ \text{V}$.
+- $21.4$: gives the total mass percent of $\beta$ just below the eutectic temperature.
+- $37.5$: gives the mass percent of the eutectic microconstituent.
+- $50.0$: splits the alloy equally between primary $\alpha$ and the eutectic.
+- $78.6$: gives the total mass percent of $\alpha$ just below the eutectic temperature.
+- $81.3$: uses $100$ and $20.0$ as the ends of the tie line.
 
 ## Trap answer
 
-$0.760$
+$78.6$
 
 ## Error type
 
@@ -86,26 +78,26 @@ Reasoning error (image read correctly).
 
 ## Failure justification (draft until a platform block is picked)
 
-The mistake is in the feedback step. The response reads the sampler, the hold, the gain, and the plant, then feeds the current $y$ straight back and reports $0.760$.
+The mistake is in the step that names the alpha. The response reads the alloy at $35.0$ and the tie line from $20.0$ to $90.0$, then reports the total alpha percent $78.6$.
 
-The picture puts a delay in the feedback path. The minus input sees the previous sample of $y$, not the current sample. That delay changes every held input after the second sample.
+That total includes the alpha that forms later from the eutectic liquid. Primary alpha is only the alpha that is already solid just before the eutectic reaction.
 
-The delayed trace gives $0.930\ \text{V}$ at $0.800\ \text{s}$. Dropping the delay makes the output about $18\%$ low.
+The primary alpha is $62.5\%$. The total alpha is about $26\%$ higher.
 
 ## Fairness check
 
-The prompt states the step, the rest condition, and the hold. The picture shows the sampler period, the gain, the plant, and the delay in the feedback path. A reader who ignores the delay gets $0.760$. A reader who traces the delayed loop reaches $0.930$ by hand. The two values differ by more than $2\%$.
+The prompt asks for primary alpha just below the eutectic temperature, after slow equilibrium cooling. The picture gives the alloy composition and the three compositions on the eutectic line. A reader who reports the total alpha gets $78.6$. A reader who takes the alpha that is already solid just above the eutectic reaches $62.5$. The two values differ by more than $2\%$.
 
-The figure is a plain block diagram. Each block is labelled, the summing signs are marked, and the feedback path is the only return path.
+The figure is a plain phase diagram. The alloy line and the eutectic compositions sit on marked axis values.
 
 ## Why this does not repeat the registry
 
-The heated-tube bypass prompt is withdrawn. It was a fluids and thermal problem, outside this lane, and the laminar split is a standard formula.
+The sampled-loop prompt was solved by a blind hand solver, and its delay caption pointed at the trap. That package is withdrawn.
 
-This item is a control diagram. The miss is dropping the feedback delay while tracing a sampled loop. It is not a stability or margin check, not core saturation, and not a lumped wave model.
+This item is a materials phase diagram. The miss is reporting total alpha in place of primary alpha. It is not a solid-angle problem, not a sampled-loop trace, not a stability check, and not a fluids problem.
 
 ## Notes (not for the form)
 
-- The heated-tube candidate was withdrawn before the external test.
-- `verify_task47v2.py` checks the delayed trace, the no-delay trace, and the continuous value.
+- The sampled-loop candidate was withdrawn after the blind solver answered $0.930$.
+- `verify_task47v2.py` checks the primary-alpha fraction and the total-alpha trap.
 - This prompt still needs the external blind check.
