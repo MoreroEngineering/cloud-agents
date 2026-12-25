@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check the Task 58 crane-hook answer from the displayed golden lines."""
+"""Check the Task 58 spring-stress answer from the displayed golden lines."""
 
 from decimal import Decimal, ROUND_HALF_UP
 import math
@@ -9,75 +9,48 @@ def r6(x: Decimal) -> Decimal:
     return x.quantize(Decimal("0.000001"), rounding=ROUND_HALF_UP)
 
 
-def r4(x: Decimal) -> Decimal:
-    return x.quantize(Decimal("0.0001"), rounding=ROUND_HALF_UP)
-
-
 def main() -> None:
-    ri = Decimal("40.0")
-    ro = Decimal("80.0")
-    b = Decimal("20.0")
-    p = Decimal("8000.00")
+    d = Decimal("40.0")
+    wire = Decimal("5.00")
+    force = Decimal("200")
+    pi = Decimal("3.14159")
 
-    h = r4(ro - ri)
-    area = r6(b * h)
-    radius = r4((ri + ro) / 2)
-    ln2 = Decimal("0.693147")
-    rn = r4(h / ln2)
-    ecc = r4(radius - rn)
-    moment = r6(p * radius)
-    direct = r6(p / area)
-    hi = r4(rn - ri)
-    bend_i = r6(moment * hi / (area * ecc * ri))
-    total_i = r6(direct + bend_i)
-    ho = r4(ro - rn)
-    bend_o = r6(moment * ho / (area * ecc * ro))
-    total_o = r6(direct - bend_o)
-
-    # Independent float check of the same Winkler-Bach result.
-    rn_f = float(h) / math.log(float(ro) / float(ri))
-    e_f = float(radius) - rn_f
-    sig = float(p) / float(area) + float(moment) * (rn_f - float(ri)) / (
-        float(area) * e_f * float(ri)
+    index = r6(d / wire)
+    d3 = r6(wire ** 3)
+    pid3 = (pi * d3).quantize(Decimal("0.001"), rounding=ROUND_HALF_UP)
+    tau0 = ((Decimal(8) * force * d) / pid3).quantize(Decimal("0.001"), rounding=ROUND_HALF_UP)
+    kw = ((Decimal(4) * index - 1) / (Decimal(4) * index - 4) + Decimal("0.615") / index).quantize(
+        Decimal("0.00001"), rounding=ROUND_HALF_UP
     )
+    tau = (kw * tau0).quantize(Decimal("0.001"), rounding=ROUND_HALF_UP)
+    answer = int(tau.quantize(Decimal("1"), rounding=ROUND_HALF_UP))
 
-    trap_straight = r6(direct + moment * (h / 2) / (b * h**3 / 12))
-    trap_bend_only = bend_i
-    trap_wrong_arm = r6(direct + moment * (radius - ri) / (area * ecc * ri))
+    # Bergstrasser lands inside the 2 percent band of the Wahl value.
+    kb = (4 * float(index) + 2) / (4 * float(index) - 3)
+    tau_b = kb * float(tau0)
+    ks = 1 + 0.5 / float(index)
+    tau_s = ks * float(tau0)
 
-    answer = int(total_i.quantize(Decimal("1"), rounding=ROUND_HALF_UP))
-
-    print(f"h = {h}")
-    print(f"A = {area}")
-    print(f"R = {radius}")
-    print(f"rn = {rn}")
-    print(f"e = {ecc}")
-    print(f"M = {moment}")
-    print(f"direct = {direct}")
-    print(f"hi = {hi}")
-    print(f"bend_i = {bend_i}")
-    print(f"total_i = {total_i}")
-    print(f"total_o = {total_o}")
-    print(f"float_sig = {sig:.6f}")
-    print(f"trap_straight = {trap_straight}")
-    print(f"trap_bend_only = {trap_bend_only}")
-    print(f"trap_wrong_arm = {trap_wrong_arm}")
+    print(f"index = {index}")
+    print(f"d3 = {d3}")
+    print(f"pi_d3 = {pid3}")
+    print(f"tau0 = {tau0}")
+    print(f"Kw = {kw}")
+    print(f"tau = {tau}")
     print(f"answer = {answer}")
+    print(f"bergstrasser = {tau_b:.6f}")
+    print(f"direct_shear_only = {tau_s:.6f}")
+    print(f"float_wahl = {((4*8-1)/(4*8-4)+0.615/8) * (8*200*40/(math.pi*5**3)):.6f}")
 
-    assert h == Decimal("40.0000")
-    assert area == Decimal("800.000000")
-    assert radius == Decimal("60.0000")
-    assert rn == Decimal("57.7078")
-    assert ecc == Decimal("2.2922")
-    assert moment == Decimal("480000.000000")
-    assert direct == Decimal("10.000000")
-    assert hi == Decimal("17.7078")
-    assert bend_i == Decimal("115.879000") or abs(bend_i - Decimal("115.879")) < Decimal("0.001")
-    assert abs(total_i - Decimal("125.879")) < Decimal("0.001")
-    assert total_o < 0
-    assert abs(Decimal(str(sig)) - Decimal("125.879")) < Decimal("0.001")
-    assert trap_straight == Decimal("100.000000")
-    assert answer == 126
+    assert index == Decimal("8.000000")
+    assert d3 == Decimal("125.000000")
+    assert pid3 == Decimal("392.699")
+    assert tau0 == Decimal("162.975")
+    assert kw == Decimal("1.18402")
+    assert tau == Decimal("192.966")
+    assert answer == 193
+    assert abs(tau_b - 193) / 193 < 0.02
+    assert abs(tau_s - 193) / 193 > 0.02
     print("PASS")
 
 

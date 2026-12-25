@@ -6,63 +6,51 @@ Mechanical Engineering
 
 ## Prompt
 
-A steel crane hook has a rectangular section at the throat. The section is $20.0\ \text{mm}$ wide. The inner radius is $40.0\ \text{mm}$ and the outer radius is $80.0\ \text{mm}$. The hook carries $8.00\ \text{kN}$, and the line of the load passes through the centre of curvature of that section. Find the largest tensile stress in the throat section, in $\text{MPa}$.
+A helical compression spring has a mean coil diameter of $40.0\ \text{mm}$ and a wire diameter of $5.00\ \text{mm}$. It has $8$ active coils. An axial load of $200\ \text{N}$ is applied. Take $G = 80.0\ \text{GPa}$. Find the maximum shear stress in the wire, in $\text{MPa}$.
 
 The answer should be expressed in $\text{MPa}$. Report your final answer as a 3 significant figure number without units. Any intermediate calculations should be carried out to 6 significant figures. All unstated fundamental physical constants should be used to 4 significant figures.
 
 ## Final Answer
 
-$126$
+$193$
 
 ## Golden solution
 
-Step 1: The throat depth is $80.0 - 40.0 = 40.0000\ \text{mm}$.
+Step 1: The spring index is $\frac{40.0}{5.00} = 8.00000$.
 
-Step 2: The section area is $20.0 \times 40.0000 = 800.000\ \text{mm}^2$.
+Step 2: The wire section gives $d^3 = 5.00^3 = 125.000\ \text{mm}^3$.
 
-Step 3: The centroid radius of the rectangular section is $\frac{40.0 + 80.0}{2} = 60.0000\ \text{mm}$.
+Step 3: With $\pi = 3.14159$, $\pi d^3 = 3.14159 \times 125.000 = 392.699\ \text{mm}^3$.
 
-Step 4: The neutral radius of the curved rectangle is $\frac{40.0000}{\ln 2} = \frac{40.0000}{0.693147} = 57.7078\ \text{mm}$.
+Step 4: The uncorrected torsional shear stress is $\frac{8 \times 200 \times 40.0}{392.699} = 162.975\ \text{MPa}$.
 
-Step 5: The neutral radius sits inside the centroid by $60.0000 - 57.7078 = 2.29220\ \text{mm}$.
+Step 5: The Wahl factor for this index is $\frac{4 \times 8.00000 - 1}{4 \times 8.00000 - 4} + \frac{0.615}{8.00000} = 1.18402$.
 
-Step 6: The load line passes through the centre of curvature, so the moment at the throat is $8000.00 \times 60.0000 = 480000\ \text{N·mm}$.
+Step 6: The maximum shear stress, at the inner side of the coil, is $1.18402 \times 162.975 = 192.966\ \text{MPa}$.
 
-Step 7: The direct tensile stress is $\frac{8000.00}{800.000} = 10.0000\ \text{MPa}$.
+Step 7: To 3 significant figures that stress is $193\ \text{MPa}$.
 
-Step 8: The inner fibre is $57.7078 - 40.0 = 17.7078\ \text{mm}$ from the neutral radius.
-
-Step 9: The bending stress at the inner fibre is $\frac{480000 \times 17.7078}{800.000 \times 2.29220 \times 40.0} = 115.879\ \text{MPa}$ in tension.
-
-Step 10: The total stress at the inner fibre is $10.0000 + 115.879 = 125.879\ \text{MPa}$.
-
-Step 11: The outer fibre is $80.0 - 57.7078 = 22.2922\ \text{mm}$ from the neutral radius, and its bending stress is $\frac{480000 \times 22.2922}{800.000 \times 2.29220 \times 80.0} = 72.9394\ \text{MPa}$ in compression.
-
-Step 12: The total stress at the outer fibre is $10.0000 - 72.9394 = -62.9394\ \text{MPa}$, so the largest tensile stress is the inner-fibre value $125.879\ \text{MPa}$.
-
-Step 13: To 3 significant figures that stress is $126\ \text{MPa}$.
-
-Final Answer: $126$
+Final Answer: $193$
 
 ## Trap answer
 
-$100$
+$163$
 
-That is the straight-beam result: $\frac{P}{A} + \frac{M c}{I} = 10 + 90 = 100\ \text{MPa}$.
+That is the uncorrected torsional shear stress $\frac{8PD}{\pi d^3}$.
 
 ## Distractors
 
-$100$
-$115$
-$131$
-$141$
-$158$
+$163$
+$173$
+$183$
+$205$
+$220$
 
-$100$: uses the straight-beam formula $\frac{P}{A} + \frac{M c}{I}$.
-$115$: keeps only the curved-beam bending stress and drops the direct tension $\frac{P}{A}$.
-$131$: uses the centroid radius, not the neutral radius, in the curved-beam bending term, and drops $\frac{P}{A}$.
-$141$: uses the centroid radius in the curved-beam bending term and then adds $\frac{P}{A}$.
-$158$: adds the straight-beam bending stress to a doubled direct stress.
+$163$: uses $\frac{8PD}{\pi d^3}$ with no correction.
+$173$: adds only the direct-shear correction $1 + \frac{d}{2D}$.
+$183$: uses a guessed correction of $1.12$.
+$205$: multiplies the uncorrected stress by $1.26$.
+$220$: uses the outer coil diameter $45.0\ \text{mm}$ in place of the mean diameter.
 
 ## Error type
 
@@ -70,24 +58,20 @@ Conceptual or reasoning error
 
 ## New error type
 
-Straight-beam throat stress used on a curved crane hook.
+Helical-spring maximum stress taken without the coil-curvature correction.
 
-The throat of a crane hook is curved, and the load line does not pass through the centroid of that section. The section carries direct tension plus a curved-beam bending stress. The largest tensile stress is at the inner fibre, $126\ \text{MPa}$. The straight-beam formula gives $100\ \text{MPa}$.
+The largest shear stress in the wire is on the inner side of the coil. Coil curvature raises that stress above the plain torsion value. With the Wahl factor the stress is $193\ \text{MPa}$. The plain torsion value is $163\ \text{MPa}$. Adding only direct shear gives $173\ \text{MPa}$.
 
 ## Fairness check
 
-The prompt gives the hook, the rectangular throat, both radii, the width, the load, and the load line. No extra constant is needed. A person can compute the neutral radius and the two fibre stresses by hand. The prompt does not name the curved-beam formula.
+The prompt gives the mean diameter, the wire diameter, the coil count, the load, and $G$. The maximum shear stress is the inner-fibre value, so the curvature correction belongs in the answer. A person can compute the index and the corrected stress by hand. The prompt does not name the correction.
 
 ## Screen
 
-Blind hand-only runs on the exact prompt:
+Blind hand-only Grok 4.7 on the exact prompt gave $173$. That run added the direct-shear correction and stopped. The Wahl value is $193$.
 
-Grok 4.7: $126$, right.
-Grok 4.6: $141$, wrong.
-Composer 2.5: $115$, wrong.
-
-The pass gate for this hunt is a miss by Grok 4.7, or a miss by both Grok 4.6 and Composer 2.5. Both of those two missed.
+The earlier crane-hook prompt is dead: the platform runs all gave $126$.
 
 ## Registry check
 
-This type is not the Task 43 v2 tension field, not a wrinkled film, and not a thin web in shear. It is not the stability family and not core saturation timing. It is not the Task 58 shell, cage, or lathe.
+This type is not the Task 43 v2 tension field, not a wrinkled film, and not a thin web in shear. It is not the stability family and not core saturation timing. It is not the Task 58 shell, cage, lathe, or crane hook.
