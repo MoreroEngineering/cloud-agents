@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check the Task 56 thick-toroid flux linkage from the displayed golden lines."""
+"""Check the Task 56 finite-wire force from the displayed golden lines."""
 
 from decimal import Decimal, ROUND_HALF_UP
 import math
@@ -18,82 +18,47 @@ def three_sig(x):
 
 
 def main():
-    a = Decimal("0.0120000")
-    b = Decimal("0.0840000")
-    h = Decimal("0.0180000")
-    n = Decimal("250")
-    i = Decimal("1.50")
+    length = Decimal("0.0800000")
+    spacing = Decimal("0.0200000")
+    current = Decimal("50.0")
     mu = Decimal("1.25700e-6")
 
-    ratio = r6(b / a)
-    assert ratio == Decimal("7.00000")
+    span2 = r6(length * length + spacing * spacing)
+    assert span2 == Decimal("0.00680000")
 
-    ln_ratio = r6(Decimal(str(math.log(float(ratio)))))
-    assert ln_ratio == Decimal("1.94591")
+    root = r6(Decimal(str(math.sqrt(float(span2)))))
+    assert root == Decimal("0.0824621")
 
-    ni = r6(n * i)
-    assert ni == Decimal("375.000")
+    factor = r6(root - spacing)
+    assert factor == Decimal("0.0624621")
 
-    mu_ni = r6(mu * ni)
-    assert mu_ni == Decimal("0.000471375")
+    i2 = r6(current * current)
+    assert i2 == Decimal("2500.00")
+
+    mu_i2 = r6(mu * i2)
+    assert mu_i2 == Decimal("0.00314250")
 
     two_pi = r6(Decimal(str(2 * math.pi)))
     assert two_pi == Decimal("6.28319")
 
-    quot = r6(mu_ni / two_pi)
-    assert quot == Decimal("0.0000750216")
+    two_pi_d = r6(two_pi * spacing)
+    assert two_pi_d == Decimal("0.125664")
 
-    height_factor = r6(quot * h)
-    assert height_factor == Decimal("0.00000135039")
+    pref = r6(mu_i2 / two_pi_d)
+    assert pref == Decimal("0.0250072")
 
-    flux_one = r6(height_factor * ln_ratio)
-    assert flux_one == Decimal("0.00000262774")
+    force = r6(pref * factor)
+    assert force == Decimal("0.00156200")
 
-    linkage = r6(n * flux_one)
-    assert linkage == Decimal("0.000656935")
+    force_mn = r6(force * Decimal("1000"))
+    assert force_mn == Decimal("1.56200")
+    assert three_sig(force_mn) == 1.56
 
-    linkage_uwb = linkage * Decimal("1e6")
-    assert linkage_uwb == Decimal("656.935")
-    assert three_sig(linkage_uwb) == 657.0
+    trap = r6(pref * length)
+    assert three_sig(trap * Decimal("1000")) == 2.0
 
-    # Independent closed form, full pi, same given mu0.
-    exact = float(n * mu * n * i * h / Decimal(str(2 * math.pi)) * Decimal(str(math.log(7.0))) * Decimal("1e6"))
-    assert abs(exact - 656.9343545514646) < 1e-9
-    assert three_sig(exact) == 657.0
-
-    # Mean-radius trap, same displayed rounding.
-    radius = r6((a + b) / 2)
-    width = r6(b - a)
-    b_mean = r6(mu_ni / (two_pi * radius))
-    area = r6(h * width)
-    trap = r6(n * r6(b_mean * area) * Decimal("1e6"))
-    assert b_mean == Decimal("0.00156295")
-    assert trap == Decimal("506.395")
-    assert three_sig(trap) == 506.0
-
-    distractors = [506.0, 766.0, 591.0, 338.0, 289.0]
-    answer = 657.0
-    values = [answer] + distractors
-    for i, left in enumerate(values):
-        for right in values[i + 1 :]:
-            assert abs(left - right) / min(left, right) > 0.02
-
-    # Other named mistakes, full pi, land on the published distractors.
-    mu_f = 1.257e-6
-    r_geo = math.sqrt(0.012 * 0.084)
-    b_geo = mu_f * 250 * 1.50 / (2 * math.pi * r_geo)
-    assert three_sig(250 * b_geo * 0.018 * 0.072 * 1e6) == 766.0
-    b_mean_f = mu_f * 250 * 1.50 / (2 * math.pi * 0.048)
-    assert three_sig(250 * b_mean_f * 0.018 * 0.084 * 1e6) == 591.0
-    b_width = mu_f * 250 * 1.50 / (2 * math.pi * 0.072)
-    assert three_sig(250 * b_width * 0.018 * 0.072 * 1e6) == 338.0
-    b_outer = mu_f * 250 * 1.50 / (2 * math.pi * 0.084)
-    assert three_sig(250 * b_outer * 0.018 * 0.072 * 1e6) == 289.0
-
-    print("linkage_uWb", linkage_uwb)
-    print("answer", 657)
-    print("trap", 506)
-    print("all checks passed")
+    print("golden 1.56 mN")
+    print("trap", three_sig(trap * Decimal("1000")), "mN")
 
 
 if __name__ == "__main__":

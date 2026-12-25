@@ -1,31 +1,25 @@
-Step 1: The inner radius is $a = 12.0\ \text{mm} = 0.0120000\ \text{m}$.
+Step 1: The length of each wire is $L = 80.0\ \text{mm} = 0.0800000\ \text{m}$.
 
-Step 2: The outer radius is $b = 84.0\ \text{mm} = 0.0840000\ \text{m}$.
+Step 2: The centre spacing is $d = 20.0\ \text{mm} = 0.0200000\ \text{m}$.
 
-Step 3: The height is $h = 18.0\ \text{mm} = 0.0180000\ \text{m}$.
+Step 3: Then $L^2 + d^2 = 0.00640000 + 0.000400000 = 0.00680000\ \text{m}^2$.
 
-Step 4: The radius ratio is $\frac{b}{a} = \frac{0.0840000}{0.0120000} = 7.00000$.
+Step 4: The diagonal is $\sqrt{0.00680000} = 0.0824621\ \text{m}$.
 
-Step 5: The log of that ratio is $\ln 7.00000 = 1.94591$.
+Step 5: The finite-length factor is $0.0824621 - 0.0200000 = 0.0624621\ \text{m}$.
 
-Step 6: The ampere-turns are $N I = 250 \times 1.50 = 375.000\ \text{A}$.
+Step 6: The product of the currents is $I^2 = 50.0 \times 50.0 = 2500.00\ \text{A}^2$.
 
-Step 7: Then $\mu_0 N I = 1.25700 \times 10^{-6} \times 375.000 = 4.71375 \times 10^{-4}\ \text{T}\cdot\text{m}$.
+Step 7: Then $\mu_0 I^2 = 1.25700 \times 10^{-6} \times 2500.00 = 0.00314250\ \text{N}$.
 
 Step 8: The full turn is $2\pi = 6.28319$.
 
-Step 9: So $\frac{\mu_0 N I}{2\pi} = \frac{4.71375 \times 10^{-4}}{6.28319} = 7.50216 \times 10^{-5}\ \text{T}\cdot\text{m}$.
+Step 9: Then $2\pi d = 6.28319 \times 0.0200000 = 0.125664\ \text{m}$.
 
-Step 10: On a circle of radius $r$ inside the core, Ampere's law gives $B(r) = \frac{\mu_0 N I}{2\pi r}$. The field is larger near the hole than at the outer rim.
+Step 10: The force per metre of a long pair would be $\frac{\mu_0 I^2}{2\pi d} = \frac{0.00314250}{0.125664} = 0.0250072\ \text{N/m}$.
 
-Step 11: A strip of the section has area $h\, dr$, so the flux through one turn is $\Phi_1 = \frac{\mu_0 N I}{2\pi} h \ln\frac{b}{a}$.
+Step 11: The wires are finite, so the force is $F = 0.0250072 \times 0.0624621 = 0.00156200\ \text{N}$.
 
-Step 12: The height factor is $7.50216 \times 10^{-5} \times 0.0180000 = 1.35039 \times 10^{-6}\ \text{Wb}$.
+Step 12: That is $1.56200\ \text{mN}$, which is $1.56\ \text{mN}$ to 3 significant figures.
 
-Step 13: One turn then links $\Phi_1 = 1.35039 \times 10^{-6} \times 1.94591 = 2.62774 \times 10^{-6}\ \text{Wb}$.
-
-Step 14: The $250$ turns link $\lambda = 250 \times 2.62774 \times 10^{-6} = 6.56935 \times 10^{-4}\ \text{Wb}$.
-
-Step 15: That is $656.935\ \mu\text{Wb}$, which is $657\ \mu\text{Wb}$ to 3 significant figures.
-
-Final Answer: $657$
+Final Answer: $1.56$
