@@ -1,79 +1,63 @@
-"""Reproduce the stepped-collimator rate and the main wrong apertures."""
+"""Reproduce the detector entry rate and the main wrong readings."""
 
 import math
 from decimal import Decimal, ROUND_HALF_UP
 
-A = 1.60000e9  # Bq
+A = 2.00000e9  # Bq
 
 
 def round6(x):
     d = Decimal(repr(float(x)))
     if d == 0:
-        return Decimal("0")
+        return 0.0
     quant = Decimal(10) ** (d.adjusted() - 5)
     return float(d.quantize(quant, rounding=ROUND_HALF_UP))
-
-
-def cone_fraction(radius_m, length_m):
-    ratio = radius_m / length_m
-    alpha = math.atan(ratio)
-    return math.sin(alpha / 2.0) ** 2, alpha
 
 
 def three_sig(x):
     return float(f"{x:.3g}")
 
 
+def rate(distance_m, radius_m, angle_deg, use_cos=True):
+    area_factor = radius_m * radius_m
+    cosine = math.cos(math.radians(angle_deg)) if use_cos else 1.0
+    return A * area_factor * cosine / (4.0 * distance_m * distance_m)
+
+
 def golden_chain():
-    radius = round6(0.00800000)
-    length = round6(0.400000)
-    ratio = round6(radius / length)
-    alpha = round6(math.atan(ratio))
-    half = round6(alpha / 2.0)
-    sine = round6(math.sin(half))
-    frac = round6(sine * sine)
-    rate = round6(A * frac)
-    return {
-        "radius": radius,
-        "length": length,
-        "ratio": ratio,
-        "alpha": alpha,
-        "half": half,
-        "sine": sine,
-        "frac": frac,
-        "rate": rate,
-    }
+    r2 = round6(0.0600000**2 + 0.0800000**2)
+    r = round6(math.sqrt(r2))
+    a2 = round6(0.00500000**2)
+    four_r2 = round6(4.0 * r * r)
+    cosine = round6(math.cos(math.radians(35.0)))
+    frac = round6((a2 * cosine) / four_r2)
+    value = round6(A * frac)
+    return {"r2": r2, "r": r, "a2": a2, "four_r2": four_r2, "cosine": cosine, "frac": frac, "rate": value}
 
 
 def main():
-    frac, alpha = cone_fraction(0.008, 0.400)
-    rate = A * frac
-    # The outer rim clears the step: offset at 250 mm is 5 mm, and the narrow radius is 8 mm.
-    offset_at_step_mm = 8.0 * 250.0 / 400.0
+    distance = math.hypot(0.060, 0.080)
+    true = rate(distance, 0.005, 35.0, True)
     chain = golden_chain()
-
-    print(f"alpha = {alpha:.6f} rad")
-    print(f"cone fraction = {frac:.6e}")
-    print(f"rate = {rate:.6e} s^-1")
-    print(f"offset at step = {offset_at_step_mm:.6f} mm")
+    print(f"distance = {distance:.6f} m")
+    print(f"rate = {true:.6e} s^-1")
     print("golden chain", chain)
-    print(f"answer in 1e5 units = {rate / 1e5:.6f} -> {three_sig(rate / 1e5)}")
+    print(f"answer in 1e6 units = {true / 1e6:.6f} -> {three_sig(true / 1e6)}")
 
     traps = {
-        "step plane": A * cone_fraction(0.008, 0.250)[0],
-        "wide bore": A * cone_fraction(0.020, 0.400)[0],
-        "diameter as radius": A * cone_fraction(0.016, 0.400)[0],
-        "no half": A * 2.0 * cone_fraction(0.008, 0.400)[0],
-        "half wide": A * cone_fraction(0.020, 0.400)[0] / 2.0,
+        "no cosine": rate(distance, 0.005, 35.0, False),
+        "vertical rise as distance": rate(0.080, 0.005, 35.0, True),
+        "horizontal run as distance": rate(0.060, 0.005, 35.0, True),
+        "vertical rise and no cosine": rate(0.080, 0.005, 35.0, False),
+        "diameter as radius": rate(distance, 0.010, 35.0, True),
     }
     for name, value in traps.items():
-        print(f"{name}: {value / 1e5:.6f} -> {three_sig(value / 1e5)}")
+        print(f"{name}: {value / 1e6:.6f} -> {three_sig(value / 1e6)}")
 
-    assert offset_at_step_mm < 8.0
-    assert three_sig(rate / 1e5) == 1.60
-    assert three_sig(chain["rate"] / 1e5) == 1.60
-    assert three_sig(traps["wide bore"] / 1e5) == 9.98
-    assert three_sig(traps["step plane"] / 1e5) == 4.09
+    assert abs(distance - 0.100) < 1e-12
+    assert three_sig(true / 1e6) == 1.02
+    assert three_sig(chain["rate"] / 1e6) == 1.02
+    assert three_sig(traps["no cosine"] / 1e6) == 1.25
     print("ok")
 
 

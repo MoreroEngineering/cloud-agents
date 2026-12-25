@@ -1,16 +1,16 @@
-# Task 47 slot (v2 pickup), picture task: particles leaving a stepped hole in a concrete shield
+# Task 47 slot (v2 pickup), picture task: particles entering a tilted detector face
 
 Picture: `task47v2_diagram.png` (made by `make_diagram.py`). Check script: `verify_task47v2.py`.
 
 ## Subdomain
 
-Nuclear Engineering. The answer is a particle leak rate through a shield hole.
+Nuclear Engineering. The answer is a particle entry rate at a detector.
 
 ## Prompt
 
-The picture shows a concrete shield with a stepped hole. A point source sits on the axis at the inner face. Its activity is $1.60\ \text{GBq}$. The source emits particles isotropically. Concrete absorbs every particle that reaches it. There is no scatter, and the hole is empty. How many particles leave the shield each second through the opening on the outer face?
+The picture shows a point source and a small detector. The source activity is $2.00\ \text{GBq}$. The source emits particles isotropically. The space between the source and the detector is empty, so there is no attenuation and no scatter. The detector counts every particle that enters its front face. It counts none that hit the rim or the back. Take the distance and the direction of the incoming particles at the centre of the front face. How many particles enter the front face each second?
 
-The answer should be expressed in $10^{5}\ \text{s}^{-1}$. Report your final answer as a 3 significant figure number without units. Any intermediate calculations should be carried out to 6 significant figures. All unstated fundamental physical constants should be used to 4 significant figures.
+The answer should be expressed in $10^{6}\ \text{s}^{-1}$. Report your final answer as a 3 significant figure number without units. Any intermediate calculations should be carried out to 6 significant figures. All unstated fundamental physical constants should be used to 4 significant figures.
 
 ## Answer type
 
@@ -19,76 +19,72 @@ Decimal.
 ## Final Answer field
 
 ```
-$1.60$
+$1.02$
 ```
 
 ## Image description
 
-The picture has two views of a concrete shield. A note says that the dimensions are in $\text{mm}$.
+The picture shows a point source and a detector in one side view. A note says that the dimensions are in $\text{mm}$.
 
-The left view shows the outer face. The face is square. A circular opening sits at the centre of that face. Crossed centre lines mark the middle of the opening. The label under the face reads $\text{Narrow opening}$. A horizontal dimension under that label gives the opening diameter as $16.0$.
+The source is a black dot on the left. The label under the dot reads $\text{Source}$. A dotted horizontal line runs from the source toward the right. A dashed line runs from the source up and to the right, to the centre of the detector. That dashed line is the line of sight.
 
-The right view is a section through the shield. The inner face is on the left of this view, and the outer face is on the right. A centre line runs along the axis from the inner face to past the outer face. A black dot sits on the inner face, on that centre line. The label next to the dot reads $\text{Source}$.
+The detector sits above and to the right of the source. The label to the left of the detector reads $\text{Detector}$. The label under that reads $\text{Front face}$. The front face is the long side of the detector that looks toward the source. A dot marks the centre of the detector.
 
-The hole through the shield has two bores. From the inner face, a wide bore runs inward to a step. The label in the concrete above that bore reads $\text{Wide bore}$. A vertical dimension to the left of the inner face gives the wide bore diameter as $40.0$. The extension lines of that dimension meet the top and bottom of the wide bore at the inner face.
+An arrow leaves the detector centre and points up and to the right. The label at the arrow tip reads $\text{Normal}$. An arc joins the line of sight and the normal. The angle on that arc is $35.0^\circ$.
 
-At the step, the hole becomes narrower. From the step to the outer face, a narrow bore continues. The label in the concrete above that bore reads $\text{Narrow bore}$. The narrow bore opens on the outer face. The outer-face view is the view of that same opening.
+A dimension along the back of the detector gives the front-face diameter as $10.0$.
 
-A horizontal dimension under the section gives the distance from the inner face to the step as $250.0$. A second horizontal dimension under that one gives the distance from the inner face to the outer face as $400.0$.
+A horizontal dimension under the source line gives the horizontal distance from the source to the detector centre as $60.0$. The extension lines of that dimension drop from the source and from the detector centre. A vertical dimension on the right gives the vertical distance from the source line to the detector centre as $80.0$. The extension lines of that dimension run from the source line and from the detector centre.
 
-The concrete fills the shield above the wide bore, below the wide bore, above the narrow bore, and below the narrow bore. The source dot lies on the axis, in the plane of the inner face. The wide bore is open from the inner face to the step. The narrow bore is open from the step to the outer face. The step is the flat face where the wide bore ends and the narrow bore begins. The axis passes through the centre of both bores and through the centre of the opening on the outer face.
+The detector sits at the end of the $60.0$ horizontal offset and the $80.0$ vertical offset. The normal is the direction the front face looks. The $35.0^\circ$ angle is the angle between that normal and the line of sight. The $10.0$ dimension is the diameter of the front face.
 
 ## Golden solution
 
-Step 1: The outer-face view gives the narrow opening diameter as $16.0\ \text{mm}$, so the narrow radius is $r = 8.00000\ \text{mm} = 0.00800000\ \text{m}$.
+Step 1: The picture gives the horizontal offset as $60.0\ \text{mm} = 0.0600000\ \text{m}$.
 
-Step 2: The section gives the shield thickness as $400.0\ \text{mm}$, so the distance from the source to the outer face is $L = 0.400000\ \text{m}$.
+Step 2: The vertical offset is $80.0\ \text{mm} = 0.0800000\ \text{m}$.
 
-Step 3: The wide bore diameter is $40.0\ \text{mm}$, so its radius is $20.0000\ \text{mm}$.
+Step 3: The distance from the source to the detector centre is $r = \sqrt{0.0600000^{2} + 0.0800000^{2}} = 0.100000\ \text{m}$.
 
-Step 4: The step is $250.0\ \text{mm}$ from the inner face.
+Step 4: The front face diameter is $10.0\ \text{mm}$, so the radius is $5.00000\ \text{mm} = 0.00500000\ \text{m}$.
 
-Step 5: A ray from the source to the rim of the outer opening is $5.00000\ \text{mm}$ off the axis at the step.
+Step 5: The face area uses $a^{2} = 0.00500000^{2} = 2.50000 \times 10^{-5}\ \text{m}^{2}$.
 
-Step 6: That offset is inside the $8.00000\ \text{mm}$ narrow radius, so the outer rim sets the limiting angle.
+Step 6: The denominator is $4 r^{2} = 4 \times 0.100000^{2} = 0.0400000\ \text{m}^{2}$.
 
-Step 7: The half-angle obeys $\frac{r}{L} = \frac{0.00800000}{0.400000} = 0.0200000$.
+Step 7: The picture gives the angle between the face normal and the line of sight as $35.0^\circ$. Its cosine is $0.819152$.
 
-Step 8: So $\alpha = \arctan(0.0200000) = 0.0199973\ \text{rad}$.
+Step 8: The projected factor is $a^{2} \cos 35.0^\circ = 2.50000 \times 10^{-5} \times 0.819152 = 2.04788 \times 10^{-5}\ \text{m}^{2}$.
 
-Step 9: Half of that angle is $\frac{\alpha}{2} = 0.00999865\ \text{rad}$.
+Step 9: The fraction of emissions that enter the face is $\frac{2.04788 \times 10^{-5}}{0.0400000} = 5.11970 \times 10^{-4}$.
 
-Step 10: Then $\sin\left(\frac{\alpha}{2}\right) = 0.00999848$.
+Step 10: The activity is $A = 2.00\ \text{GBq} = 2.00000 \times 10^{9}\ \text{s}^{-1}$.
 
-Step 11: The share of isotropic emissions that enter the cone is $\sin^{2}\left(\frac{\alpha}{2}\right) = 9.99696 \times 10^{-5}$.
+Step 11: The entry rate is $2.00000 \times 10^{9} \times 5.11970 \times 10^{-4} = 1.02394 \times 10^{6}\ \text{s}^{-1}$.
 
-Step 12: The activity is $A = 1.60\ \text{GBq} = 1.60000 \times 10^{9}\ \text{s}^{-1}$.
+Step 12: In the requested unit that is $1.02394$. To 3 significant figures the answer is $1.02$.
 
-Step 13: The exit rate is $1.60000 \times 10^{9} \times 9.99696 \times 10^{-5} = 1.59951 \times 10^{5}\ \text{s}^{-1}$.
-
-Step 14: In the requested unit that is $1.59951$. To 3 significant figures the answer is $1.60$.
-
-Final Answer: $1.60$
+Final Answer: $1.02$
 
 ## Distractors
 
 ```
-$3.20$
-$4.09$
-$4.99$
-$6.39$
-$9.98$
+$1.25$
+$1.60$
+$1.95$
+$2.84$
+$4.10$
 ```
 
-- $3.20$: uses $1 - \cos\alpha$ and drops the factor $\frac{1}{2}$.
-- $4.09$: sets the limiting angle at the step, with length $250.0\ \text{mm}$ and the narrow radius.
-- $4.99$: takes half of the wide-bore rate.
-- $6.39$: uses the $16.0\ \text{mm}$ diameter as the radius.
-- $9.98$: uses the $40.0\ \text{mm}$ wide bore over the full $400.0\ \text{mm}$ thickness.
+- $1.25$: uses the face area and drops the cosine of the $35.0^\circ$ angle.
+- $1.60$: uses the $80.0\ \text{mm}$ rise as the distance.
+- $1.95$: uses the $80.0\ \text{mm}$ rise as the distance and drops the cosine.
+- $2.84$: uses the $60.0\ \text{mm}$ run as the distance.
+- $4.10$: uses the $10.0\ \text{mm}$ diameter as the radius.
 
 ## Trap answer
 
-$9.98$
+$1.25$
 
 ## Error type
 
@@ -96,30 +92,29 @@ Reasoning error (image read correctly).
 
 ## Failure justification (draft until a platform block is picked)
 
-The mistake is in the step that picks the opening. The response reads the $40.0\ \text{mm}$ wide bore and the $400.0\ \text{mm}$ thickness, then uses that wide cone and reports $9.98$.
+The mistake is in the step that turns fluence into a count. The response reads the offsets, the diameter, and the $35.0^\circ$ angle, then multiplies the centre fluence by the face area and reports $1.25$.
 
-That rate counts every ray that clears the wide bore. The picture shows a step, and past the step the hole is only $16.0\ \text{mm}$ across.
+That count treats the face as if it stood square to the incoming particles. The picture shows the normal $35.0^\circ$ off the line of sight, so the face catches only the projected part of the beam.
 
-A ray that clears the wide bore can still hit the step or the narrow wall. Only rays inside the narrow outer rim leave the shield.
-
-The exit rate from the narrow cone is $1.60$ in the requested unit. The wide-bore value is more than six times that rate.
+The entry rate with that projection is $1.02$ in the requested unit. Dropping the cosine makes the rate about $23\%$ high.
 
 ## Fairness check
 
-The prompt states a point source, isotropic emission, no scatter, and absorption in the concrete. The picture gives both bore diameters, the step position, and the shield thickness. A reader who uses the wide bore is using an opening that the drawing shows is not the exit. A reader who checks the step and uses the narrow rim reaches $1.60$ by hand. The two values differ by far more than $2\%$.
+The prompt states a point source, isotropic emission, an empty path, and a count of particles that enter the front face. It also says to take the distance and the direction at the centre of that face. The picture gives both offsets, the face diameter, and the $35.0^\circ$ angle. A reader who drops the cosine gets $1.25$. A reader who projects the face reaches $1.02$ by hand. The two values differ by more than $2\%$.
 
-The figure is a plain face view and a plain section. Labels are large, and every length needed for the solve is written as a number.
+A face integral over the $10.0\ \text{mm}$ disk changes the rate by well under $2\%$, and it still rounds to $1.02$.
+
+The figure is a plain side view. Every length and the angle are written as numbers.
 
 ## Why this does not repeat the registry
 
-The disk-source fluence draft used a point-source formula on a finite disk. That is the near-zone inverse-square miss, and a light-panel near-zone probe is already on the dead list. It also let one comparison of the disk radius and the standoff give the trap away.
+The stepped-hole prompt was solved by a blind hand solver, because the outer narrow opening set the escape cone at once. That package is withdrawn.
 
-This item asks for the particle rate through a stepped shield hole. The miss is the wrong aperture, not a point-source fluence, not a lumped wave model, not rotor growth, and not a stability or saturation check. The Task 47 slot may use one new kin of a broken approximation. This package does not reuse the kins already logged.
+This item asks for the entry rate at a tilted detector face. The miss is dropping the projection of the face, not a collimator cone, not a point-source disk fluence, not a lumped wave model, and not a stability check.
 
 ## Notes (not for the form)
 
-- Read `/cursor/stores/bot/hurricane-memory/` before this audit, including the registry, the picture rules, and the Task 47 files.
-- The disk-source package was replaced. Its answer $4.96$ and trap $7.16$ are withdrawn.
-- `verify_task47v2.py` checks the cone fraction, the step clearance, and the 3 significant figure values.
-- Platform models and local Claude solvers were not run from this environment.
-- Golden values use the half-angle identity so $1 - \cos\alpha$ does not lose the rate when $\cos\alpha$ is rounded to 6 significant figures.
+- The blind Cursor Auto solver answered $1.60$ on the stepped-hole prompt. That prompt is replaced.
+- `verify_task47v2.py` checks the centre rate and the 3 significant figure values.
+- A numerical face integral for the $10.0\ \text{mm}$ disk gives $1.02363 \times 10^{6}\ \text{s}^{-1}$, which also rounds to $1.02$.
+- Local Claude solvers were not run from this environment. The new prompt still needs a fresh blind check.
