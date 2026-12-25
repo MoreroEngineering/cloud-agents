@@ -1,51 +1,52 @@
-"""Draw the Task 47 v2 binary eutectic phase diagram."""
+"""Draw the Task 47 v2 Evans polarization diagram."""
 
 from pathlib import Path
 
 import matplotlib.pyplot as plt
+import numpy as np
 
 OUT = Path(__file__).resolve().parent / "task47v2_diagram.png"
 
 
 def main():
-    fig = plt.figure(figsize=(10.8, 7.6), dpi=200, facecolor="white")
-    ax = fig.add_axes([0.10, 0.12, 0.84, 0.78])
+    fig = plt.figure(figsize=(10.6, 7.4), dpi=200, facecolor="white")
+    ax = fig.add_axes([0.12, 0.12, 0.80, 0.78])
 
-    # Composition axis in wt% B, temperature axis in deg C.
-    # Key points, all labelled on the diagram.
-    # A melts at 650, B melts at 450, eutectic at 180 C and 60.0 wt% B.
-    # Alpha holds 20.0 wt% B at the eutectic, beta holds 90.0 wt% B.
+    # Intersection of the equal-area current-density curves.
+    log_i0 = -5.0
+    e0 = -0.400
+    ba = 0.060
+    bc = 0.120
 
-    ax.plot([0, 20, 60], [650, 180, 180], color="black", lw=1.6)
-    ax.plot([60, 90, 100], [180, 180, 450], color="black", lw=1.6)
-    ax.plot([0, 20], [650, 180], color="black", lw=1.6)
-    ax.plot([100, 90], [450, 180], color="black", lw=1.6)
-    ax.plot([20, 12], [180, 40], color="black", lw=1.6)
-    ax.plot([90, 96], [180, 40], color="black", lw=1.6)
-    ax.plot([20, 90], [180, 180], color="black", lw=1.6)
+    log_i = np.linspace(-6.6, -3.4, 200)
+    e_an = e0 + ba * (log_i - log_i0)
+    e_ca = e0 - bc * (log_i - log_i0)
 
-    # Alloy line
-    ax.plot([35, 35], [40, 620], color="black", lw=1.0, ls=(0, (4, 2)))
+    ax.plot(log_i, e_an, color="black", lw=1.8)
+    ax.plot(log_i, e_ca, color="black", lw=1.8)
+    ax.plot([log_i0], [e0], "ko", ms=6)
 
-    ax.set_xlim(0, 100)
-    ax.set_ylim(0, 720)
-    ax.set_xlabel("Composition, wt% B", fontsize=12)
-    ax.set_ylabel("Temperature, °C", fontsize=12)
-    ax.set_xticks([0, 20, 35, 60, 90, 100])
-    ax.set_xticklabels(["0", "20.0", "35.0", "60.0", "90.0", "100"])
-    ax.set_yticks([0, 180, 450, 650])
-    ax.set_yticklabels(["0", "180", "450", "650"])
+    ax.set_xlim(-6.8, -3.2)
+    ax.set_ylim(-0.78, -0.08)
+    ax.set_xlabel(r"$\log_{10}(i\,/\,\mathrm{A\,cm^{-2}})$", fontsize=12)
+    ax.set_ylabel(r"$E$ vs SHE, V", fontsize=12)
+    ax.set_xticks([-6.5, -6.0, -5.5, -5.0, -4.5, -4.0, -3.5])
+    ax.set_yticks([-0.7, -0.6, -0.5, -0.4, -0.3, -0.2, -0.1])
     ax.tick_params(labelsize=10)
+    ax.grid(False)
 
-    ax.text(8, 560, r"$\alpha$", fontsize=13)
-    ax.text(94, 360, r"$\beta$", fontsize=13)
-    ax.text(48, 500, "Liquid", fontsize=12)
-    ax.text(48, 100, r"$\alpha + \beta$", fontsize=12)
-    ax.text(30, 250, r"$\alpha$ + liquid", fontsize=11)
-    ax.text(68, 250, "liquid + $\\beta$", fontsize=11)
-    ax.text(36.2, 600, "Alloy", fontsize=11)
-
-    ax.text(35, 28, "35.0", ha="center", va="top", fontsize=10)
+    ax.text(-4.05, -0.26, "Anodic", fontsize=12)
+    ax.text(-4.05, -0.62, "Cathodic", fontsize=12)
+    ax.text(-6.65, -0.14, r"$b_a = 0.0600$ V", fontsize=11)
+    ax.text(-6.65, -0.74, r"$b_c = 0.120$ V", fontsize=11)
+    ax.annotate(
+        "Intersection\n" + r"$i = 1.00 \times 10^{-5}$" + "\n" + r"$E = -0.400$",
+        xy=(log_i0, e0),
+        xytext=(-6.35, -0.34),
+        fontsize=10,
+        arrowprops=dict(arrowstyle="->", color="black", lw=1.0),
+        va="center",
+    )
 
     fig.savefig(OUT, dpi=220, facecolor="white")
     plt.close(fig)
