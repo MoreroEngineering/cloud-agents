@@ -1,16 +1,16 @@
-# Task 47 slot (v2 pickup), picture task: fluence behind a stepped lead shield
+# Task 47 slot (v2 pickup), picture task: arterial oxygen after two lung paths mix
 
 Picture: `task47v2_diagram.png` (made by `make_diagram.py`). Check script: `verify_task47v2.py`.
 
 ## Subdomain
 
-Nuclear Engineering. The answer is an uncollided fluence rate behind a lead shield.
+Biomedical Engineering. The answer is the oxygen partial pressure of mixed arterial blood.
 
 ## Prompt
 
-The picture shows a lead shield between a source and a detector. The source activity is $2.00\ \text{GBq}$. The source emits particles isotropically. The lead attenuation coefficient is $0.0200\ \text{mm}^{-1}$. There is no scatter, and the space outside the lead is empty. What is the uncollided particle fluence rate at the detector?
+The picture shows mixed venous blood splitting into two paths and then mixing again. Path A bypasses the alveoli. Path B passes through the alveoli. The printed table gives the oxygen saturation of this blood. Between the printed partial pressures, the saturation changes linearly. The hemoglobin concentration is $15.0\ \text{g/dL}$. Each gram of hemoglobin binds $1.34\ \text{mL}$ of oxygen when fully saturated. Dissolved oxygen is $0.00310\ \text{mL}$ per $\text{dL}$ for each $\text{mmHg}$ of oxygen partial pressure. What is the oxygen partial pressure of the mixed arterial blood?
 
-The answer should be expressed in $10^{9}\ \text{m}^{-2}\ \text{s}^{-1}$. Report your final answer as a 3 significant figure number without units. Any intermediate calculations should be carried out to 6 significant figures. All unstated fundamental physical constants should be used to 4 significant figures.
+The answer should be expressed in $\text{mmHg}$. Report your final answer as a 3 significant figure number without units. Any intermediate calculations should be carried out to 6 significant figures. All unstated fundamental physical constants should be used to 4 significant figures.
 
 ## Answer type
 
@@ -19,68 +19,82 @@ Decimal.
 ## Final Answer field
 
 ```
-$2.94$
+$59.0$
 ```
 
 ## Image description
 
-The picture is a side view of a lead shield. A note says that the dimensions are in $\text{mm}$. A horizontal base line runs under the shield.
+The left side of the picture shows the blood paths. Mixed venous blood enters at the top. The label on that box gives its oxygen partial pressure as $40.0\ \text{mmHg}$. The flow then splits into path A and path B.
 
-The source is a black dot to the left of the shield. The label above the dot reads Source. A vertical dimension to the left of the source gives the source height above the base as $6.00$.
+Path A has flow share $0.350$. The path A box says that this path bypasses the alveoli. Blood leaves path A at an oxygen partial pressure of $40.0\ \text{mmHg}$. Path B has flow share $0.650$. The path B box says that this path passes through the alveoli. Blood leaves path B at an oxygen partial pressure of $100\ \text{mmHg}$.
 
-The shield has two lead blocks. The lower block runs from the left face of the shield to the right face. The label inside the lower block reads Lead. A vertical dimension to the right of the shield gives the lower block height as $18.0$. A horizontal dimension under the shield gives the lower block length as $60.0$.
+The two paths join below those boxes. The mixed arterial blood is collected after the join. The box for that blood says that no oxygen is added after mixing. A note under the paths says that the two flow shares add to $1$.
 
-The upper block sits on the right part of the lower block. The label inside the upper block reads Lead. A vertical dimension to the right of the upper block gives its height as $32.0$. A horizontal dimension above the open recess gives the recess length as $30.0$. The recess is the open space above the left part of the lower block and to the left of the upper block.
+The right side shows the oxygen saturation curve for this blood. The horizontal axis is oxygen partial pressure from $0$ to $120\ \text{mmHg}$. The vertical axis is oxygen saturation from $0$ to $1.05$. Marked points sit on the curve at every $10\ \text{mmHg}$ from $10\ \text{mmHg}$ to $120\ \text{mmHg}$. The point at $40\ \text{mmHg}$ is labeled $0.749$. The point at $100\ \text{mmHg}$ is labeled $0.977$.
 
-A horizontal dimension above the source and the shield gives the distance from the source to the left face of the shield as $40.0$.
-
-The detector is an open circle to the right of the shield. The label above the circle reads Detector. A vertical dimension to the right of the detector gives the detector height above the base as $42.0$. A horizontal dimension under the base gives the distance from the source to the detector as $150$.
-
-The source, the shield, and the detector all stand on the same side of the base line. The upper block starts $30.0\ \text{mm}$ to the right of the left face of the lower block. The right face of the upper block is the right face of the shield.
+A table under the curve lists the printed saturations. At $10\ \text{mmHg}$ the saturation is $0.097$. At $20\ \text{mmHg}$ it is $0.320$. At $30\ \text{mmHg}$ it is $0.574$. At $40\ \text{mmHg}$ it is $0.749$. At $50\ \text{mmHg}$ it is $0.850$. At $60\ \text{mmHg}$ it is $0.906$. At $70\ \text{mmHg}$ it is $0.938$. At $80\ \text{mmHg}$ it is $0.957$. At $90\ \text{mmHg}$ it is $0.969$. At $100\ \text{mmHg}$ it is $0.977$. At $110\ \text{mmHg}$ it is $0.983$. At $120\ \text{mmHg}$ it is $0.987$.
 
 ## Golden solution
 
-Step 1: The detector is $150\ \text{mm}$ from the source and $36.0\ \text{mm}$ above it, so the line of sight rises by $0.240000\ \text{mm}$ for each $1\ \text{mm}$ of travel.
+Step 1: Path B leaves the alveoli at $100\ \text{mmHg}$, and the printed saturation there is $0.977000$.
 
-Step 2: At the source face of the shield, $40.0\ \text{mm}$ from the source, the line of sight is $15.6000\ \text{mm}$ above the base. The lower lip is $18.0\ \text{mm}$ high, so the line enters the lead.
+Step 2: The hemoglobin bound oxygen on path B is $1.34000 \times 15.0000 \times 0.977000 = 19.6377\ \text{mL/dL}$.
 
-Step 3: The line leaves the top of the lip at $18.0\ \text{mm}$, which is $50.0\ \text{mm}$ from the source. It then crosses the recess and enters the upper block at $70.0\ \text{mm}$ from the source.
+Step 3: The dissolved oxygen on path B is $0.00310000 \times 100.000 = 0.310000\ \text{mL/dL}$.
 
-Step 4: The line stays in the upper block to the far face at $100\ \text{mm}$. The lead spans $10.0\ \text{mm} + 30.0\ \text{mm} = 40.0000\ \text{mm}$ along the horizontal.
+Step 4: The oxygen content on path B is $19.6377 + 0.310000 = 19.9477\ \text{mL/dL}$.
 
-Step 5: The slant factor is $\sqrt{1 + 0.240000^{2}} = 1.02840$, so the lead path is $40.0000 \times 1.02840 = 41.1360\ \text{mm}$.
+Step 5: Path A leaves at $40.0000\ \text{mmHg}$, and the printed saturation there is $0.749000$.
 
-Step 6: Then $\mu x = 0.0200000 \times 41.1360 = 0.822720$, and $e^{-\mu x} = 0.439235$.
+Step 6: The hemoglobin bound oxygen on path A is $1.34000 \times 15.0000 \times 0.749000 = 15.0549\ \text{mL/dL}$.
 
-Step 7: The source-to-detector distance is $\sqrt{150^{2} + 36.0^{2}} = 154.260\ \text{mm} = 0.154260\ \text{m}$.
+Step 7: The dissolved oxygen on path A is $0.00310000 \times 40.0000 = 0.124000\ \text{mL/dL}$.
 
-Step 8: The unattenuated fluence rate is $\frac{2.00000 \times 10^{9}}{4\pi \times 0.154260^{2}} = 6.68827 \times 10^{9}\ \text{m}^{-2}\ \text{s}^{-1}$.
+Step 8: The oxygen content on path A is $15.0549 + 0.124000 = 15.1789\ \text{mL/dL}$.
 
-Step 9: The fluence rate at the detector is $6.68827 \times 10^{9} \times 0.439235 = 2.93772 \times 10^{9}\ \text{m}^{-2}\ \text{s}^{-1}$.
+Step 9: Path B carries the share $0.650000 \times 19.9477 = 12.9660\ \text{mL/dL}$.
 
-Step 10: In the requested unit that is $2.93772$. To 3 significant figures the answer is $2.94$.
+Step 10: Path A carries the share $0.350000 \times 15.1789 = 5.31262\ \text{mL/dL}$.
 
-Final Answer: $2.94$
+Step 11: The mixed arterial content is $12.9660 + 5.31262 = 18.2786\ \text{mL/dL}$.
+
+Step 12: Fully saturated blood binds $1.34000 \times 15.0000 = 20.1000\ \text{mL/dL}$.
+
+Step 13: The printed saturation is $0.850000$ at $50.0000\ \text{mmHg}$ and $0.906000$ at $60.0000\ \text{mmHg}$.
+
+Step 14: The saturation slope on that stretch is $\frac{0.906000 - 0.850000}{10.0000} = 0.00560000$ per $\text{mmHg}$.
+
+Step 15: On that stretch the content rises by $20.1000 \times 0.00560000 + 0.00310000 = 0.115660\ \text{mL/dL}$ for each $\text{mmHg}$.
+
+Step 16: At $50.0000\ \text{mmHg}$ the content is $20.1000 \times 0.850000 + 0.00310000 \times 50.0000 = 17.2400\ \text{mL/dL}$.
+
+Step 17: The mixed content sits $18.2786 - 17.2400 = 1.03860\ \text{mL/dL}$ above the content at $50.0000\ \text{mmHg}$.
+
+Step 18: The pressure rise on that stretch is $\frac{1.03860}{0.115660} = 8.97977\ \text{mmHg}$.
+
+Step 19: The mixed arterial pressure is $50.0000 + 8.97977 = 58.9798\ \text{mmHg}$, which is $59.0\ \text{mmHg}$ to 3 significant figures.
+
+Final Answer: $59.0$
 
 ## Distractors
 
 ```
-$1.95$
-$3.11$
-$3.61$
-$5.44$
-$6.69$
+$79.0$
+$70.0$
+$61.0$
+$52.8$
+$48.1$
 ```
 
-- $1.95$: takes the lead path as the full $60.0\ \text{mm}$ shield length.
-- $3.11$: uses the $150\ \text{mm}$ horizontal span as the source-to-detector distance.
-- $3.61$: counts only the upper block and leaves out the lower lip.
-- $5.44$: counts only the lower lip and leaves out the upper block.
-- $6.69$: treats the line of sight as clear and leaves out the lead.
+- $79.0$: averages the two path pressures with the flow shares, $0.650 \times 100 + 0.350 \times 40.0$.
+- $70.0$: takes the plain mean of $100\ \text{mmHg}$ and $40.0\ \text{mmHg}$.
+- $61.0$: puts the larger flow share on the venous pressure, $0.350 \times 100 + 0.650 \times 40.0$.
+- $52.8$: averages the two path contents with equal weights, then reads the pressure from the curve.
+- $48.1$: swaps the two flow shares when mixing the contents, then reads the pressure from the curve.
 
 ## Trap answer
 
-$6.69$
+$79.0$
 
 ## Error type
 
@@ -88,28 +102,30 @@ Reasoning error (image read correctly).
 
 ## Failure justification (draft until a platform block is picked)
 
-The mistake is in the path from the source to the detector. The response reads the recess, treats the line of sight as clear, and reports $6.69$.
+The mistake is in the mixing step. The response reads both path pressures and both flow shares, then averages the pressures and reports $79.0$.
 
-The picture shows the detector above the source and a lower lip in front of the recess. The line of sight enters that lip, crosses the recess, and then passes through the upper block. The lead on that line attenuates the beam.
+Oxygen adds as content, not as partial pressure. Path B leaves at saturation $0.977$ and path A leaves at saturation $0.749$. After those contents are mixed with the flow shares, the curve gives $59.0\ \text{mmHg}$.
 
-The fluence rate at the detector is $2.94$ in the requested unit. Leaving out the lead makes the rate more than twice as high.
+The pressure average ignores the bend in the saturation curve. The reported pressure is $20\ \text{mmHg}$ above the mixed value.
 
 ## Fairness check
 
-The prompt gives the activity, the attenuation coefficient, and says there is no scatter. The picture gives every length needed to trace the line of sight. A reader who treats the line as clear gets $6.69$. A reader who follows the line through the lip and the upper block reaches $2.94$ by hand. The two values differ by more than $2\%$.
+The picture gives both path pressures, both flow shares, and the printed saturations. The prompt gives the hemoglobin and the two oxygen coefficients. A reader who averages the pressures gets $79.0$. A reader who mixes the oxygen contents and reads the curve reaches $59.0$ by hand. The two values differ by more than $2\%$.
 
-A separate ray check of the same rectangles gives a lead path of $41.136\ \text{mm}$, matching the hand path.
+The same content mix, inverted on the printed straight segments, gives $58.9798\ \text{mmHg}$. A direct inversion of the same segments gives $58.9799\ \text{mmHg}$. Both round to $59.0$.
 
-The figure is a plain section. Each dimension is tied to the feature it measures.
+The figure is a plain path diagram beside a labeled curve. Each printed saturation matches the marked point on the curve.
 
 ## Why this does not repeat the registry
 
-The aircraft-lift prompt is withdrawn. Its angle labels floated, and the lift was a one-line balance.
+The stepped-shield prompt is withdrawn. Both blind solvers read the shield dimensions and solved the ray path on the first try.
 
-This item is a stepped shield. The miss is treating the line of sight as clear when the drawing puts lead on that line. The solve then needs the clipped path, the slant length, and the attenuation. It is not a one-line lift balance, not a pipeline trace, and not a lumped wave model.
+This item asks for the arterial oxygen pressure after an unventilated path mixes with a ventilated path. The miss is averaging the partial pressures instead of mixing the oxygen contents and reading the saturation curve. It is not a shield path, not a solid-angle fluence, and not a lumped wave model.
 
 ## Notes (not for the form)
 
-- Hand check: slope $0.240000$, path $41.1360\ \text{mm}$, $\mu x = 0.822720$, transmission $0.439235$, distance $0.154260\ \text{m}$, fluence $2.93772 \times 10^{9}$, which rounds to $2.94$.
-- `verify_task47v2.py` ray-traces the lead rectangles and matches the hand path.
-- This prompt still needs the external blind check.
+- Hand check: path B content $19.9477\ \text{mL/dL}$, path A content $15.1789\ \text{mL/dL}$, mixed content $18.2786\ \text{mL/dL}$, pressure $58.9798\ \text{mmHg}$, which rounds to $59.0$.
+- Pressure average trap: $79.0\ \text{mmHg}$.
+- `verify_task47v2.py` repeats the rounded chain and the direct inversion.
+- No local blind solver is installed in this workspace. This prompt still needs the external blind check.
+- The paralyzable-counter upper branch was not used. An earlier probe log records that trap as already solved.
