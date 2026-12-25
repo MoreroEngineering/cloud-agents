@@ -1,61 +1,64 @@
-"""Draw the Task 47 v2 heated-tube and bypass figure."""
+"""Draw the Task 47 v2 sampled-loop block diagram."""
 
 from pathlib import Path
 
 import matplotlib.pyplot as plt
-from matplotlib.patches import FancyBboxPatch, Rectangle
+from matplotlib.patches import Circle, FancyBboxPatch, Rectangle
 
 OUT = Path(__file__).resolve().parent / "task47v2_diagram.png"
 
 
-def dim_h(ax, x0, x1, y, text):
-    ax.annotate("", xy=(x1, y), xytext=(x0, y), arrowprops=dict(arrowstyle="<->", color="black", lw=1.1))
-    ax.plot([x0, x0], [y - 1.6, y + 1.6], color="black", lw=1.0)
-    ax.plot([x1, x1], [y - 1.6, y + 1.6], color="black", lw=1.0)
-    ax.text((x0 + x1) / 2.0, y - 3.2, text, ha="center", va="top", fontsize=12)
+def block(ax, x, y, w, h, text):
+    ax.add_patch(Rectangle((x, y), w, h, facecolor="white", edgecolor="black", lw=1.3))
+    ax.text(x + w / 2, y + h / 2, text, ha="center", va="center", fontsize=11)
+
+
+def arrow(ax, x0, y0, x1, y1):
+    ax.annotate("", xy=(x1, y1), xytext=(x0, y0), arrowprops=dict(arrowstyle="->", color="black", lw=1.2))
 
 
 def main():
-    fig = plt.figure(figsize=(11.6, 7.6), dpi=200, facecolor="white")
-    ax = fig.add_axes([0.04, 0.05, 0.92, 0.88])
-    ax.set_xlim(-10, 150)
-    ax.set_ylim(-28, 118)
+    fig = plt.figure(figsize=(12.8, 6.4), dpi=200, facecolor="white")
+    ax = fig.add_axes([0.03, 0.06, 0.94, 0.86])
+    ax.set_xlim(0, 160)
+    ax.set_ylim(0, 78)
     ax.set_aspect("equal")
     ax.axis("off")
 
-    ax.text(70, 110, "Heated tube and bypass tube", ha="center", va="center", fontsize=15)
-    ax.text(70, 103, "Dimensions in mm", ha="center", va="center", fontsize=11)
+    ax.text(80, 72, "Sampled loop with a feedback delay", ha="center", va="center", fontsize=15)
 
-    # Headers
-    ax.add_patch(FancyBboxPatch((18, 78), 104, 12, boxstyle="square,pad=0", facecolor="#f7f7f7", edgecolor="black", lw=1.3))
-    ax.add_patch(FancyBboxPatch((18, 8), 104, 12, boxstyle="square,pad=0", facecolor="#f7f7f7", edgecolor="black", lw=1.3))
-    ax.text(70, 84, "Outlet header", ha="center", va="center", fontsize=11)
-    ax.text(70, 14, "Inlet header", ha="center", va="center", fontsize=11)
+    # Forward path
+    ax.text(6, 48, r"$r$", ha="center", va="center", fontsize=13)
+    arrow(ax, 9, 48, 18, 48)
 
-    # Heated tube, inside diameter 12
-    ax.add_patch(Rectangle((40, 20), 12, 58, facecolor="white", edgecolor="black", lw=1.3))
-    ax.add_patch(Rectangle((38.2, 34), 15.6, 30, facecolor="#f4d6d6", edgecolor="black", lw=1.1))
-    ax.text(46, 49, "Heater", ha="center", va="center", fontsize=10)
-    ax.text(28, 49, "Heated tube", ha="right", va="center", fontsize=11)
+    ax.add_patch(Circle((22, 48), 4.0, facecolor="white", edgecolor="black", lw=1.3))
+    ax.text(20.2, 49.6, r"$+$", ha="center", va="center", fontsize=11)
+    ax.text(23.6, 45.6, r"$-$", ha="center", va="center", fontsize=11)
 
-    # Bypass tube, inside diameter 6
-    ax.add_patch(Rectangle((92, 20), 6, 58, facecolor="white", edgecolor="black", lw=1.3))
-    ax.text(104, 49, "Bypass tube", ha="left", va="center", fontsize=11)
+    arrow(ax, 26, 48, 34, 48)
+    block(ax, 34, 43, 16, 10, "Sampler")
+    ax.text(42, 40.2, r"$T = 0.200\ \mathrm{s}$", ha="center", va="top", fontsize=10)
 
-    # Flow arrows in the headers
-    ax.annotate("", xy=(30, 14), xytext=(22, 14), arrowprops=dict(arrowstyle="->", color="black", lw=1.2))
-    ax.text(22, 4.5, "Inlet", ha="left", va="top", fontsize=11)
-    ax.annotate("", xy=(118, 84), xytext=(110, 84), arrowprops=dict(arrowstyle="->", color="black", lw=1.2))
-    ax.text(118, 93, "Outlet", ha="right", va="bottom", fontsize=11)
+    arrow(ax, 50, 48, 58, 48)
+    block(ax, 58, 43, 14, 10, "ZOH")
 
-    # Diameter dimensions under each tube, clear of the headers
-    ax.plot([40, 40], [20, -8], color="black", lw=0.7)
-    ax.plot([52, 52], [20, -8], color="black", lw=0.7)
-    dim_h(ax, 40, 52, -8, r"$12.0$")
+    arrow(ax, 72, 48, 80, 48)
+    block(ax, 80, 43, 16, 10, r"$K = 1.50$")
 
-    ax.plot([92, 92], [20, -8], color="black", lw=0.7)
-    ax.plot([98, 98], [20, -8], color="black", lw=0.7)
-    dim_h(ax, 92, 98, -8, r"$6.00$")
+    arrow(ax, 96, 48, 104, 48)
+    block(ax, 104, 43, 16, 10, r"$1/s$")
+
+    arrow(ax, 120, 48, 136, 48)
+    ax.text(140, 48, r"$y$", ha="center", va="center", fontsize=13)
+
+    # Feedback path with delay
+    ax.plot([128, 128], [48, 22], color="black", lw=1.2)
+    arrow(ax, 128, 22, 112, 22)
+    block(ax, 88, 17, 24, 10, r"$z^{-1}$")
+    ax.plot([88, 22], [22, 22], color="black", lw=1.2)
+    arrow(ax, 22, 22, 22, 44)
+
+    ax.text(80, 8, "The delay holds the previous sample of y.", ha="center", va="center", fontsize=10)
 
     fig.savefig(OUT, dpi=220, facecolor="white")
     plt.close(fig)

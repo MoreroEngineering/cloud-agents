@@ -1,16 +1,16 @@
-# Task 47 slot (v2 pickup), picture task: temperature rise in a heated tube with a bypass
+# Task 47 slot (v2 pickup), picture task: output of a sampled loop with a feedback delay
 
 Picture: `task47v2_diagram.png` (made by `make_diagram.py`). Check script: `verify_task47v2.py`.
 
 ## Subdomain
 
-Nuclear Engineering. The picture is a heated coolant tube with a bypass, and the answer is a coolant temperature rise.
+Control Systems. The answer is the loop output at a stated time.
 
 ## Prompt
 
-The picture shows a heated tube and a bypass tube between the same two headers. The inlet volume flow is $1.70 \times 10^{-4}\ \text{m}^{3}\,\text{s}^{-1}$. The fluid density is $998\ \text{kg}\,\text{m}^{-3}$ and the specific heat is $4180\ \text{J}\,\text{kg}^{-1}\,\text{K}^{-1}$. The heater adds $800\ \text{W}$ to the fluid in the heated tube. The bypass tube has no heater. Both tubes have the same length, the same pressure drop, and the same fluid. The flow in both tubes is laminar. What is the temperature rise of the fluid that leaves the heated tube?
+The picture shows a sampled loop. The reference $r$ is a step of $1.00\ \text{V}$ at $t = 0$. Before the step the loop is at rest, with $y = 0$ and with the delay register at $0$. The zero-order hold keeps each sample constant until the next sample. What is $y$ at $t = 0.800\ \text{s}$?
 
-The answer should be expressed in $\text{K}$. Report your final answer as a 3 significant figure number without units. Any intermediate calculations should be carried out to 6 significant figures. All unstated fundamental physical constants should be used to 4 significant figures.
+The answer should be expressed in $\text{V}$. Report your final answer as a 3 significant figure number without units. Any intermediate calculations should be carried out to 6 significant figures. All unstated fundamental physical constants should be used to 4 significant figures.
 
 ## Answer type
 
@@ -19,64 +19,66 @@ Decimal.
 ## Final Answer field
 
 ```
-$1.20$
+$0.930$
 ```
 
 ## Image description
 
-The picture shows two tubes between two headers. A note says that the dimensions are in $\text{mm}$.
+The picture is a block diagram of one sampled loop.
 
-The lower rectangle is labelled $\text{Inlet header}$. An arrow inside that header points to the right. The label under the left end of the header reads $\text{Inlet}$.
+The reference $r$ enters from the left and goes to a summing junction. The summing junction is marked with a plus sign on the reference input and a minus sign on the feedback input.
 
-The upper rectangle is labelled $\text{Outlet header}$. An arrow inside that header points to the right. The label above the right end of the header reads $\text{Outlet}$.
+The summing junction output goes to a block labelled $\text{Sampler}$. Under that block the picture gives the sample period as $T = 0.200\ \text{s}$.
 
-The left tube runs from the inlet header up to the outlet header. The label to the left of that tube reads $\text{Heated tube}$. A sleeve sits on the middle of that tube. The label inside the sleeve reads $\text{Heater}$. A horizontal dimension under the heated tube gives its inside diameter as $12.0$. The extension lines of that dimension drop from the two sides of the heated tube.
+The sampler output goes to a block labelled $\text{ZOH}$. The $\text{ZOH}$ output goes to a block labelled $K = 1.50$. That gain output goes to a block labelled $1/s$. The plant output is $y$, and $y$ leaves to the right.
 
-The right tube runs from the inlet header up to the outlet header. The label to the right of that tube reads $\text{Bypass tube}$. A horizontal dimension under the bypass tube gives its inside diameter as $6.00$. The extension lines of that dimension drop from the two sides of the bypass tube.
+A branch from $y$ turns down and then left, into a block labelled $z^{-1}$. The output of that delay block runs left and then up into the minus input of the summing junction.
 
-Both tubes open into the inlet header and into the outlet header. The heated tube is the wider tube. The bypass tube is the narrower tube. The heater sleeve is on the heated tube only. The inlet flow enters the inlet header, splits into the two tubes, and leaves through the outlet header.
+The forward path is $r$, the summing junction, the sampler, the $\text{ZOH}$, the gain $K = 1.50$, the plant $1/s$, and $y$. The feedback path is $y$, the delay $z^{-1}$, and the minus input of the summing junction. A note under the diagram says that the delay holds the previous sample of $y$.
+
+The summing junction plus input is the reference. The summing junction minus input is the delayed sample of $y$. The sampler sits after the summing junction and before the $\text{ZOH}$. The gain sits after the $\text{ZOH}$ and before the plant. The plant output is the only signal that enters the delay.
 
 ## Golden solution
 
-Step 1: The picture gives the heated-tube diameter as $d_A = 12.0\ \text{mm} = 0.0120000\ \text{m}$.
+Step 1: The picture gives the sample period as $T = 0.200000\ \text{s}$ and the gain as $K = 1.50000$.
 
-Step 2: The bypass diameter is $d_B = 6.00\ \text{mm} = 0.00600000\ \text{m}$.
+Step 2: At the first sample the delayed feedback is $0$, so the held input is $u = 1.50000 \times 1.00000 = 1.50000\ \text{V}$.
 
-Step 3: For laminar flow in tubes with the same length and pressure drop, the volume flows follow $\frac{Q_A}{Q_B} = \left(\frac{d_A}{d_B}\right)^{4} = \left(\frac{0.0120000}{0.00600000}\right)^{4} = 16.0000$.
+Step 3: Over the first period, $y$ rises by $0.200000 \times 1.50000 = 0.300000\ \text{V}$, so $y = 0.300000\ \text{V}$ at $t = 0.200000\ \text{s}$.
 
-Step 4: The heated tube takes the fraction $\frac{16.0000}{17.0000} = 0.941176$ of the inlet flow.
+Step 4: At the second sample the delayed feedback is still $0$, so $u = 1.50000\ \text{V}$ and $y = 0.600000\ \text{V}$ at $t = 0.400000\ \text{s}$.
 
-Step 5: The inlet volume flow is $1.70000 \times 10^{-4}\ \text{m}^{3}\,\text{s}^{-1}$, so $Q_A = 1.70000 \times 10^{-4} \times 0.941176 = 1.60000 \times 10^{-4}\ \text{m}^{3}\,\text{s}^{-1}$.
+Step 5: At the third sample the delayed feedback is $0.300000\ \text{V}$, so $u = 1.50000 \times 0.700000 = 1.05000\ \text{V}$.
 
-Step 6: The mass flow in the heated tube is $998.000 \times 1.60000 \times 10^{-4} = 0.159680\ \text{kg}\,\text{s}^{-1}$.
+Step 6: Then $y = 0.600000 + 0.200000 \times 1.05000 = 0.810000\ \text{V}$ at $t = 0.600000\ \text{s}$.
 
-Step 7: Then $\dot{m} c_p = 0.159680 \times 4180.00 = 667.462\ \text{W}\,\text{K}^{-1}$.
+Step 7: At the fourth sample the delayed feedback is $0.600000\ \text{V}$, so $u = 1.50000 \times 0.400000 = 0.600000\ \text{V}$.
 
-Step 8: The temperature rise is $\frac{800.000}{667.462} = 1.19857\ \text{K}$.
+Step 8: Then $y = 0.810000 + 0.200000 \times 0.600000 = 0.930000\ \text{V}$ at $t = 0.800000\ \text{s}$.
 
-Step 9: To 3 significant figures the answer is $1.20$.
+Step 9: To 3 significant figures the answer is $0.930$.
 
-Final Answer: $1.20$
+Final Answer: $0.930$
 
 ## Distractors
 
 ```
-$1.13$
-$1.27$
-$1.41$
-$1.69$
-$2.26$
+$0.657$
+$0.699$
+$0.760$
+$0.810$
+$1.20$
 ```
 
-- $1.13$: puts the whole inlet flow through the heated tube.
-- $1.27$: splits the flow by the cube of the diameter ratio.
-- $1.41$: splits the flow by the tube areas.
-- $1.69$: splits the flow by the diameters.
-- $2.26$: splits the inlet flow equally between the two tubes.
+- $0.657$: traces the loop with no delay and stops one sample early.
+- $0.699$: uses the continuous closed-loop step response at $0.800\ \text{s}$.
+- $0.760$: traces the loop with no delay through $t = 0.800\ \text{s}$.
+- $0.810$: traces the delayed loop and stops one sample early.
+- $1.20$: leaves the loop open and adds four steps of $0.300\ \text{V}$.
 
 ## Trap answer
 
-$1.41$
+$0.760$
 
 ## Error type
 
@@ -84,26 +86,26 @@ Reasoning error (image read correctly).
 
 ## Failure justification (draft until a platform block is picked)
 
-The mistake is in the step that splits the flow. The response reads the $12.0\ \text{mm}$ and $6.00\ \text{mm}$ diameters, splits the flow by area, and reports $1.41$.
+The mistake is in the feedback step. The response reads the sampler, the hold, the gain, and the plant, then feeds the current $y$ straight back and reports $0.760$.
 
-The prompt says the flow is laminar and the two tubes have the same pressure drop. In that case the wider tube takes a larger share than its area alone would give. The area split leaves too little flow in the heated tube.
+The picture puts a delay in the feedback path. The minus input sees the previous sample of $y$, not the current sample. That delay changes every held input after the second sample.
 
-The temperature rise with the laminar split is $1.20\ \text{K}$. The area split makes the rise about $18\%$ high.
+The delayed trace gives $0.930\ \text{V}$ at $0.800\ \text{s}$. Dropping the delay makes the output about $18\%$ low.
 
 ## Fairness check
 
-The prompt states the inlet flow, the density, the specific heat, the heater power, laminar flow, and the same length and pressure drop. The picture shows which tube is heated and gives both diameters. A reader who splits the flow by area gets $1.41$. A reader who uses the laminar tube law reaches $1.20$ by hand. The two values differ by more than $2\%$.
+The prompt states the step, the rest condition, and the hold. The picture shows the sampler period, the gain, the plant, and the delay in the feedback path. A reader who ignores the delay gets $0.760$. A reader who traces the delayed loop reaches $0.930$ by hand. The two values differ by more than $2\%$.
 
-The figure is a plain header-and-tube drawing. Both diameters are written as numbers, and the heater is marked on one tube only.
+The figure is a plain block diagram. Each block is labelled, the summing signs are marked, and the feedback path is the only return path.
 
 ## Why this does not repeat the registry
 
-The slanted-bore prompt was solved by a blind hand solver. That package is withdrawn, and so are the stepped-hole and tilted-detector prompts. Those three were point-source solid-angle problems.
+The heated-tube bypass prompt is withdrawn. It was a fluids and thermal problem, outside this lane, and the laminar split is a standard formula.
 
-This item asks for a temperature rise after a laminar flow split. The miss is splitting the flow by area, not a solid angle, not a stability check, and not a saturation timing.
+This item is a control diagram. The miss is dropping the feedback delay while tracing a sampled loop. It is not a stability or margin check, not core saturation, and not a lumped wave model.
 
 ## Notes (not for the form)
 
-- The blind solver answered the slanted-bore prompt with $3.95$. That prompt is dead.
-- `verify_task47v2.py` checks the laminar split and the 3 significant figure values.
-- No clean solver CLI is installed on this VM, so this prompt still needs the external blind check.
+- The heated-tube candidate was withdrawn before the external test.
+- `verify_task47v2.py` checks the delayed trace, the no-delay trace, and the continuous value.
+- This prompt still needs the external blind check.
