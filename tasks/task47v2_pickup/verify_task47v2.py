@@ -1,86 +1,35 @@
-"""Reproduce the pipeline cycle count with and without MEM/WB forwarding."""
+"""Reproduce the lift from the flight-path, fuselage, and thrust angles."""
 
-SEQ = [
-    ("lw", "$t1", ["$t2"]),
-    ("add", "$t3", ["$t1", "$t4"]),
-    ("sub", "$t5", ["$t3", "$t6"]),
-    ("lw", "$t7", ["$t2"]),
-    ("and", "$t8", ["$t7", "$t5"]),
-    ("or", "$t9", ["$t8", "$t3"]),
-]
+import math
 
 
-def producer_of(reg, idx):
-    prod = None
-    for j in range(idx):
-        if SEQ[j][1] == reg:
-            prod = j
-    return prod
-
-
-def simulate(memwb_fwd):
-    stage = [None] * len(SEQ)
-    pc = 0
-    cycle = 0
-    last_wb = None
-    while any(s != "DONE" for s in stage) or pc < len(SEQ):
-        cycle += 1
-        if cycle > 40:
-            raise RuntimeError("pipeline did not finish")
-        start = stage[:]
-        for i, s in enumerate(start):
-            if s == "WB":
-                stage[i] = "DONE"
-                last_wb = cycle
-        for i, s in enumerate(start):
-            if s == "MEM":
-                stage[i] = "WB"
-        for i, s in enumerate(start):
-            if s == "EX":
-                stage[i] = "MEM"
-        id_idx = next((i for i, s in enumerate(start) if s == "ID"), None)
-        stall = False
-        if id_idx is not None:
-            for src in SEQ[id_idx][2]:
-                prod = producer_of(src, id_idx)
-                if prod is None:
-                    continue
-                pst = start[prod]
-                if pst in (None, "DONE"):
-                    continue
-                if SEQ[prod][0] == "lw":
-                    if memwb_fwd:
-                        if pst != "WB":
-                            stall = True
-                    else:
-                        stall = True
-                elif pst in ("IF", "ID", "EX"):
-                    stall = True
-        if not stall and id_idx is not None:
-            stage[id_idx] = "EX"
-            if_idx = next((i for i, s in enumerate(start) if s == "IF"), None)
-            if if_idx is not None:
-                stage[if_idx] = "ID"
-            if pc < len(SEQ):
-                stage[pc] = "IF"
-                pc += 1
-        elif not stall:
-            if_idx = next((i for i, s in enumerate(start) if s == "IF"), None)
-            if if_idx is not None:
-                stage[if_idx] = "ID"
-            if pc < len(SEQ):
-                stage[pc] = "IF"
-                pc += 1
-    return last_wb
+def three_sig(x):
+    return float(f"{x:.3g}")
 
 
 def main():
-    drawn = simulate(False)
-    full = simulate(True)
-    print(f"drawn datapath cycles = {drawn}")
-    print(f"full forwarding cycles = {full}")
-    assert drawn == 19
-    assert full == 17
+    weight = 80.0  # kN
+    thrust = 18.0  # kN
+    gamma = 8.00
+    body_above_path = 5.00
+    thrust_above_body = 7.00
+    thrust_above_path = body_above_path + thrust_above_body
+
+    lift = weight * math.cos(math.radians(gamma)) - thrust * math.sin(math.radians(thrust_above_path))
+    trap = weight * math.cos(math.radians(gamma))
+    only_body = weight * math.cos(math.radians(gamma)) - thrust * math.sin(math.radians(thrust_above_body))
+
+    print(f"thrust above path = {thrust_above_path:.6f} deg")
+    print(f"lift = {lift:.6f} kN -> {three_sig(lift)}")
+    print(f"trap ignore thrust component = {trap:.6f} kN -> {three_sig(trap)}")
+    print(f"trap thrust angle from body only = {only_body:.6f} kN -> {three_sig(only_body)}")
+
+    # Hand check of the displayed factors.
+    print("cos 8", math.cos(math.radians(8.0)))
+    print("sin 12", math.sin(math.radians(12.0)))
+
+    assert three_sig(lift) == 75.5
+    assert three_sig(trap) == 79.2
     print("ok")
 
 

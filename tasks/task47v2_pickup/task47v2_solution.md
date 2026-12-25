@@ -1,17 +1,17 @@
 # Golden solution
 
-Step 1: $\text{lw } \$t1$ is in $\text{WB}$ in cycle $6$.
+Step 1: The picture gives the flight path as $8.00^\circ$ above the horizontal.
 
-Step 2: The picture has no path from $\text{MEM/WB}$ to $\text{EX}$, so $\text{add}$ cannot take $\$t1$ until the register write. $\text{add}$ enters $\text{EX}$ in cycle $8$.
+Step 2: The fuselage is $5.00^\circ$ above the flight path, and the thrust line is $7.00^\circ$ above the fuselage.
 
-Step 3: The drawn path forwards $\$t3$ from $\text{EX/MEM}$ to $\text{EX}$, so $\text{sub}$ enters $\text{EX}$ in cycle $10$.
+Step 3: The thrust line is $5.00 + 7.00 = 12.0000^\circ$ above the flight path.
 
-Step 4: $\text{lw } \$t7$ is in $\text{WB}$ in cycle $13$.
+Step 4: The weight component perpendicular to the flight path is $80.0 \times \cos 8.00^\circ = 80.0 \times 0.990268 = 79.2214\ \text{kN}$.
 
-Step 5: $\text{and}$ cannot take $\$t7$ from $\text{MEM/WB}$, so $\text{and}$ enters $\text{EX}$ in cycle $15$.
+Step 5: The thrust component along the lift direction is $18.0 \times \sin 12.0000^\circ = 18.0 \times 0.207912 = 3.74242\ \text{kN}$.
 
-Step 6: The drawn path forwards $\$t8$ to $\text{or}$, so $\text{or}$ enters $\text{EX}$ in cycle $17$.
+Step 6: The lift is $79.2214 - 3.74242 = 75.4790\ \text{kN}$.
 
-Step 7: $\text{or}$ is in $\text{WB}$ in cycle $19$. The sequence takes $19$ cycles.
+Step 7: To 3 significant figures the answer is $75.5$.
 
-Final Answer: $19$
+Final Answer: $75.5$

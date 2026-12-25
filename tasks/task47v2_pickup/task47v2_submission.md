@@ -1,93 +1,78 @@
-# Task 47 slot (v2 pickup), picture task: cycles on a pipeline with one forwarding path
+# Task 47 slot (v2 pickup), picture task: lift with a canted thrust line
 
 Picture: `task47v2_diagram.png` (made by `make_diagram.py`). Check script: `verify_task47v2.py`.
 
 ## Subdomain
 
-Computer Engineering. The answer is the cycle count of a short pipeline sequence.
+Aerospace flight. The answer is the lift in steady flight.
 
 ## Prompt
 
-The picture shows a five-stage pipeline. The only forwarding path is the one drawn. The register file writes in the first half of $\text{WB}$ and reads in the second half of $\text{ID}$. The sequence is
+The picture shows an aircraft in steady flight. The weight is $80.0\ \text{kN}$ and the thrust is $18.0\ \text{kN}$. The lift is perpendicular to the flight path. What is the lift?
 
-$\text{lw } \$t1, 0(\$t2)$
-$\text{add } \$t3, \$t1, \$t4$
-$\text{sub } \$t5, \$t3, \$t6$
-$\text{lw } \$t7, 4(\$t2)$
-$\text{and } \$t8, \$t7, \$t5$
-$\text{or } \$t9, \$t8, \$t3$
-
-The first instruction enters $\text{IF}$ in cycle $1$. How many cycles pass until the last instruction finishes $\text{WB}$? Answer with the exact integer.
+The answer should be expressed in $\text{kN}$. Report your final answer as a 3 significant figure number without units. Any intermediate calculations should be carried out to 6 significant figures. All unstated fundamental physical constants should be used to 4 significant figures.
 
 ## Answer type
 
-Integer.
+Decimal.
 
 ## Final Answer field
 
 ```
-$19$
+$75.5$
 ```
 
 ## Image description
 
-The picture is a five-stage pipeline datapath. The stage names above the datapath are $\text{IF}$, $\text{ID}$, $\text{EX}$, $\text{MEM}$, and $\text{WB}$.
+The picture is a side view of an aircraft in flight. A horizontal line runs across the lower part of the picture. The label at the right end of that line reads Horizontal.
 
-In $\text{IF}$ the block is labelled Instr. memory. Its output goes to the pipeline register labelled $\text{IF/ID}$.
+A dashed line starts at the left end of the horizontal line and rises toward the right. The label at the right end of the dashed line reads Flight path. An arc joins the horizontal line and the flight path. The angle on that arc is $8.00^\circ$.
 
-In $\text{ID}$ the block is labelled Register file. Its output goes to the pipeline register labelled $\text{ID/EX}$.
+The aircraft is drawn above the flight path. The label above the aircraft reads Aircraft. The fuselage is a long rectangle. A wing crosses the fuselage near the middle.
 
-In $\text{EX}$ the block is labelled $\text{ALU}$. Its output goes to the pipeline register labelled $\text{EX/MEM}$.
+A second dashed line runs along the fuselage. An arc joins the flight path and that fuselage line. The angle on that arc is $5.00^\circ$.
 
-In $\text{MEM}$ the block is labelled Data memory. Its output goes to the pipeline register labelled $\text{MEM/WB}$.
+An arrow leaves the tail and points forward and up. The label at the arrow tip reads Thrust. A third arc joins the fuselage line and the thrust arrow. The angle on that arc is $7.00^\circ$.
 
-In $\text{WB}$ the block is labelled Register write.
-
-A path leaves the bottom of the $\text{EX/MEM}$ register, runs down and left, and enters the bottom of the $\text{ALU}$. The label under that path reads $\text{EX/MEM}$ to $\text{EX}$.
-
-A path leaves the bottom of the Register write block, runs down and left, and enters the bottom of the Register file. The label under that path reads $\text{WB}$ to register file.
-
-The $\text{IF/ID}$ register feeds the Register file. The $\text{ID/EX}$ register feeds the $\text{ALU}$. The $\text{EX/MEM}$ register feeds the Data memory. The $\text{MEM/WB}$ register feeds Register write. The only path from a later pipeline register back to the $\text{ALU}$ is the path from $\text{EX/MEM}$. The write-back path returns to the Register file.
-
-The instruction memory sits in $\text{IF}$. The register file sits in $\text{ID}$. The $\text{ALU}$ sits in $\text{EX}$. The data memory sits in $\text{MEM}$. Register write sits in $\text{WB}$. The $\text{EX/MEM}$ to $\text{EX}$ path joins the $\text{ALU}$ from below. The write-back path joins the register file from below. The two return paths run at different heights, and the write-back path is the lower one.
+The flight path is $8.00^\circ$ above the horizontal. The fuselage is $5.00^\circ$ above the flight path. The thrust arrow is $7.00^\circ$ above the fuselage. The wing is drawn square to the fuselage. The nose of the fuselage points up and to the right. The tail is the left end of the fuselage, and the thrust arrow starts at the tail.
 
 ## Golden solution
 
-Step 1: $\text{lw } \$t1$ is in $\text{WB}$ in cycle $6$.
+Step 1: The picture gives the flight path as $8.00^\circ$ above the horizontal.
 
-Step 2: The picture has no path from $\text{MEM/WB}$ to $\text{EX}$, so $\text{add}$ cannot take $\$t1$ until the register write. $\text{add}$ enters $\text{EX}$ in cycle $8$.
+Step 2: The fuselage is $5.00^\circ$ above the flight path, and the thrust line is $7.00^\circ$ above the fuselage.
 
-Step 3: The drawn path forwards $\$t3$ from $\text{EX/MEM}$ to $\text{EX}$, so $\text{sub}$ enters $\text{EX}$ in cycle $10$.
+Step 3: The thrust line is $5.00 + 7.00 = 12.0000^\circ$ above the flight path.
 
-Step 4: $\text{lw } \$t7$ is in $\text{WB}$ in cycle $13$.
+Step 4: The weight component perpendicular to the flight path is $80.0 \times \cos 8.00^\circ = 80.0 \times 0.990268 = 79.2214\ \text{kN}$.
 
-Step 5: $\text{and}$ cannot take $\$t7$ from $\text{MEM/WB}$, so $\text{and}$ enters $\text{EX}$ in cycle $15$.
+Step 5: The thrust component along the lift direction is $18.0 \times \sin 12.0000^\circ = 18.0 \times 0.207912 = 3.74242\ \text{kN}$.
 
-Step 6: The drawn path forwards $\$t8$ to $\text{or}$, so $\text{or}$ enters $\text{EX}$ in cycle $17$.
+Step 6: The lift is $79.2214 - 3.74242 = 75.4790\ \text{kN}$.
 
-Step 7: $\text{or}$ is in $\text{WB}$ in cycle $19$. The sequence takes $19$ cycles.
+Step 7: To 3 significant figures the answer is $75.5$.
 
-Final Answer: $19$
+Final Answer: $75.5$
 
 ## Distractors
 
 ```
-$15$
-$16$
-$17$
-$18$
-$21$
+$73.1$
+$76.3$
+$77.7$
+$79.2$
+$80.0$
 ```
 
-- $15$: counts the six instructions and the five stages, and ignores every stall.
-- $16$: adds one stall for the first load and ignores the second load.
-- $17$: assumes a path from $\text{MEM/WB}$ to $\text{EX}$ and uses one stall after each load.
-- $18$: uses the drawn path, but stalls only one cycle after each load.
-- $21$: stalls two cycles after each load and also stalls the two ALU dependencies.
+- $73.1$: measures the thrust angle from the horizontal instead of from the flight path.
+- $76.3$: uses $W - T\sin 12.0000^\circ$ and leaves out the flight-path cosine.
+- $77.7$: uses only the $5.00^\circ$ fuselage angle for the thrust component.
+- $79.2$: leaves out the thrust component and uses $W\cos 8.00^\circ$.
+- $80.0$: reports the weight as the lift.
 
 ## Trap answer
 
-$17$
+$79.2$
 
 ## Error type
 
@@ -95,27 +80,26 @@ Reasoning error (image read correctly).
 
 ## Failure justification (draft until a platform block is picked)
 
-The mistake is in the stall count after each load. The response traces the sequence with a path from $\text{MEM/WB}$ to $\text{EX}$ and reports $17$.
+The mistake is in the lift balance. The response reads the flight-path angle, sets the lift equal to $W\cos 8.00^\circ$, and reports $79.2$.
 
-The picture draws only the path from $\text{EX/MEM}$ to $\text{EX}$. A load value is not on that path. The next instruction has to wait until the load writes the register file.
+The picture shows the thrust line above the fuselage, and the fuselage above the flight path. The thrust therefore has a component along the lift direction. That component carries part of the weight.
 
-The drawn datapath needs $19$ cycles. The full-forwarding count is $17$.
+The lift is $75.5\ \text{kN}$. Leaving out the thrust component makes the lift about $5\%$ high.
 
 ## Fairness check
 
-The prompt gives the sequence, the register-file timing, and says the only forwarding path is the one drawn. The picture shows that path from $\text{EX/MEM}$ to the $\text{ALU}$. A reader who adds the usual load forwarding gets $17$. A reader who traces the drawn path gets $19$.
+The prompt gives the weight and the thrust, and says the lift is perpendicular to the flight path. The picture gives the three angles. A reader who ignores the thrust component gets $79.2$. A reader who adds the two thrust angles and resolves the thrust reaches $75.5$ by hand. The two values differ by more than $2\%$.
 
-The figure is a plain datapath. Each stage, register, and drawn path is labelled.
+The figure is a plain side view. Each angle has its own arc and its own pair of reference lines.
 
 ## Why this does not repeat the registry
 
-The Evans polarization prompt was solved from the printed Tafel numbers. That package is withdrawn.
+The pipeline prompt is withdrawn. Its simulator count was wrong, and a blind solver still found the missing forwarding path.
 
-This item is a pipeline datapath. The miss is assuming a forwarding path that the picture does not draw. It is not a corrosion plot, not a phase diagram, and not a stability check.
+This item is an aerospace flight diagram. The miss is leaving out the lift component of a thrust line that the picture shows is not along the flight path. It is not a pipeline trace, not a corrosion plot, and not a lumped wave model.
 
 ## Notes (not for the form)
 
-- The Evans candidate was withdrawn after the blind solver answered $46.4$.
-- `verify_task47v2.py` checks the drawn-datapath count $19$ and the full-forwarding count $17$.
+- Hand check: $\cos 8.00^\circ = 0.990268$, $80.0 \times 0.990268 = 79.2214$. $\sin 12.0000^\circ = 0.207912$, $18.0 \times 0.207912 = 3.74242$. Difference $75.4790$, which rounds to $75.5$.
+- `verify_task47v2.py` checks the same lift and the $79.2$ trap.
 - This prompt still needs the external blind check.
-- The prompt asks for an exact integer, so the answer type is Integer and the closing 3-significant-figure block is not used.
