@@ -1,27 +1,27 @@
 # Golden solution
 
-Step 1: The picture gives the horizontal offset as $60.0\ \text{mm} = 0.0600000\ \text{m}$.
+Step 1: The picture gives the wall thickness as $160.0\ \text{mm} = 0.160000\ \text{m}$.
 
-Step 2: The vertical offset is $80.0\ \text{mm} = 0.0800000\ \text{m}$.
+Step 2: The bore axis is $40.0^\circ$ from the face normal, and $\cos 40.0^\circ = 0.766044$.
 
-Step 3: The distance from the source to the detector centre is $r = \sqrt{0.0600000^{2} + 0.0800000^{2}} = 0.100000\ \text{m}$.
+Step 3: The path along the bore is $L = \frac{0.160000}{0.766044} = 0.208865\ \text{m}$.
 
-Step 4: The front face diameter is $10.0\ \text{mm}$, so the radius is $5.00000\ \text{mm} = 0.00500000\ \text{m}$.
+Step 4: The bore diameter is $24.0\ \text{mm}$, so the radius is $R = 12.0000\ \text{mm} = 0.0120000\ \text{m}$.
 
-Step 5: The face area uses $a^{2} = 0.00500000^{2} = 2.50000 \times 10^{-5}\ \text{m}^{2}$.
+Step 5: The half-angle obeys $\frac{R}{L} = \frac{0.0120000}{0.208865} = 0.0574534$.
 
-Step 6: The denominator is $4 r^{2} = 4 \times 0.100000^{2} = 0.0400000\ \text{m}^{2}$.
+Step 6: So $\alpha = \arctan(0.0574534) = 0.0573903\ \text{rad}$.
 
-Step 7: The picture gives the angle between the face normal and the line of sight as $35.0^\circ$. Its cosine is $0.819152$.
+Step 7: Half of that angle is $\frac{\alpha}{2} = 0.0286952\ \text{rad}$.
 
-Step 8: The projected factor is $a^{2} \cos 35.0^\circ = 2.50000 \times 10^{-5} \times 0.819152 = 2.04788 \times 10^{-5}\ \text{m}^{2}$.
+Step 8: Then $\sin\left(\frac{\alpha}{2}\right) = 0.0286913$.
 
-Step 9: The fraction of emissions that enter the face is $\frac{2.04788 \times 10^{-5}}{0.0400000} = 5.11970 \times 10^{-4}$.
+Step 9: The share of isotropic emissions that leave through the bore is $\sin^{2}\left(\frac{\alpha}{2}\right) = 8.23191 \times 10^{-4}$.
 
-Step 10: The activity is $A = 2.00\ \text{GBq} = 2.00000 \times 10^{9}\ \text{s}^{-1}$.
+Step 10: The activity is $A = 4.80\ \text{GBq} = 4.80000 \times 10^{9}\ \text{s}^{-1}$.
 
-Step 11: The entry rate is $2.00000 \times 10^{9} \times 5.11970 \times 10^{-4} = 1.02394 \times 10^{6}\ \text{s}^{-1}$.
+Step 11: The exit rate is $4.80000 \times 10^{9} \times 8.23191 \times 10^{-4} = 3.95132 \times 10^{6}\ \text{s}^{-1}$.
 
-Step 12: In the requested unit that is $1.02394$. To 3 significant figures the answer is $1.02$.
+Step 12: In the requested unit that is $3.95132$. To 3 significant figures the answer is $3.95$.
 
-Final Answer: $1.02$
+Final Answer: $3.95$

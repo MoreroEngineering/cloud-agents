@@ -1,114 +1,96 @@
-"""Draw the Task 47 v2 source-and-detector figure."""
+"""Draw the Task 47 v2 slanted-bore shield figure."""
 
 import math
 from pathlib import Path
 
 import matplotlib.pyplot as plt
+from matplotlib.patches import Arc, Polygon, Rectangle
 
 OUT = Path(__file__).resolve().parent / "task47v2_diagram.png"
 
-
-def dim_h(ax, x0, x1, y, text, text_dy=-4.5):
-    ax.annotate(
-        "",
-        xy=(x1, y),
-        xytext=(x0, y),
-        arrowprops=dict(arrowstyle="<->", color="black", lw=1.1),
-    )
-    ax.plot([x0, x0], [y - 1.8, y + 1.8], color="black", lw=1.0)
-    ax.plot([x1, x1], [y - 1.8, y + 1.8], color="black", lw=1.0)
-    ax.text((x0 + x1) / 2.0, y + text_dy, text, ha="center", va="top", fontsize=11)
-
-
-def dim_v(ax, x, y0, y1, text, text_dx=2.4):
-    ax.annotate(
-        "",
-        xy=(x, y1),
-        xytext=(x, y0),
-        arrowprops=dict(arrowstyle="<->", color="black", lw=1.1),
-    )
-    ax.plot([x - 1.8, x + 1.8], [y0, y0], color="black", lw=1.0)
-    ax.plot([x - 1.8, x + 1.8], [y1, y1], color="black", lw=1.0)
-    ax.text(x + text_dx, (y0 + y1) / 2.0, text, ha="left", va="center", fontsize=11, rotation=90)
+T = 160.0
+ANGLE = 40.0
+RADIUS = 12.0
+SRC_Y = 8.0
 
 
 def main():
-    fig = plt.figure(figsize=(11.2, 7.2), dpi=200, facecolor="white")
-    ax = fig.add_axes([0.04, 0.05, 0.92, 0.88])
-    ax.set_xlim(-28, 128)
-    ax.set_ylim(-38, 118)
+    fig = plt.figure(figsize=(12.6, 8.4), dpi=200, facecolor="white")
+    ax = fig.add_axes([0.03, 0.04, 0.94, 0.90])
+    ax.set_xlim(-78, 268)
+    ax.set_ylim(-62, 214)
     ax.set_aspect("equal")
     ax.axis("off")
 
-    ax.text(48, 110, "Source and detector", ha="center", va="center", fontsize=15)
-    ax.text(48, 103.5, "Dimensions in mm", ha="center", va="center", fontsize=10)
+    ax.text(88, 202, "Slanted bore in a shield wall", ha="center", va="center", fontsize=15)
+    ax.text(88, 192, "Dimensions in mm", ha="center", va="center", fontsize=11)
 
-    sx, sy = 0.0, 0.0
-    dx, dy = 60.0, 80.0
-    los = math.atan2(dy - sy, dx - sx)
-    # Face normal is 35 deg from the line of sight, toward the horizontal.
-    normal = los - math.radians(35.0)
-    face = normal + math.pi / 2.0
+    ang = math.radians(ANGLE)
+    ux, uy = math.cos(ang), math.sin(ang)
+    nx, ny = -uy, ux
 
-    ax.plot([sx, dx], [sy, dy], color="black", lw=0.8, ls=(0, (4, 2)))
-    ax.plot(sx, sy, "ko", ms=6)
-    ax.text(sx - 3, sy - 5, "Source", ha="right", va="top", fontsize=11)
-
-    # Detector drawn edge-on: length is the diameter, thickness is small.
-    half = 5.0
-    thick = 2.4
-    cx, cy = math.cos(face), math.sin(face)
-    nx, ny = math.cos(normal), math.sin(normal)
-    corners = []
-    for s, t in ((-half, -thick / 2), (half, -thick / 2), (half, thick / 2), (-half, thick / 2)):
-        corners.append((dx + s * cx + t * nx, dy + s * cy + t * ny))
-    ax.add_patch(plt.Polygon(corners, closed=True, facecolor="white", edgecolor="black", lw=1.3))
-    # Front face is the side toward the source.
-    front = []
-    for s in (-half, half):
-        front.append((dx + s * cx - (thick / 2) * nx, dy + s * cy - (thick / 2) * ny))
-    ax.plot([front[0][0], front[1][0]], [front[0][1], front[1][1]], color="black", lw=2.0)
-    ax.plot(dx, dy, "ko", ms=3)
-    ax.text(dx - 14, dy + 10, "Detector", ha="right", va="bottom", fontsize=11)
-    ax.text(dx - 14, dy + 5.5, "Front face", ha="right", va="bottom", fontsize=9)
-
-    # Face normal, short.
-    ax.annotate(
-        "",
-        xy=(dx + 20 * nx, dy + 20 * ny),
-        xytext=(dx, dy),
-        arrowprops=dict(arrowstyle="->", color="black", lw=1.0),
+    y_bot, y_top = -32.0, 172.0
+    ax.add_patch(
+        Rectangle((0.0, y_bot), T, y_top - y_bot, facecolor="#f3f3f3", edgecolor="black", lw=1.4, hatch="////")
     )
-    ax.text(dx + 22 * nx, dy + 22 * ny - 1.5, "Normal", ha="left", va="top", fontsize=9)
 
-    # Angle arc between the line of sight and the normal.
-    arc_r = 22.0
-    a0 = math.degrees(normal)
-    a1 = math.degrees(los)
-    arc = plt.matplotlib.patches.Arc(
-        (dx, dy), 2 * arc_r, 2 * arc_r, angle=0, theta1=a0, theta2=a1, lw=1.0, color="black"
-    )
+    def axis_point(x):
+        s = x / ux
+        return (x, SRC_Y + s * uy)
+
+    def wall_point(x, sign):
+        ax_, ay_ = axis_point(x)
+        # Move from the axis to the bore wall along the wall normal, staying at this face x.
+        # The bore wall is offset from the axis by RADIUS along n.
+        # Intersect that offset line with the vertical face x = const.
+        # Offset line: axis_point + t * (ux, uy), plus RADIUS * n.
+        # At face x: solve.
+        # Simpler: the cut on a vertical face is the axis intercept shifted in y by RADIUS / cos(angle)? 
+        # Distance along the face from the axis intercept to the bore edge is RADIUS / cos(angle).
+        shift = sign * RADIUS / math.cos(ang)
+        return (x, ay_ + shift)
+
+    bore = [
+        wall_point(0.0, 1),
+        wall_point(T, 1),
+        wall_point(T, -1),
+        wall_point(0.0, -1),
+    ]
+    ax.add_patch(Polygon(bore, closed=True, facecolor="white", edgecolor="black", lw=1.3))
+
+    # Axis and face normal, both carried left of the inner face so the angle sits in clear space.
+    ax.plot([-46, 28], [SRC_Y, SRC_Y], color="black", lw=0.8, ls=(0, (4, 2)))
+    ax.plot([-46 * ux, (T / ux + 8) * ux], [SRC_Y - 46 * uy, SRC_Y + (T / ux + 8) * uy], color="black", lw=0.8, ls=(0, (4, 2)))
+    ax.plot(0.0, SRC_Y, "ko", ms=5.5)
+    ax.text(-8, SRC_Y - 10, "Source", ha="right", va="top", fontsize=11)
+
+    arc = Arc((0.0, SRC_Y), 36, 36, angle=0, theta1=0, theta2=ANGLE, lw=1.1, color="black")
     ax.add_patch(arc)
-    amid = math.radians((a0 + a1) / 2.0)
-    ax.text(dx + 30 * math.cos(amid), dy + 30 * math.sin(amid), r"$35.0^\circ$", ha="left", va="center", fontsize=11)
+    ax.text(-40, SRC_Y + 16, r"$40.0^\circ$", ha="center", va="bottom", fontsize=12)
 
-    # Diameter dimension, offset along the normal, on the back side.
-    d0 = (dx - half * cx + 9 * nx, dy - half * cy + 9 * ny)
-    d1 = (dx + half * cx + 9 * nx, dy + half * cy + 9 * ny)
-    ax.annotate("", xy=d1, xytext=d0, arrowprops=dict(arrowstyle="<->", color="black", lw=1.0))
-    ax.text(d1[0] + 2.5, d1[1] - 3.5, r"$10.0$", ha="left", va="top", fontsize=11)
+    ax.text(0, y_top + 5, "Inner face", ha="center", va="bottom", fontsize=11)
+    ax.text(T, y_top + 5, "Outer face", ha="center", va="bottom", fontsize=11)
+    ax.text(72, 62, "Bore", ha="center", va="center", fontsize=11)
 
-    # Horizontal and vertical offsets.
-    ax.plot([sx, sx], [sy, -16], color="black", lw=0.6)
-    ax.plot([dx, dx], [dy, -16], color="black", lw=0.6)
-    dim_h(ax, sx, dx, -16, r"$60.0$")
+    # Diameter outside the outer face, perpendicular to the bore axis.
+    end = axis_point(T)
+    tip = (end[0] + 22 * ux, end[1] + 22 * uy)
+    d0 = (tip[0] + RADIUS * nx, tip[1] + RADIUS * ny)
+    d1 = (tip[0] - RADIUS * nx, tip[1] - RADIUS * ny)
+    outer_hi = wall_point(T, 1)
+    outer_lo = wall_point(T, -1)
+    ax.plot([outer_hi[0], d0[0]], [outer_hi[1], d0[1]], color="black", lw=0.7)
+    ax.plot([outer_lo[0], d1[0]], [outer_lo[1], d1[1]], color="black", lw=0.7)
+    ax.annotate("", xy=d1, xytext=d0, arrowprops=dict(arrowstyle="<->", color="black", lw=1.1))
+    ax.text(tip[0] + 10, tip[1] + 8, r"$24.0$", ha="left", va="bottom", fontsize=12)
 
-    ax.plot([dx, 92], [sy, sy], color="black", lw=0.6)
-    ax.plot([dx, 92], [dy, dy], color="black", lw=0.6)
-    dim_v(ax, 92, sy, dy, r"$80.0$")
-
-    # Ground line under the source, so the vertical rise is clear.
-    ax.plot([sx - 8, 92], [sy, sy], color="black", lw=0.6, ls=(0, (2, 2)))
+    # Wall thickness.
+    ax.plot([0, 0], [y_bot, -46], color="black", lw=0.7)
+    ax.plot([T, T], [y_bot, -46], color="black", lw=0.7)
+    ax.annotate("", xy=(T, -46), xytext=(0, -46), arrowprops=dict(arrowstyle="<->", color="black", lw=1.1))
+    ax.plot([0, 0], [-48.2, -43.8], color="black", lw=1.0)
+    ax.plot([T, T], [-48.2, -43.8], color="black", lw=1.0)
+    ax.text(T / 2, -52, r"$160.0$", ha="center", va="top", fontsize=12)
 
     fig.savefig(OUT, dpi=220, facecolor="white")
     plt.close(fig)

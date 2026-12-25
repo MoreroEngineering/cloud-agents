@@ -1,9 +1,9 @@
-"""Reproduce the detector entry rate and the main wrong readings."""
+"""Reproduce the slanted-bore exit rate and the main wrong paths."""
 
 import math
 from decimal import Decimal, ROUND_HALF_UP
 
-A = 2.00000e9  # Bq
+A = 4.80000e9  # Bq
 
 
 def round6(x):
@@ -18,46 +18,54 @@ def three_sig(x):
     return float(f"{x:.3g}")
 
 
-def rate(distance_m, radius_m, angle_deg, use_cos=True):
-    area_factor = radius_m * radius_m
-    cosine = math.cos(math.radians(angle_deg)) if use_cos else 1.0
-    return A * area_factor * cosine / (4.0 * distance_m * distance_m)
+def exit_rate(radius_m, path_m):
+    alpha = math.atan(radius_m / path_m)
+    return A * math.sin(alpha / 2.0) ** 2
 
 
 def golden_chain():
-    r2 = round6(0.0600000**2 + 0.0800000**2)
-    r = round6(math.sqrt(r2))
-    a2 = round6(0.00500000**2)
-    four_r2 = round6(4.0 * r * r)
-    cosine = round6(math.cos(math.radians(35.0)))
-    frac = round6((a2 * cosine) / four_r2)
-    value = round6(A * frac)
-    return {"r2": r2, "r": r, "a2": a2, "four_r2": four_r2, "cosine": cosine, "frac": frac, "rate": value}
+    cosine = round6(math.cos(math.radians(40.0)))
+    path = round6(0.160000 / cosine)
+    ratio = round6(0.0120000 / path)
+    alpha = round6(math.atan(ratio))
+    half = round6(alpha / 2.0)
+    sine = round6(math.sin(half))
+    frac = round6(sine * sine)
+    rate = round6(A * frac)
+    return {
+        "cosine": cosine,
+        "path": path,
+        "ratio": ratio,
+        "alpha": alpha,
+        "half": half,
+        "sine": sine,
+        "frac": frac,
+        "rate": rate,
+    }
 
 
 def main():
-    distance = math.hypot(0.060, 0.080)
-    true = rate(distance, 0.005, 35.0, True)
+    path = 0.160 / math.cos(math.radians(40.0))
+    true = exit_rate(0.012, path)
     chain = golden_chain()
-    print(f"distance = {distance:.6f} m")
+    print(f"path = {path:.6f} m")
     print(f"rate = {true:.6e} s^-1")
     print("golden chain", chain)
     print(f"answer in 1e6 units = {true / 1e6:.6f} -> {three_sig(true / 1e6)}")
 
     traps = {
-        "no cosine": rate(distance, 0.005, 35.0, False),
-        "vertical rise as distance": rate(0.080, 0.005, 35.0, True),
-        "horizontal run as distance": rate(0.060, 0.005, 35.0, True),
-        "vertical rise and no cosine": rate(0.080, 0.005, 35.0, False),
-        "diameter as radius": rate(distance, 0.010, 35.0, True),
+        "wall thickness as path": exit_rate(0.012, 0.160),
+        "no half": 2.0 * true,
+        "path from sine": exit_rate(0.012, 0.160 / math.sin(math.radians(40.0))),
+        "half rate": true / 2.0,
+        "divide by cosine": true / math.cos(math.radians(40.0)),
     }
     for name, value in traps.items():
         print(f"{name}: {value / 1e6:.6f} -> {three_sig(value / 1e6)}")
 
-    assert abs(distance - 0.100) < 1e-12
-    assert three_sig(true / 1e6) == 1.02
-    assert three_sig(chain["rate"] / 1e6) == 1.02
-    assert three_sig(traps["no cosine"] / 1e6) == 1.25
+    assert three_sig(true / 1e6) == 3.95
+    assert three_sig(chain["rate"] / 1e6) == 3.95
+    assert three_sig(traps["wall thickness as path"] / 1e6) == 6.72
     print("ok")
 
 
