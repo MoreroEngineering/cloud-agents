@@ -1,61 +1,55 @@
-"""Check the counter value after rising edge 12."""
+"""Check the true count rate for the extending dead-time pulse train."""
 
-ROWS = [
-    (1, 0, 0, 0, 0),
-    (2, 1, 1, 0, 0),
-    (3, 1, 1, 0, 0),
-    (4, 1, 0, 0, 0),
-    (5, 1, 1, 1, 8),
-    (6, 1, 1, 0, 8),
-    (7, 1, 1, 0, 0),
-    (8, 0, 1, 0, 0),
-    (9, 1, 1, 1, 11),
-    (10, 1, 1, 0, 11),
-    (11, 1, 0, 0, 0),
-    (12, 1, 1, 0, 0),
-]
+import math
 
 
-def run(rows, active_low=True, load_wins=True):
-    q = 0
-    hist = []
-    for edge, rst, en, ld, d in rows:
-        reset = (rst == 0) if active_low else (rst == 1)
-        if reset:
-            q = 0
-        elif load_wins and ld == 1:
-            q = d
-        elif en == 1:
-            q = (q + 1) % 16
-        elif ld == 1:
-            q = d
-        hist.append((edge, q))
-    return hist
+def low_root(target):
+    x = 0.25
+    for _ in range(40):
+        f = x * math.exp(-x) - target
+        fp = math.exp(-x) * (1.0 - x)
+        x = x - f / fp
+    return x
 
 
 def main():
-    hist = run(ROWS)
-    for edge, q in hist:
-        print(f"edge {edge}: Q = {q}")
-    final = hist[-1][1]
-    trap_load = run(ROWS, load_wins=False)[-1][1]
-    trap_reset = run(ROWS, active_low=False)[-1][1]
-    print(f"final = {final}")
-    print(f"count over load = {trap_load}")
-    print(f"active-high reset = {trap_reset}")
+    m = 5000.0
+    tau = 40.0e-6
+    mt = m * tau
+    x = low_root(mt)
+    n = x / tau
+    trap = m / (1.0 - m * tau)
+    high = None
+    # second root, for the notes only
+    y = 2.5
+    for _ in range(40):
+        f = y * math.exp(-y) - mt
+        fp = math.exp(-y) * (1.0 - y)
+        y = y - f / fp
+    high = y / tau
 
-    assert [q for _, q in hist] == [0, 1, 2, 2, 8, 9, 10, 0, 11, 12, 12, 13]
-    assert final == 13
-    assert trap_load == 3
-    assert trap_reset == 0
+    print(f"m*tau = {mt:.6f}")
+    print(f"x = {x:.6f}")
+    print(f"n = {n:.6f}")
+    print(f"check m = {n * math.exp(-n * tau):.6f}")
+    print(f"nonparalysable inverse = {trap:.6f}")
+    print(f"high root = {high:.6f}")
 
-    answer = 13
-    distractors = [10, 11, 12, 14, 15]
+    assert abs(mt - 0.200000) < 1e-12
+    assert abs(x - 0.259171) < 5e-7
+    assert abs(n - 6479.28) < 0.01
+    assert abs(n * math.exp(-n * tau) - m) < 1e-6
+    assert abs(trap - 6250.0) < 1e-9
+    assert high > 60000
+
+    answer = 6480
+    distractors = [6250, 5000, 4000, 7500, 5600]
     values = [answer] + distractors
     for i, a in enumerate(values):
-        assert 10 <= a <= 99
+        assert 1000 <= a <= 9999
         for b in values[i + 1 :]:
             assert abs(a - b) / min(a, b) > 0.02, (a, b)
+    assert abs(answer - trap) / trap > 0.02
     print("checks passed")
 
 

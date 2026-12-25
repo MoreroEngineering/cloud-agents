@@ -1,90 +1,74 @@
-# Task 47 slot (v2 pickup), picture task: counter value after twelve rising edges
+# Task 47 slot (v2 pickup), picture task: true count rate from an extending dead-time pulse train
 
-Picture: `task47v2_diagram.png` (made by `make_diagram.py`). Check script: `verify_task47v2.py`.
+Picture: `task47v2_diagram_v15.png` (made by `make_diagram.py`). Check script: `verify_task47v2.py`.
 
 ## Subdomain
 
-Computer Engineering. The answer is the counter value after the last rising clock edge.
+Nuclear and radiation. The answer is the true count rate of the detector.
 
 ## Prompt
 
-The picture shows the inputs of a 4-bit counter. What is the counter value after rising edge $12$?
+The picture shows pulses from a detector. What is the true count rate?
 
-Answer with the exact integer.
+The answer should be expressed in $\text{s}^{-1}$. Report your final answer as a 3 significant figure number without units. Any intermediate calculations should be carried out to 6 significant figures. All unstated fundamental physical constants should be used to 4 significant figures.
 
 ## Answer type
 
-Integer.
+Number, 3 significant figures.
 
 ## Final Answer field
 
 ```
-$13$
+$6480$
 ```
 
 ## Image description
 
-The picture is a timing diagram of the counter inputs. A note says that the counter acts on the rising edge, that $\text{RST\_N}$ is active low, and that reset wins over load, and load wins over enable.
+The picture is a pulse train from a detector. The title reads Detector pulse train. At the upper left, a label reads observed rate $m = 5000\ \text{s}^{-1}$. At the upper right, a label reads dead time $\tau = 40.0\ \mu\text{s}$.
 
-The horizontal axis marks rising edges $1$ through $12$. A vertical grid line stands at each rising edge. The clock trace is labeled $\text{CLK}$. Each rising edge of $\text{CLK}$ sits on one numbered grid line.
+Eight vertical black pulses stand above a horizontal time axis. The axis arrow points to the right and is labeled time. The pulses are thin vertical lines of equal height. They are not evenly spaced.
 
-The trace labeled $\text{RST\_N}$ is low at rising edge $1$. It is high at rising edges $2$ through $7$. It is low at rising edge $8$. It is high at rising edges $9$ through $12$.
+A horizontal double arrow under the pulses starts at the first pulse and ends to the right of the second pulse. That arrow is labeled $\tau$. A dotted vertical line drops from the second pulse to the level of this lower arrow. The second pulse lies between the two ends of the lower $\tau$ arrow.
 
-The trace labeled $\text{EN}$ is low at rising edge $1$. It is high at rising edges $2$ and $3$. It is low at rising edge $4$. It is high at rising edges $5$ through $10$. It is low at rising edge $11$. It is high at rising edge $12$.
+A second horizontal double arrow sits above the pulses. It starts at the second pulse and ends to the right of the third pulse. That arrow is also labeled $\tau$. The third pulse lies between the two ends of the upper $\tau$ arrow.
 
-The trace labeled $\text{LD}$ is high at rising edge $5$ and at rising edge $9$. It is low at every other rising edge.
-
-The bus labeled $D$ shows $8$ at rising edge $5$ and $11$ at rising edge $9$. It shows $0$ at the other rising edges. The load windows sit on the same grid lines as the high pulses of $\text{LD}$.
-
-The clock rises at each numbered grid line. The reset pulse at rising edge $8$ is low only around that grid line. The enable pulse is low around rising edge $4$ and around rising edge $11$. The first load pulse covers rising edge $5$, and the second load pulse covers rising edge $9$.
+The lower $\tau$ arrow and the upper $\tau$ arrow have the same drawn length. The upper arrow begins at the second pulse, which is inside the interval marked by the lower arrow. Later pulses continue to the right. No pulse height scale is drawn. No formula is printed on the picture. The only numbers on the picture are $5000$ and $40.0$.
 
 ## Golden solution
 
-Step 1: At rising edge $1$, $\text{RST\_N}$ is low, so the counter resets to $0$.
+Step 1: The picture gives the observed rate $m = 5000\ \text{s}^{-1}$ and the dead time $\tau = 40.0\ \mu\text{s} = 4.00000 \times 10^{-5}\ \text{s}$.
 
-Step 2: At rising edge $2$, reset is off, load is low, and enable is high, so the counter goes to $1$.
+Step 2: The product is $m\tau = 5000 \times 4.00000 \times 10^{-5} = 0.200000$.
 
-Step 3: At rising edge $3$, the same inputs hold, so the counter goes to $2$.
+Step 3: The lower bracket of length $\tau$ starts at the first pulse and ends after the second pulse. The second pulse therefore falls inside that dead interval. The upper bracket of length $\tau$ starts at that second pulse. A pulse inside the dead interval starts the dead time again, so the detector is paralysable and $m = n e^{-n\tau}$.
 
-Step 4: At rising edge $4$, enable is low, so the counter stays at $2$.
+Step 4: With $x = n\tau$, the equation is $x e^{-x} = 0.200000$. The root below $x = 1$ is $x = 0.259171$.
 
-Step 5: At rising edge $5$, load is high and $D$ is $8$, so the counter loads $8$.
+Step 5: The true rate is $n = x/\tau = 0.259171 / 4.00000 \times 10^{-5} = 6479.28\ \text{s}^{-1}$.
 
-Step 6: At rising edge $6$, enable is high, so the counter goes to $9$.
+Step 6: To 3 significant figures, the true count rate is $6480$.
 
-Step 7: At rising edge $7$, enable is high, so the counter goes to $10$.
-
-Step 8: At rising edge $8$, $\text{RST\_N}$ is low, so the counter resets to $0$.
-
-Step 9: At rising edge $9$, load is high and $D$ is $11$, so the counter loads $11$.
-
-Step 10: At rising edge $10$, enable is high, so the counter goes to $12$.
-
-Step 11: At rising edge $11$, enable is low, so the counter stays at $12$.
-
-Step 12: At rising edge $12$, enable is high, so the counter goes to $13$.
-
-Final Answer: $13$
+Final Answer: $6480$
 
 ## Distractors
 
 ```
-$10$
-$11$
-$12$
-$14$
-$15$
+$6250$
+$5000$
+$4000$
+$7500$
+$5600$
 ```
 
-- $10$: stops after the count at rising edge $7$ and does not continue.
-- $11$: takes the second load value and does not count afterward.
-- $12$: holds the value from rising edge $11$ and misses the last count.
-- $14$: counts on rising edge $11$ even though enable is low.
-- $15$: counts one extra time after rising edge $12$.
+- $6250$: inverts the non-paralysable relation $n = m/(1 - m\tau)$.
+- $5000$: reports the observed rate and applies no dead-time correction.
+- $4000$: subtracts $m^{2}\tau$ from the observed rate.
+- $7500$: adds a rough dead-time correction without solving the exponential.
+- $5600$: uses $m(1 + m\tau)$ and then rounds.
 
 ## Trap answer
 
-$3$
+$6250$
 
 ## Error type
 
@@ -92,30 +76,30 @@ Reasoning error (image read correctly).
 
 ## Failure justification (draft until a platform block is picked)
 
-The mistake is at the two load edges. The response counts through rising edges $5$ and $9$ and reports $3$.
+The mistake is the dead-time model. The response treats the detector as non-paralysable and reports $6250$.
 
-At rising edge $5$, $\text{LD}$ is high and $D$ is $8$, so the counter loads $8$. At rising edge $9$, $\text{LD}$ is high and $D$ is $11$, so the counter loads $11$. After the last rising edge the counter is $13$.
+The picture marks a dead interval of length $\tau$ that starts at the first pulse and ends after the second pulse. The second pulse lies inside that interval, and a new interval of length $\tau$ starts at the second pulse. The dead time therefore extends. The observed rate and the true rate then satisfy $m = n e^{-n\tau}$. With $m = 5000\ \text{s}^{-1}$ and $\tau = 40.0\ \mu\text{s}$, the true rate below $1/\tau$ is $6479.28\ \text{s}^{-1}$, which is $6480$ to 3 significant figures.
 
-Counting through a load edge skips both loaded values. The reported value is the count that would remain if the loads were ignored.
+The non-paralysable inverse $n = m/(1 - m\tau)$ gives $6250\ \text{s}^{-1}$. That value ignores the restarted dead interval drawn on the picture.
 
 ## Fairness check
 
-The picture gives every input at every rising edge, the active-low reset, and the priority order. A reader who counts through the load edges gets $3$. A reader who applies reset, then load, then enable at each rising edge gets $13$. The two values differ by more than $2\%$.
+The picture gives the observed rate, the dead time, and the restarted dead interval. A reader who uses the non-paralysable inverse gets $6250$. A reader who uses the extending dead-time relation gets $6480$. The two values differ by more than $2\%$.
 
-The same edge table, stepped in the check script, ends at $13$. Pixel samples of the rendered traces match that table at every rising edge.
+The equation $m = n e^{-n\tau}$ has a second root near $63600\ \text{s}^{-1}$, above $1/\tau$. At that root a small increase in the true rate would lower the observed rate. The reported answer is the root below $1/\tau$, which is the usual inversion when the observed rate still rises with the true rate. The check script recovers $6479.28\ \text{s}^{-1}$ and the trap value $6250$.
 
-The figure is a plain timing diagram. Each grid line marks one rising edge, and each trace is labeled.
+Blind screens on this picture and this prompt returned $6250$ from Grok 4.6 and from Composer 2.5. A blind screen on the same picture and prompt returned $6480$ from Grok 4.7.
 
 ## Why this does not repeat the registry
 
-The two-loop prompt is withdrawn. Both blind solvers parsed the sparse diagram and solved $1.60$ on the first try.
+The counter timing prompt is withdrawn. Both blind solvers traced the loads and the resets and solved $13$ on the first try.
 
-This item asks for the counter value after twelve rising edges. The miss is counting through a load edge, or missing the active-low reset, while tracing the timing diagram. It is not a two-loop steady-state balance and not a shock reflection.
+This item asks for the true count rate of a detector whose dead time restarts. The miss is using the non-paralysable inverse after the picture shows a pulse inside the dead interval and a new interval starting at that pulse. It is not a counter trace and not a solid-angle fluence.
 
 ## Notes (not for the form)
 
-- Hand trace: $0, 1, 2, 2, 8, 9, 10, 0, 11, 12, 12, 13$.
-- Trap if the loads are ignored: $3$.
-- `verify_task47v2.py` repeats the trace.
-- Pixel samples of the PNG match the edge table.
-- This prompt still needs the external blind vision check.
+- Low root: $n = 6479.28\ \text{s}^{-1}$, reported as $6480$.
+- Trap, non-paralysable inverse: $6250$.
+- High root of the same equation: about $63566\ \text{s}^{-1}$.
+- `verify_task47v2.py` recovers the low root and checks the distractor spacing.
+- Blind screen: Grok 4.6 returned $6250$. Composer 2.5 returned $6250$. Grok 4.7 returned $6480$.

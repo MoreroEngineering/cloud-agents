@@ -1,86 +1,57 @@
-"""Draw the Task 47 v2 counter timing diagram."""
+"""Draw the extending dead-time pulse train used for Task 47 v2."""
 
 from pathlib import Path
 
 import matplotlib.pyplot as plt
 
-OUT = Path(__file__).resolve().parent / "task47v2_diagram.png"
-
-
-def step_wave(ax, y, segments, high=0.70):
-    """segments: list of (t_start, t_end, level)."""
-    xs = []
-    ys = []
-    for t0, t1, level in segments:
-        yy = y + (high if level else 0.0)
-        if not xs:
-            xs.append(t0)
-            ys.append(yy)
-        else:
-            xs.append(t0)
-            ys.append(yy)
-        xs.append(t1)
-        ys.append(yy)
-    ax.plot(xs, ys, color="black", lw=1.7, solid_capstyle="butt")
+OUT = Path(__file__).resolve().parent
 
 
 def main():
-    fig = plt.figure(figsize=(13.8, 7.6), dpi=200, facecolor="white")
-    ax = fig.add_axes([0.09, 0.08, 0.87, 0.84])
-    ax.set_xlim(0, 13.2)
-    ax.set_ylim(-0.55, 8.7)
+    fig, ax = plt.subplots(figsize=(11.6, 6.2), dpi=200)
+    fig.patch.set_facecolor("white")
+    ax.set_xlim(0, 12.4)
+    ax.set_ylim(0, 6.6)
     ax.axis("off")
+    pulses = [1.3, 2.5, 4.0, 5.6, 6.5, 8.1, 9.6, 10.4]
+    for x in pulses:
+        ax.plot([x, x], [2.15, 4.15], color="black", lw=2.4)
+    tau = 1.7
 
-    ax.text(6.5, 8.35, "Counter inputs", ha="center", va="center", fontsize=15)
-    ax.text(
-        6.5,
-        7.85,
-        "Rising edge.   RST_N active low.   Reset, then load, then enable.",
-        ha="center",
-        va="center",
-        fontsize=10,
+    def bracket(x0, y, label_above=True):
+        ax.plot([x0, x0], [y - 0.12, y + 0.12], color="black", lw=1.2)
+        ax.plot([x0 + tau, x0 + tau], [y - 0.12, y + 0.12], color="black", lw=1.2)
+        ax.annotate(
+            "",
+            xy=(x0 + tau, y),
+            xytext=(x0, y),
+            arrowprops=dict(arrowstyle="<->", lw=1.2),
+        )
+        ax.text(
+            x0 + tau / 2,
+            y + (0.28 if label_above else -0.38),
+            r"$\tau$",
+            ha="center",
+            fontsize=13,
+        )
+
+    bracket(1.3, 1.55, label_above=False)
+    bracket(2.5, 4.7, label_above=True)
+    ax.plot([2.5, 2.5], [1.55, 2.15], color="black", lw=0.8, ls=":")
+    ax.text(0.35, 5.85, r"observed rate $m = 5000\ \mathrm{s}^{-1}$", fontsize=13)
+    ax.text(6.8, 5.85, r"dead time $\tau = 40.0\ \mu\mathrm{s}$", fontsize=13)
+    ax.set_title("Detector pulse train", fontsize=16)
+    ax.annotate(
+        "",
+        xy=(11.6, 0.7),
+        xytext=(0.6, 0.7),
+        arrowprops=dict(arrowstyle="-|>", lw=1.1),
     )
-
-    for edge in range(1, 13):
-        ax.plot([edge, edge], [0.2, 7.25], color="#bdbdbd", lw=0.7, zorder=0)
-        ax.text(edge, -0.15, str(edge), ha="center", va="top", fontsize=10)
-
-    clk = []
-    for edge in range(1, 13):
-        clk.append((edge - 0.5, edge, 0))
-        clk.append((edge, edge + 0.5, 1))
-    clk.append((12.5, 13.0, 0))
-    step_wave(ax, 6.35, clk)
-    ax.text(-0.2, 6.7, "CLK", ha="right", va="center", fontsize=12)
-
-    step_wave(ax, 5.15, [(0.15, 1.4, 0), (1.4, 7.6, 1), (7.6, 8.4, 0), (8.4, 13.0, 1)])
-    ax.text(-0.2, 5.5, "RST_N", ha="right", va="center", fontsize=12)
-
-    step_wave(
-        ax,
-        3.95,
-        [(0.15, 1.5, 0), (1.5, 3.5, 1), (3.5, 4.5, 0), (4.5, 10.5, 1), (10.5, 11.5, 0), (11.5, 13.0, 1)],
-    )
-    ax.text(-0.2, 4.3, "EN", ha="right", va="center", fontsize=12)
-
-    step_wave(ax, 2.75, [(0.15, 4.6, 0), (4.6, 5.4, 1), (5.4, 8.6, 0), (8.6, 9.4, 1), (9.4, 13.0, 0)])
-    ax.text(-0.2, 3.1, "LD", ha="right", va="center", fontsize=12)
-
-    yb = 1.25
-    ax.plot([0.2, 12.8], [yb + 0.38, yb + 0.38], color="black", lw=1.5)
-    ax.plot([0.2, 12.8], [yb - 0.38, yb - 0.38], color="black", lw=1.5)
-    for x in (4.6, 5.4, 8.6, 9.4):
-        ax.plot([x, x], [yb - 0.38, yb + 0.38], color="black", lw=1.5)
-    ax.text(2.3, yb, "0", ha="center", va="center", fontsize=12)
-    ax.text(5.0, yb, "8", ha="center", va="center", fontsize=13)
-    ax.text(7.0, yb, "0", ha="center", va="center", fontsize=12)
-    ax.text(9.0, yb, "11", ha="center", va="center", fontsize=13)
-    ax.text(11.1, yb, "0", ha="center", va="center", fontsize=12)
-    ax.text(-0.2, yb, "D", ha="right", va="center", fontsize=12)
-
-    fig.savefig(OUT, dpi=200)
+    ax.text(11.7, 0.7, "time", va="center", fontsize=12)
+    fig.tight_layout()
+    fig.savefig(OUT / "task47v2_diagram_v15.png", dpi=200, facecolor="white")
+    fig.savefig(OUT / "task47v2_diagram.png", dpi=200, facecolor="white")
     plt.close(fig)
-    print(OUT)
 
 
 if __name__ == "__main__":
