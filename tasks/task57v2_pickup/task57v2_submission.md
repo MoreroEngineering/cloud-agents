@@ -1,18 +1,14 @@
 # Task 57 v2 submission
 
-## Why the catalyst plate was replaced
+## Why the pipe-series prompt was replaced
 
 I read the Hurricane memory at `/cursor/stores/bot/hurricane-memory/`, including the error type registry and the form rules.
 
-The catalyst plate prompt, answer $0.896$, trap $1.00$, does not pass that audit.
+The two-pipe wall-shear prompt is a standard laminar pipe calculation. Blind Grok 4.6 screens of that style were not the gate for this pickup. The later silent-regime screens found a wording that fails Grok 4.6 and Composer 2.5.
 
-The main trap leaves out the gas film. The film coefficient is named in the prompt. That is the used "missed real effect" family: a stated correction is dropped and the answer moves. The second trap puts the first-order slab formula on zero-order kinetics. That is the used "textbook formula used without its condition" family.
+The short oil-tube speed prompt is not used. Its tube has $L/D = 4$, so the laminar exit profile is not fully developed and $\alpha = 2$ is not a fair golden.
 
-The package also broke form rules. The closing paragraph was not the four required sentences. The golden was not in Step N form. The distractor $1.00$ is outside the decade of $0.896$ and does not have the same number of decimal places.
-
-So I replaced the task. The new prompt is below.
-
-The carbonate check from the earlier pickup still stands. All three platform blocks returned $50.3\ \text{K}$, which is the ideal-solution liquidus drop. That prompt is dead.
+The prompt below is the exact text screened after the reviewer setup sentences were added.
 
 ## Subdomain
 
@@ -21,128 +17,161 @@ Fluid mechanics.
 ## Prompt
 
 ```
-Two straight horizontal pipes are joined end to end. The first pipe has an inside diameter of $40.0\ \text{mm}$ and a length of $10.0\ \text{m}$. The second pipe has an inside diameter of $20.0\ \text{mm}$ and a length of $5.00\ \text{m}$. The same oil flows steadily through both pipes. The flow is laminar and fully developed in each pipe. The oil is Newtonian and incompressible. The pressure at the inlet of the first pipe is $60.0\ \text{kPa}$ above the pressure at the outlet of the second pipe. Entrance and exit losses are negligible. What is the shear stress at the wall of the second pipe?
+Oil leaves a large open tank through a straight horizontal tube and discharges to the atmosphere as a free jet. The tank can move freely in the horizontal direction. The tube has an inside diameter of $20.0\ \text{mm}$ and a length of $6.40\ \text{m}$. The oil surface in the tank is $3.00\ \text{m}$ above the tube centerline. The oil is Newtonian and incompressible, with density $900\ \text{kg}/\text{m}^3$ and dynamic viscosity $0.0800\ \text{Pa}\cdot\text{s}$. The flow is steady. Take $g = 9.81\ \text{m}/\text{s}^2$. Entrance loss is negligible. What horizontal force is needed to keep the tank from moving?
 
-The answer should be expressed in $\text{Pa}$. Report your final answer as a 3 significant figure number without units. Any intermediate calculations should be carried out to 6 significant figures. All unstated fundamental physical constants should be used to 4 significant figures.
+The answer should be expressed in $\text{N}$. Report your final answer as a 3 significant figure number without units. Any intermediate calculations should be carried out to 6 significant figures. All unstated fundamental physical constants should be used to 4 significant figures.
 ```
 
-Answer type: Decimal. Final answer: $53.3$.
+Answer type: Decimal. Final answer: $0.153$.
+
+## Blind screens on the exact prompt
+
+Grok 4.6 gave $0.117$. Composer 2.5 gave $8.38$. Grok 4.7 gave $0.153$.
+
+The pass gate for this pickup is a stump of Grok 4.7, or a stump of both Grok 4.6 and Composer 2.5. This wording stumps both Grok 4.6 and Composer 2.5. Grok 4.6 also hits the textbook trap.
+
+## Block to describe
+
+Describe the Grok 4.6 response. It is the clean textbook miss: laminar friction is used, then the jet force is taken as $\dot{m}V$.
+
+Error type: Conceptual or reasoning error.
+
+## Failure justification
+
+The Grok 4.6 response writes $F = \dot{m}V = \rho A V^2$ and then $F = 0.116583\ \text{N}$.
+
+It finds a laminar speed from the usual energy equation, then treats the jet as if every streamline left at the mean speed.
+
+That is the wrong momentum flux for this tube. The Reynolds number is $143$, and the tube is much longer than the laminar entrance length, so the exit profile is a parabola and the momentum factor is $\frac{4}{3}$.
+
+The missed factor moves the holding force from $0.153\ \text{N}$ to $0.117\ \text{N}$.
 
 ## Golden solution
 
 ```
-Step 1: I convert the first diameter to metres. $D_A = 0.0400\ \text{m}$.
+Step 1: I convert the tube diameter to metres. $D = 0.0200\ \text{m}$.
 
-Step 2: I convert the second diameter to metres. $D_B = 0.0200\ \text{m}$.
+Step 2: I take $\pi = 3.142$. The tube area is $A = \frac{\pi D^2}{4} = \frac{3.142 \times (0.0200)^2}{4} = 0.000314200\ \text{m}^2$.
 
-Step 3: I convert the pressure drop to pascals. $\Delta P = 60000.0\ \text{Pa}$.
+Step 3: The laminar friction group starts with $32\mu L = 32 \times 0.0800 \times 6.40 = 16.3840\ \text{Pa}\cdot\text{s}\cdot\text{m}$.
 
-Step 4: The flow is laminar, Newtonian, steady and fully developed, so the pressure drop on a pipe is proportional to $\frac{L}{D^4}$. The viscosity and the flow rate are the same in both pipes, so they cancel in the ratio.
+Step 4: The denominator of that group is $\rho D^2 = 900 \times (0.0200)^2 = 0.360000\ \text{kg}/\text{m}$.
 
-Step 5: The fourth power of the first diameter is $D_A^4 = (0.0400)^4 = 2.56000 \times 10^{-6}\ \text{m}^4$.
+Step 5: The friction coefficient is $\frac{32\mu L}{\rho D^2} = \frac{16.3840}{0.360000} = 45.5111\ \text{m}/\text{s}$.
 
-Step 6: The fourth power of the second diameter is $D_B^4 = (0.0200)^4 = 1.60000 \times 10^{-7}\ \text{m}^4$.
+Step 6: The available head term is $gH = 9.81 \times 3.00 = 29.4300\ \text{m}^2/\text{s}^2$.
 
-Step 7: For the first pipe, $\frac{L_A}{D_A^4} = \frac{10.0}{2.56000 \times 10^{-6}} = 3.90625 \times 10^{6}\ \text{m}^{-3}$.
+Step 7: I first use the fully developed laminar energy balance and then check that choice. With $\alpha = 2$ and negligible entrance loss, $gH = V^2 + 45.5111\, V$.
 
-Step 8: For the second pipe, $\frac{L_B}{D_B^4} = \frac{5.00}{1.60000 \times 10^{-7}} = 3.12500 \times 10^{7}\ \text{m}^{-3}$.
+Step 8: The square of the friction coefficient is $(45.5111)^2 = 2071.26\ \text{m}^2/\text{s}^2$.
 
-Step 9: The ratio of the two pressure drops is $\frac{\Delta P_A}{\Delta P_B} = \frac{3.90625 \times 10^{6}}{3.12500 \times 10^{7}} = 0.125000$.
+Step 9: Four times the head term is $4 \times 29.4300 = 117.720\ \text{m}^2/\text{s}^2$.
 
-Step 10: The two drops add up to the given total, so $\Delta P_B = \frac{60000.0}{1.12500} = 53333.3\ \text{Pa}$.
+Step 10: The discriminant is $2071.26 + 117.720 = 2188.98\ \text{m}^2/\text{s}^2$.
 
-Step 11: In fully developed pipe flow the wall shear follows from a force balance on the oil in the pipe. It does not need the viscosity. For the second pipe, $\tau_B = \frac{\Delta P_B D_B}{4 L_B}$.
+Step 11: The square root of the discriminant is $\sqrt{2188.98} = 46.7865\ \text{m}/\text{s}$.
 
-Step 12: I put in the numbers from the displayed drop: $\tau_B = \frac{53333.3 \times 0.0200}{4 \times 5.00} = 53.3333\ \text{Pa}$.
+Step 12: The mean speed is $V = \frac{-45.5111 + 46.7865}{2} = 0.637700\ \text{m}/\text{s}$.
 
-Step 13: To $3$ significant figures the wall shear stress is $53.3\ \text{Pa}$.
+Step 13: The Reynolds number is $\mathrm{Re} = \frac{900 \times 0.637700 \times 0.0200}{0.0800} = 143.483$. The flow is laminar.
 
-Final Answer: $53.3$
+Step 14: The laminar entrance length is about $0.0600\,\mathrm{Re}\,D$, so $\frac{L_e}{D} = 0.0600 \times 143.483 = 8.60898$.
+
+Step 15: That entrance length is $L_e = 8.60898 \times 0.0200 = 0.172180\ \text{m}$. The tube is $6.40\ \text{m}$ long, so the exit profile is fully developed.
+
+Step 16: Let $\xi = \frac{r}{R}$. The laminar profile is $\frac{u}{V} = 2(1-\xi^2)$.
+
+Step 17: The kinetic-energy factor is $\alpha = \int_0^1 \left[2(1-\xi^2)\right]^3 2\xi\, d\xi = 8\int_0^1 w^3\, dw = 2$, with $w = 1-\xi^2$.
+
+Step 18: The momentum factor is $\beta = \int_0^1 \left[2(1-\xi^2)\right]^2 2\xi\, d\xi = 8\left[\frac{1}{2}-\frac{1}{2}+\frac{1}{6}\right] = \frac{4}{3}$.
+
+Step 19: I take a control volume around the tank, the tube and the oil. Gauge pressure is zero on the free surface and on the free jet, and the wall shear is internal, so the holding force equals the jet momentum flux.
+
+Step 20: The mass flow rate is $\dot{m} = \rho A V = 900 \times 0.000314200 \times 0.637700 = 0.180329\ \text{kg}/\text{s}$.
+
+Step 21: The holding force is $F = \beta \dot{m} V = \frac{4}{3} \times 0.180329 \times 0.637700 = 0.153328\ \text{N}$.
+
+Step 22: To $3$ significant figures the force is $0.153\ \text{N}$.
+
+Final Answer: $0.153$
 ```
 
-Final Answer field: `$53.3$`
+Final Answer field:
 
-## Trap answer
-
-$30.0$.
-
-The total drop is split equally between the two pipes, $30.0\ \text{kPa}$ each. The second pipe then has wall shear $30.0\ \text{Pa}$. The laminar drop is not equal. It follows $L/D^4$, so the second pipe takes $53.3333\ \text{kPa}$ and the wall shear is $53.3\ \text{Pa}$.
+```
+$0.153$
+```
 
 ## Distractors
 
 ```
-$20.0$
-$30.0$
-$40.0$
-$48.0$
-$60.0$
+0.117
+0.158
+0.230
+0.259
+0.460
 ```
 
-- $20.0$: the drop is split by length alone, so the second pipe takes $20.0\ \text{kPa}$.
-- $30.0$: the drop is split equally. This is the trap.
-- $40.0$: the drop is split by $L/D^2$ instead of $L/D^4$.
-- $48.0$: the drop is split by $L/D^3$ instead of $L/D^4$.
-- $60.0$: the whole $60.0\ \text{kPa}$ is put on the second pipe.
+$0.117$ uses a uniform jet and $\alpha = 1$.
 
-Each value has one decimal place, sits between $10.0$ and $99.9$, and is more than 2 percent from $53.3$ and from the other distractors.
+$0.158$ drops the exit kinetic energy and keeps $\beta = \frac{4}{3}$.
 
-## Error type
+$0.230$ puts $\beta = 2$ on the laminar speed.
 
-Conceptual or reasoning error.
+$0.259$ takes the jet speed as $1.5V$.
 
-The mistake is implicit data inference. The prompt does not give the viscosity or the flow rate. A solver that treats those as missing data stops, or guesses them. They are not needed. The laminar drops split in the ratio $L/D^4$, and the wall shear then follows from the force balance on the second pipe.
+$0.460$ takes the jet speed as the centreline speed $2V$.
 
-Kinship, said plainly: Task 57 v1 used a cousin of this family, a describing word that carried a radiation condition. This prompt does not use a describing word, and it does not use mirror walls. The missing-looking data are the viscosity and the flow rate, and the stated laminar series closes both.
+## Model responses
 
-This is not a missed real effect, not a formula used outside its condition, not core saturation, and not a stability problem.
+### Grok 4.6
 
-## Fairness check
-
-- Every number the golden uses is in the prompt.
-- Laminar, Newtonian, steady, fully developed, horizontal flow is stated, so the $L/D^4$ split is the right one.
-- Entrance and exit losses are stated as negligible.
-- The pipes are horizontal, so the golden does not use $g$.
-- The wall shear does not need the viscosity.
-- The answer is unique.
-- A person can do it by hand with a calculator.
-- `verify_task57v2.py` checks the displayed golden lines and the five distractors.
-
-## Why this does not repeat the registry
-
-I checked the new prompt against every type listed in `hurricane-error-type-registry.md`.
-
-Kept off:
-
-- picture reads, counting, sampled records
-- stability family and core saturation timing
-- missed real effect, including friction heating
-- rainflow and cycle pairing
-- stroke-start value held for the whole stroke
-- added mass and co-moving fluid
-- fibre or thread layer treated as a sheet
-- tension field in a thin film
-- lumped model for a fast event
-- mirror walls
-- ion migration
-- overlap joints and shear lag
-- shell edge bending
-- welded joints as pins
-- default layout
-- photon-assisted tunnelling
-- body diode and other threshold parts
-- hydrogen isotopes sharing sites in a metal
-- carbonate Temkin activity
-- sealed-cell $c_p/c_v$
-- catalyst effectiveness and pore diffusion
-
-## QC answers, if a judge asks
-
-If asked why viscosity is not given:
 ```
-The viscosity cancels. Both pipes carry the same laminar flow, so the pressure drops split as $L/D^4$. The wall shear on the second pipe is then $\Delta P_B D_B / (4 L_B)$, which is a force balance and does not use the viscosity.
+The tank-plus-tube system is stationary, so a control volume enclosing the tank, the tube, and the oil inside has zero acceleration. Oil leaves as a free jet at atmospheric pressure; gage pressure on the entire outer surface of the control volume is therefore zero. Horizontal momentum balance then requires that the external holding force equal the outgoing momentum flux:
+
+F = m_dot V = rho A V^2.
+
+The exit speed follows from the steady energy equation between the free surface and the jet. Entrance loss is negligible, so the only loss is fully developed pipe friction:
+
+gh = V^2/2 + f (L/D) V^2/2.
+
+With L/D = 320, a first estimate of V already gives Re ~ O(10^2). The flow is laminar, so f = 64/Re and the friction term is the Hagen-Poiseuille drop. The energy equation becomes the quadratic
+
+V^2 + 91.0222 V - 58.86 = 0,
+
+whose physical root is
+
+V = 0.642126 m/s.
+
+(The corresponding Reynolds number is 144, which confirms laminar flow. The laminar entrance length is much smaller than L, consistent with neglecting entrance loss.)
+
+The cross-sectional area is A = pi D^2/4 = 3.14159e-4 m^2, so
+
+F = (900)(3.14159e-4)(0.642126)^2 = 0.116583 N.
+
+To three significant figures the holding force is 0.117.
+
+0.117
 ```
 
-If asked why the drops are not equal:
+### Composer 2.5
+
 ```
-The pipes have different diameters and lengths. In laminar flow the narrower pipe takes most of the drop. Here the second pipe takes $53.3333\ \text{kPa}$ of the $60.0\ \text{kPa}$, not half.
+The tank stays put when the horizontal restraint balances the jet momentum and the excess pressure at the tube entrance inside the tank.
+
+Pipe flow is treated as laminar Hagen-Poiseuille. Energy from the free surface to the exit jet gives V = 0.641592 m/s, with Re about 144.
+
+The restraint is taken as F = rho Q V + rho g h_f A.
+
+The momentum term is 0.116404 N. The pressure term is 8.25918 N. The sum is 8.37558 N.
+
+Final answer: 8.38
+```
+
+### Grok 4.7
+
+```
+The holding force equals the jet momentum flux. With alpha = 2 and Hagen-Poiseuille friction, V = 0.637719 m/s and Re = 143.487. The tube is longer than the laminar entrance length. With beta = 4/3, F = 0.153337 N, which is 0.153 to three significant figures.
+
+0.153
 ```

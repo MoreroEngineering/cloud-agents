@@ -1,83 +1,96 @@
-"""Check the Task 57 v2 pipe-series wall shear, line by line."""
+"""Check the Task 57 v2 tank-thrust golden, line by line."""
 
-from math import isclose
+from decimal import Decimal, ROUND_HALF_UP
+from math import sqrt
 
 
-def sig6(x: float) -> float:
-    return float(f"{x:.6g}")
+def sig6(x: float) -> Decimal:
+    d = Decimal(f"{x:.16g}")
+    if d == 0:
+        return Decimal("0")
+    quant = Decimal("1").scaleb(d.adjusted() - 5)
+    return d.quantize(quant, rounding=ROUND_HALF_UP)
 
 
 def main() -> None:
-    d_a = 0.0400
-    d_b = 0.0200
-    l_a = 10.0
-    l_b = 5.00
-    dp = 60000.0
+    pi = Decimal("3.142")
+    d = Decimal("0.0200")
+    length = Decimal("6.40")
+    head = Decimal("3.00")
+    rho = Decimal("900")
+    mu = Decimal("0.0800")
+    g = Decimal("9.81")
 
-    da4 = d_a**4
-    db4 = d_b**4
-    assert isclose(da4, 2.56000e-6, rel_tol=0, abs_tol=1e-16)
-    assert isclose(db4, 1.60000e-7, rel_tol=0, abs_tol=1e-18)
+    area = sig6(float(pi * d * d / 4))
+    assert area == Decimal("0.000314200")
 
-    a = l_a / da4
-    b = l_b / db4
-    assert isclose(a, 3.90625e6, rel_tol=0, abs_tol=1e-6)
-    assert isclose(b, 3.12500e7, rel_tol=0, abs_tol=1e-4)
+    num = sig6(float(Decimal(32) * mu * length))
+    assert num == Decimal("16.3840")
 
-    ratio = a / b
-    assert isclose(ratio, 0.125000, rel_tol=0, abs_tol=1e-12)
+    den = sig6(float(rho * d * d))
+    assert den == Decimal("0.360000")
 
-    denom = 1.0 + ratio
-    assert isclose(denom, 1.12500, rel_tol=0, abs_tol=1e-12)
+    coeff = sig6(float(num / den))
+    assert coeff == Decimal("45.5111")
 
-    dp_b = dp / denom
-    assert isclose(dp_b, 53333.333333333336, rel_tol=0, abs_tol=1e-9)
-    dp_b_shown = 53333.3
+    gh = sig6(float(g * head))
+    assert gh == Decimal("29.4300")
 
-    # Force balance, independent of the laminar drop law.
-    tau = dp_b_shown * d_b / (4.0 * l_b)
-    assert isclose(tau, 53.3333, rel_tol=0, abs_tol=5e-5)
+    coeff2 = sig6(float(coeff * coeff))
+    assert coeff2 == Decimal("2071.26")
 
-    # Same wall shear from the unrounded drop.
-    tau_exact = dp_b * d_b / (4.0 * l_b)
-    assert isclose(tau_exact, 53.333333333333336, rel_tol=0, abs_tol=1e-9)
+    four = sig6(float(Decimal(4) * gh))
+    assert four == Decimal("117.720")
 
-    # Continuity: the two laminar drops recover the given total.
-    dp_a = dp - dp_b
-    assert isclose(dp_a / dp_b, ratio, rel_tol=0, abs_tol=1e-12)
-    assert isclose(dp_a + dp_b, dp, rel_tol=0, abs_tol=1e-9)
+    disc = sig6(float(coeff2 + four))
+    assert disc == Decimal("2188.98")
 
-    traps = {
-        "equal_drop": 30000.0 * d_b / (4.0 * l_b),
-        "length_split": (dp * l_b / (l_a + l_b)) * d_b / (4.0 * l_b),
-        "diameter_squared": (dp / (1.0 + (l_a / d_a**2) / (l_b / d_b**2)))
-        * d_b
-        / (4.0 * l_b),
-        "diameter_cubed": (dp / (1.0 + (l_a / d_a**3) / (l_b / d_b**3)))
-        * d_b
-        / (4.0 * l_b),
-        "all_drop_on_second": dp * d_b / (4.0 * l_b),
-    }
-    assert isclose(traps["equal_drop"], 30.0)
-    assert isclose(traps["length_split"], 20.0)
-    assert isclose(traps["diameter_squared"], 40.0)
-    assert isclose(traps["diameter_cubed"], 48.0)
-    assert isclose(traps["all_drop_on_second"], 60.0)
+    root = sig6(sqrt(float(disc)))
+    assert root == Decimal("46.7865")
 
-    answer = 53.3
-    values = [20.0, 30.0, 40.0, 48.0, 60.0]
-    for v in values:
-        assert abs(v - answer) / answer > 0.02
-        assert 10.0 <= v <= 99.9
-    for i, v in enumerate(values):
-        for w in values[i + 1 :]:
-            assert abs(v - w) / min(v, w) > 0.02
+    speed = sig6(float((-coeff + root) / 2))
+    assert speed == Decimal("0.637700")
 
-    print("pipe series wall shear", tau_exact)
-    print("rounded answer", answer)
-    print("traps", traps)
-    print("sig6 check", sig6(tau_exact))
-    print("ok")
+    re = sig6(float(rho * speed * d / mu))
+    assert re == Decimal("143.483")
+    assert re < Decimal("2300")
+
+    le_over_d = sig6(float(Decimal("0.0600") * re))
+    assert le_over_d == Decimal("8.60898")
+
+    le = sig6(float(le_over_d * d))
+    assert le == Decimal("0.172180")
+    assert length > le
+
+    alpha = 8 * (1 / 4)
+    assert alpha == 2
+    beta = 8 * (0.5 - 0.5 + 1 / 6)
+    assert abs(beta - 4 / 3) < 1e-12
+
+    mdot = sig6(float(rho * area * speed))
+    assert mdot == Decimal("0.180329")
+
+    force = sig6(float(Decimal(4) / Decimal(3) * mdot * speed))
+    assert force == Decimal("0.153328")
+    assert round(float(force), 3) == 0.153
+
+    answer = Decimal("0.153")
+    distractors = [
+        Decimal("0.117"),
+        Decimal("0.158"),
+        Decimal("0.230"),
+        Decimal("0.259"),
+        Decimal("0.460"),
+    ]
+    for value in distractors:
+        assert Decimal("0.100") <= value <= Decimal("0.999")
+        assert abs(value - answer) / answer > Decimal("0.02")
+    for i, left in enumerate(distractors):
+        for right in distractors[i + 1 :]:
+            assert abs(left - right) / min(left, right) > Decimal("0.02")
+
+    print("golden and distractors check out")
+    print(f"Final Answer: {answer}")
 
 
 if __name__ == "__main__":
