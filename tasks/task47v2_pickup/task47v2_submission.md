@@ -1,16 +1,16 @@
-# Task 47 slot (v2 pickup), picture task: arterial oxygen after two lung paths mix
+# Task 47 slot (v2 pickup), picture task: wall pressure above a channel ramp
 
 Picture: `task47v2_diagram.png` (made by `make_diagram.py`). Check script: `verify_task47v2.py`.
 
 ## Subdomain
 
-Biomedical Engineering. The answer is the oxygen partial pressure of mixed arterial blood.
+Aerospace Engineering. The answer is the air pressure on the upper wall of a supersonic channel.
 
 ## Prompt
 
-The picture shows mixed venous blood splitting into two paths and then mixing again. Path A bypasses the alveoli. Path B passes through the alveoli. The printed table gives the oxygen saturation of this blood. Between the printed partial pressures, the saturation changes linearly. The hemoglobin concentration is $15.0\ \text{g/dL}$. Each gram of hemoglobin binds $1.34\ \text{mL}$ of oxygen when fully saturated. Dissolved oxygen is $0.00310\ \text{mL}$ per $\text{dL}$ for each $\text{mmHg}$ of oxygen partial pressure. What is the oxygen partial pressure of the mixed arterial blood?
+The picture shows a ramp in a straight channel. Air flows from the left at Mach $2.50$. The freestream pressure is $80.0\ \text{kPa}$. The ratio of specific heats is $1.40$. The flow is steady. What is the air pressure on the upper wall at station $\text{P}$?
 
-The answer should be expressed in $\text{mmHg}$. Report your final answer as a 3 significant figure number without units. Any intermediate calculations should be carried out to 6 significant figures. All unstated fundamental physical constants should be used to 4 significant figures.
+The answer should be expressed in $\text{kPa}$. Report your final answer as a 3 significant figure number without units. Any intermediate calculations should be carried out to 6 significant figures. All unstated fundamental physical constants should be used to 4 significant figures.
 
 ## Answer type
 
@@ -19,82 +19,100 @@ Decimal.
 ## Final Answer field
 
 ```
-$59.0$
+$258$
 ```
 
 ## Image description
 
-The left side of the picture shows the blood paths. Mixed venous blood enters at the top. The label on that box gives its oxygen partial pressure as $40.0\ \text{mmHg}$. The flow then splits into path A and path B.
+The picture is a side view of a straight channel with a ramp on the lower wall. A note says that the dimensions are in $\text{mm}$.
 
-Path A has flow share $0.350$. The path A box says that this path bypasses the alveoli. Blood leaves path A at an oxygen partial pressure of $40.0\ \text{mmHg}$. Path B has flow share $0.650$. The path B box says that this path passes through the alveoli. Blood leaves path B at an oxygen partial pressure of $100\ \text{mmHg}$.
+Air enters from the left. A flow arrow in the inlet points to the right. The label above the arrow reads Flow.
 
-The two paths join below those boxes. The mixed arterial blood is collected after the join. The box for that blood says that no oxygen is added after mixing. A note under the paths says that the two flow shares add to $1$.
+The upper wall is straight and horizontal. It runs from the inlet to the right end of the channel. The lower wall is straight and horizontal in the inlet, then rises on a ramp, then runs straight and horizontal again.
 
-The right side shows the oxygen saturation curve for this blood. The horizontal axis is oxygen partial pressure from $0$ to $120\ \text{mmHg}$. The vertical axis is oxygen saturation from $0$ to $1.05$. Marked points sit on the curve at every $10\ \text{mmHg}$ from $10\ \text{mmHg}$ to $120\ \text{mmHg}$. The point at $40\ \text{mmHg}$ is labeled $0.749$. The point at $100\ \text{mmHg}$ is labeled $0.977$.
+The ramp starts at a corner on the lower wall. A horizontal reference line leaves that corner, and an arc between the reference line and the ramp gives the ramp angle as $10.0^\circ$.
 
-A table under the curve lists the printed saturations. At $10\ \text{mmHg}$ the saturation is $0.097$. At $20\ \text{mmHg}$ it is $0.320$. At $30\ \text{mmHg}$ it is $0.574$. At $40\ \text{mmHg}$ it is $0.749$. At $50\ \text{mmHg}$ it is $0.850$. At $60\ \text{mmHg}$ it is $0.906$. At $70\ \text{mmHg}$ it is $0.938$. At $80\ \text{mmHg}$ it is $0.957$. At $90\ \text{mmHg}$ it is $0.969$. At $100\ \text{mmHg}$ it is $0.977$. At $110\ \text{mmHg}$ it is $0.983$. At $120\ \text{mmHg}$ it is $0.987$.
+A vertical dimension at the ramp corner gives the inlet height from the lower wall to the upper wall as $80.0\ \text{mm}$.
+
+Station $\text{P}$ is marked on the upper wall. A tick and a dot mark the station. A horizontal dimension above the upper wall runs from the ramp corner to station $\text{P}$ and gives that distance as $180\ \text{mm}$.
+
+A horizontal dimension under the ramp gives the horizontal run of the ramp as $240\ \text{mm}$. The ramp ends at that run, and the lower wall is horizontal after the ramp.
+
+The inlet height is measured at the ramp corner. Station $\text{P}$ lies on the upper wall, downstream of the ramp corner and above the ramp. The ramp run of $240\ \text{mm}$ ends before the right end of the channel. The upper wall continues past station $\text{P}$ to the right end of the channel.
+
+The lower wall upstream of the ramp is horizontal. The upper wall is horizontal over the whole channel. The flow arrow sits in the inlet, upstream of the ramp corner. The $180\ \text{mm}$ dimension is measured along the channel from the ramp corner to station $\text{P}$.
 
 ## Golden solution
 
-Step 1: Path B leaves the alveoli at $100\ \text{mmHg}$, and the printed saturation there is $0.977000$.
+Step 1: The ramp angle is $10.0000^\circ$, the inlet height is $80.0000\ \text{mm}$, and station $\text{P}$ is $180.000\ \text{mm}$ downstream of the ramp corner.
 
-Step 2: The hemoglobin bound oxygen on path B is $1.34000 \times 15.0000 \times 0.977000 = 19.6377\ \text{mL/dL}$.
+Step 2: At Mach $2.50000$ and a deflection of $10.0000^\circ$, the weak wave angle is $31.8506^\circ$.
 
-Step 3: The dissolved oxygen on path B is $0.00310000 \times 100.000 = 0.310000\ \text{mL/dL}$.
+Step 3: At that wave angle the shock relation returns a deflection of $10.0000^\circ$.
 
-Step 4: The oxygen content on path B is $19.6377 + 0.310000 = 19.9477\ \text{mL/dL}$.
+Step 4: The upstream normal Mach number is $2.50000 \times \sin 31.8506^\circ = 1.31927$.
 
-Step 5: Path A leaves at $40.0000\ \text{mmHg}$, and the printed saturation there is $0.749000$.
+Step 5: The square of that normal Mach number is $1.31927^{2} = 1.74047$.
 
-Step 6: The hemoglobin bound oxygen on path A is $1.34000 \times 15.0000 \times 0.749000 = 15.0549\ \text{mL/dL}$.
+Step 6: The pressure ratio across the first wave is $1 + 1.16667 \times (1.74047 - 1) = 1.86388$.
 
-Step 7: The dissolved oxygen on path A is $0.00310000 \times 40.0000 = 0.124000\ \text{mL/dL}$.
+Step 7: The pressure behind the first wave is $80.0000 \times 1.86388 = 149.110\ \text{kPa}$.
 
-Step 8: The oxygen content on path A is $15.0549 + 0.124000 = 15.1789\ \text{mL/dL}$.
+Step 8: The normal Mach number behind the first wave is $0.776353$.
 
-Step 9: Path B carries the share $0.650000 \times 19.9477 = 12.9660\ \text{mL/dL}$.
+Step 9: The flow angle behind the first wave is $31.8506^\circ - 10.0000^\circ = 21.8506^\circ$.
 
-Step 10: Path A carries the share $0.350000 \times 15.1789 = 5.31262\ \text{mL/dL}$.
+Step 10: The Mach number behind the first wave is $\frac{0.776353}{\sin 21.8506^\circ} = 2.08592$.
 
-Step 11: The mixed arterial content is $12.9660 + 5.31262 = 18.2786\ \text{mL/dL}$.
+Step 11: At Mach $2.08592$ the returning wave turns the flow by $10.0000^\circ$, and the weak wave angle is $37.6827^\circ$.
 
-Step 12: Fully saturated blood binds $1.34000 \times 15.0000 = 20.1000\ \text{mL/dL}$.
+Step 12: At that wave angle the shock relation returns a deflection of $10.0000^\circ$.
 
-Step 13: The printed saturation is $0.850000$ at $50.0000\ \text{mmHg}$ and $0.906000$ at $60.0000\ \text{mmHg}$.
+Step 13: The normal Mach number into the returning wave is $2.08592 \times \sin 37.6827^\circ = 1.27510$.
 
-Step 14: The saturation slope on that stretch is $\frac{0.906000 - 0.850000}{10.0000} = 0.00560000$ per $\text{mmHg}$.
+Step 14: The square of that normal Mach number is $1.27510^{2} = 1.62588$.
 
-Step 15: On that stretch the content rises by $20.1000 \times 0.00560000 + 0.00310000 = 0.115660\ \text{mL/dL}$ for each $\text{mmHg}$.
+Step 15: The pressure ratio across the returning wave is $1 + 1.16667 \times (1.62588 - 1) = 1.73020$.
 
-Step 16: At $50.0000\ \text{mmHg}$ the content is $20.1000 \times 0.850000 + 0.00310000 \times 50.0000 = 17.2400\ \text{mL/dL}$.
+Step 16: The pressure behind the returning wave is $149.110 \times 1.73020 = 257.990\ \text{kPa}$.
 
-Step 17: The mixed content sits $18.2786 - 17.2400 = 1.03860\ \text{mL/dL}$ above the content at $50.0000\ \text{mmHg}$.
+Step 17: The first wave meets the upper wall at $\frac{80.0000}{\tan 31.8506^\circ} = 128.773\ \text{mm}$.
 
-Step 18: The pressure rise on that stretch is $\frac{1.03860}{0.115660} = 8.97977\ \text{mmHg}$.
+Step 18: The returning wave leaves the upper wall at $37.6827^\circ - 10.0000^\circ = 27.6827^\circ$ to that wall.
 
-Step 19: The mixed arterial pressure is $50.0000 + 8.97977 = 58.9798\ \text{mmHg}$, which is $59.0\ \text{mmHg}$ to 3 significant figures.
+Step 19: The returning wave meets the ramp at $210.510\ \text{mm}$.
 
-Final Answer: $59.0$
+Step 20: The Mach number behind the returning wave is $1.71967$.
+
+Step 21: The next wave angle on the ramp is $46.5013^\circ$.
+
+Step 22: That next wave returns to the upper wall at $251.201\ \text{mm}$.
+
+Step 23: Station $\text{P}$ is at $180.000\ \text{mm}$, after $128.773\ \text{mm}$ and before $251.201\ \text{mm}$, so the wall pressure there is $257.990\ \text{kPa}$.
+
+Step 24: To 3 significant figures the pressure is $258\ \text{kPa}$.
+
+Final Answer: $258$
 
 ## Distractors
 
 ```
-$79.0$
-$70.0$
-$61.0$
-$52.8$
-$48.1$
+$149$
+$133$
+$278$
+$425$
+$570$
 ```
 
-- $79.0$: averages the two path pressures with the flow shares, $0.650 \times 100 + 0.350 \times 40.0$.
-- $70.0$: takes the plain mean of $100\ \text{mmHg}$ and $40.0\ \text{mmHg}$.
-- $61.0$: puts the larger flow share on the venous pressure, $0.350 \times 100 + 0.650 \times 40.0$.
-- $52.8$: averages the two path contents with equal weights, then reads the pressure from the curve.
-- $48.1$: swaps the two flow shares when mixing the contents, then reads the pressure from the curve.
+- $149$: uses the pressure behind the first wave and stops there.
+- $133$: uses the linearized ramp pressure rise.
+- $278$: applies the first-wave pressure ratio a second time.
+- $425$: carries the wave train one step past station $\text{P}$.
+- $570$: uses a normal shock at Mach $2.50$.
 
 ## Trap answer
 
-$79.0$
+$149$
 
 ## Error type
 
@@ -102,30 +120,29 @@ Reasoning error (image read correctly).
 
 ## Failure justification (draft until a platform block is picked)
 
-The mistake is in the mixing step. The response reads both path pressures and both flow shares, then averages the pressures and reports $79.0$.
+The mistake is at station $\text{P}$. The response computes the pressure behind the ramp wave, gets $149\ \text{kPa}$, and reports that pressure on the upper wall.
 
-Oxygen adds as content, not as partial pressure. Path B leaves at saturation $0.977$ and path A leaves at saturation $0.749$. After those contents are mixed with the flow shares, the curve gives $59.0\ \text{mmHg}$.
+The first wave meets the upper wall at $128.8\ \text{mm}$. Station $\text{P}$ is at $180\ \text{mm}$, so the returning wave has already crossed the channel. The wall pressure at $\text{P}$ is $258\ \text{kPa}$.
 
-The pressure average ignores the bend in the saturation curve. The reported pressure is $20\ \text{mmHg}$ above the mixed value.
+Stopping after the first wave leaves out the second pressure rise. The reported pressure is well below the wall pressure at $\text{P}$.
 
 ## Fairness check
 
-The picture gives both path pressures, both flow shares, and the printed saturations. The prompt gives the hemoglobin and the two oxygen coefficients. A reader who averages the pressures gets $79.0$. A reader who mixes the oxygen contents and reads the curve reaches $59.0$ by hand. The two values differ by more than $2\%$.
+The picture gives the ramp angle, the inlet height, the ramp run, and the station. The prompt gives the Mach number, the freestream pressure, and the ratio of specific heats. A reader who stops after the first wave gets $149\ \text{kPa}$. A reader who follows the returning wave to station $\text{P}$ gets $258\ \text{kPa}$. The two values differ by more than $2\%$.
 
-The same content mix, inverted on the printed straight segments, gives $58.9798\ \text{mmHg}$. A direct inversion of the same segments gives $58.9799\ \text{mmHg}$. Both round to $59.0$.
+The first wave meets the upper wall at $128.773\ \text{mm}$. The next wave returns to the upper wall at $251.201\ \text{mm}$. Station $\text{P}$ lies between those two places. A direct evaluation of the same wave angles gives $257.990\ \text{kPa}$.
 
-The figure is a plain path diagram beside a labeled curve. Each printed saturation matches the marked point on the curve.
+The figure is a plain channel section. Each dimension is tied to the feature it measures.
 
 ## Why this does not repeat the registry
 
-The stepped-shield prompt is withdrawn. Both blind solvers read the shield dimensions and solved the ray path on the first try.
+The lung-mixing prompt is withdrawn. The prompt listed the content constants and the saturation table, and the blind solver used the textbook mixing formula at once.
 
-This item asks for the arterial oxygen pressure after an unventilated path mixes with a ventilated path. The miss is averaging the partial pressures instead of mixing the oxygen contents and reading the saturation curve. It is not a shield path, not a solid-angle fluence, and not a lumped wave model.
+This item asks for the upper-wall pressure above a ramp. The miss is stopping after the first wave, when the station sits behind the returning wave. It is not a content mix, not a shield path, and not a lumped wave model.
 
 ## Notes (not for the form)
 
-- Hand check: path B content $19.9477\ \text{mL/dL}$, path A content $15.1789\ \text{mL/dL}$, mixed content $18.2786\ \text{mL/dL}$, pressure $58.9798\ \text{mmHg}$, which rounds to $59.0$.
-- Pressure average trap: $79.0\ \text{mmHg}$.
-- `verify_task47v2.py` repeats the rounded chain and the direct inversion.
+- Hand check: first wave angle $31.8506^\circ$, pressure $149.110\ \text{kPa}$, returning wave angle $37.6827^\circ$, wall pressure $257.990\ \text{kPa}$, which rounds to $258$.
+- Station window: $128.773\ \text{mm}$ to $251.201\ \text{mm}$. Station $\text{P}$ is at $180\ \text{mm}$.
+- `verify_task47v2.py` repeats the rounded chain and a direct evaluation.
 - No local blind solver is installed in this workspace. This prompt still needs the external blind check.
-- The paralyzable-counter upper branch was not used. An earlier probe log records that trap as already solved.

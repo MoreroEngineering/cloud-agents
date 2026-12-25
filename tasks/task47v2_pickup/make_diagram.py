@@ -1,146 +1,83 @@
-"""Draw the Task 47 v2 lung mixing picture and the oxygen curve."""
+"""Draw the Task 47 v2 ramp channel."""
 
 from pathlib import Path
 
 import matplotlib.pyplot as plt
-from matplotlib.patches import FancyArrowPatch, FancyBboxPatch, Rectangle
+from matplotlib.patches import Arc, FancyArrowPatch, Polygon
 
 OUT = Path(__file__).resolve().parent / "task47v2_diagram.png"
 
-# Printed saturations. The curve passes through these points.
-POINTS = [
-    (0, 0.000),
-    (10, 0.097),
-    (20, 0.320),
-    (30, 0.574),
-    (40, 0.749),
-    (50, 0.850),
-    (60, 0.906),
-    (70, 0.938),
-    (80, 0.957),
-    (90, 0.969),
-    (100, 0.977),
-    (110, 0.983),
-    (120, 0.987),
-]
 
-
-def box(ax, x, y, w, h, text, fc="#f4f4f4"):
-    ax.add_patch(
-        FancyBboxPatch(
-            (x, y),
-            w,
-            h,
-            boxstyle="round,pad=0.02,rounding_size=0.08",
-            facecolor=fc,
-            edgecolor="black",
-            lw=1.2,
-        )
-    )
-    ax.text(x + w / 2, y + h / 2, text, ha="center", va="center", fontsize=9)
-
-
-def arrow(ax, x0, y0, x1, y1):
-    ax.add_patch(
-        FancyArrowPatch(
-            (x0, y0),
-            (x1, y1),
-            arrowstyle="-|>",
-            mutation_scale=12,
-            lw=1.2,
-            color="black",
-        )
-    )
-
-
-def draw_flow(ax):
-    ax.set_xlim(0, 10)
-    ax.set_ylim(0, 12)
-    ax.axis("off")
-    ax.set_title("Blood paths through the lung", fontsize=12, pad=8)
-
-    box(ax, 2.3, 10.3, 5.4, 1.2, "Mixed venous blood\n$P_{O_2}=40.0\\ \\mathrm{mmHg}$", "#e8eef6")
-    arrow(ax, 5.0, 10.3, 5.0, 9.55)
-    ax.plot([5.0, 5.0], [9.55, 9.15], color="black", lw=1.2)
-    ax.plot([2.2, 7.8], [9.15, 9.15], color="black", lw=1.2)
-    arrow(ax, 2.2, 9.15, 2.2, 8.45)
-    arrow(ax, 7.8, 9.15, 7.8, 8.45)
-
-    box(ax, 0.35, 6.55, 3.7, 1.85, "Path A\nflow share $0.350$\nbypasses the alveoli", "#f7efe6")
-    box(ax, 5.95, 6.55, 3.7, 1.85, "Path B\nflow share $0.650$\nthrough the alveoli", "#e7f2ea")
-
-    arrow(ax, 2.2, 6.55, 2.2, 5.85)
-    arrow(ax, 7.8, 6.55, 7.8, 5.85)
-    box(ax, 0.35, 4.15, 3.7, 1.65, "Leaves path A at\n$P_{O_2}=40.0\\ \\mathrm{mmHg}$", "#f7efe6")
-    box(ax, 5.95, 4.15, 3.7, 1.65, "Leaves path B at\n$P_{O_2}=100\\ \\mathrm{mmHg}$", "#e7f2ea")
-
-    arrow(ax, 2.2, 4.15, 2.2, 3.35)
-    arrow(ax, 7.8, 4.15, 7.8, 3.35)
-    ax.plot([2.2, 7.8], [3.35, 3.35], color="black", lw=1.2)
-    arrow(ax, 5.0, 3.35, 5.0, 2.55)
-    box(ax, 2.15, 1.15, 5.7, 1.35, "Mixed arterial blood\nno oxygen added after mixing", "#e8eef6")
-
-    ax.text(
-        5.0,
-        0.45,
-        "The two flow shares add to $1$.",
-        ha="center",
-        va="center",
-        fontsize=9,
-    )
-
-
-def draw_curve(ax):
-    xs = [p for p, _ in POINTS]
-    ys = [s for _, s in POINTS]
-    ax.plot(xs, ys, color="black", lw=1.8, marker="o", ms=3.5, zorder=3)
-    ax.set_xlim(0, 120)
-    ax.set_ylim(0, 1.05)
-    ax.set_xticks(range(0, 121, 10))
-    ax.set_yticks([i / 20 for i in range(0, 21)])
-    ax.set_xlabel(r"Oxygen partial pressure $P_{O_2}$ (mmHg)", fontsize=10)
-    ax.set_ylabel(r"Oxygen saturation $S_{O_2}$", fontsize=10)
-    ax.set_title("Oxygen saturation of this blood", fontsize=12, pad=8)
-    ax.grid(True, which="major", color="#b0b0b0", lw=0.6)
-    ax.set_axisbelow(True)
-    for spine in ax.spines.values():
-        spine.set_color("black")
-
-    ax.plot([40], [0.749], marker="o", ms=7, color="black", zorder=4)
-    ax.plot([100], [0.977], marker="o", ms=7, color="black", zorder=4)
-    ax.text(42.5, 0.70, "$0.749$", fontsize=9, ha="left", va="top")
-    ax.text(96.5, 0.93, "$0.977$", fontsize=9, ha="right", va="top")
-
-
-def draw_table(ax):
-    ax.set_xlim(0, 12)
-    ax.set_ylim(0, 4.2)
-    ax.axis("off")
-    ax.add_patch(Rectangle((0.15, 0.15), 11.7, 3.9, facecolor="white", edgecolor="black", lw=0.9))
-    ax.text(6.0, 3.65, "Printed saturations on the curve", ha="center", va="center", fontsize=9)
-    ax.text(1.7, 3.15, r"$P_{O_2}$", ha="center", va="center", fontsize=8)
-    ax.text(3.3, 3.15, r"$S_{O_2}$", ha="center", va="center", fontsize=8)
-    ax.text(6.5, 3.15, r"$P_{O_2}$", ha="center", va="center", fontsize=8)
-    ax.text(8.1, 3.15, r"$S_{O_2}$", ha="center", va="center", fontsize=8)
-    ax.text(10.2, 3.15, r"$P_{O_2}$", ha="center", va="center", fontsize=8)
-    ax.text(11.2, 3.15, r"$S_{O_2}$", ha="center", va="center", fontsize=8)
-    columns = [POINTS[1:5], POINTS[5:9], POINTS[9:]]
-    xs = [(1.7, 3.3), (6.5, 8.1), (10.2, 11.2)]
-    for col, (x_p, x_s) in zip(columns, xs):
-        for i, (p, s) in enumerate(col):
-            y = 2.65 - i * 0.55
-            ax.text(x_p, y, f"{p}", ha="center", va="center", fontsize=8)
-            ax.text(x_s, y, f"{s:.3f}", ha="center", va="center", fontsize=8)
+def dim_h(ax, x0, x1, y, text):
+    ax.plot([x0, x0], [y + 3.0, y], color="black", lw=0.7)
+    ax.plot([x1, x1], [y + 3.0, y], color="black", lw=0.7)
+    ax.annotate("", xy=(x1, y), xytext=(x0, y), arrowprops=dict(arrowstyle="<->", color="black", lw=1.0))
+    ax.text((x0 + x1) / 2.0, y - 3.2, text, ha="center", va="top", fontsize=10)
 
 
 def main():
-    fig = plt.figure(figsize=(13.4, 8.2), dpi=200, facecolor="white")
-    ax_flow = fig.add_axes([0.025, 0.05, 0.38, 0.90])
-    ax_curve = fig.add_axes([0.48, 0.38, 0.48, 0.54])
-    ax_table = fig.add_axes([0.48, 0.04, 0.48, 0.28])
-    draw_flow(ax_flow)
-    draw_curve(ax_curve)
-    draw_table(ax_table)
+    fig = plt.figure(figsize=(12.6, 6.4), dpi=200, facecolor="white")
+    ax = fig.add_axes([0.04, 0.08, 0.92, 0.84])
+    ax.set_aspect("equal")
+    ax.axis("off")
+    ax.set_xlim(-78, 310)
+    ax.set_ylim(-48, 128)
+
+    theta = 10.0
+    import math
+    tan_t = math.tan(math.radians(theta))
+    ramp_run = 240.0
+    ramp_rise = ramp_run * tan_t
+    height = 80.0
+
+    # Channel walls. The ramp starts at x = 0.
+    ax.plot([-40, 0], [0, 0], color="black", lw=1.8)
+    ax.plot([0, ramp_run], [0, ramp_rise], color="black", lw=1.8)
+    ax.plot([ramp_run, 280], [ramp_rise, ramp_rise], color="black", lw=1.8)
+    ax.plot([-40, 280], [height, height], color="black", lw=1.8)
+
+    # Solid metal under the floor and ramp.
+    floor = [(-40, -16), (0, -16), (0, 0), (-40, 0)]
+    ramp = [(0, -16), (280, -16), (280, ramp_rise), (ramp_run, ramp_rise), (0, 0)]
+    ax.add_patch(Polygon(floor, closed=True, facecolor="#d9d9d9", edgecolor="none"))
+    ax.add_patch(Polygon(ramp, closed=True, facecolor="#d9d9d9", edgecolor="none"))
+    ax.plot([-40, 0, ramp_run, 280], [0, 0, ramp_rise, ramp_rise], color="black", lw=1.8)
+    ax.plot([-40, 280], [height, height], color="black", lw=1.8)
+    ax.add_patch(Polygon([(-40, height), (280, height), (280, height + 12), (-40, height + 12)],
+                         closed=True, facecolor="#d9d9d9", edgecolor="black", lw=1.2))
+
+    # Flow arrow.
+    ax.add_patch(FancyArrowPatch((-36, 58), (-14, 58), arrowstyle="-|>", mutation_scale=14, lw=1.3, color="black"))
+    ax.text(-25, 62.5, "Flow", ha="center", va="bottom", fontsize=10)
+
+    # Ramp angle.
+    ax.plot([0, 28], [0, 0], color="black", lw=0.7)
+    ax.add_patch(Arc((0, 0), 36, 36, angle=0, theta1=0, theta2=theta, lw=1.0, color="black"))
+    ax.text(24, 5.2, r"$10.0^\circ$", ha="left", va="bottom", fontsize=10)
+
+    # Channel height at the ramp corner.
+    ax.annotate("", xy=(-18, height), xytext=(-18, 0), arrowprops=dict(arrowstyle="<->", color="black", lw=1.0))
+    ax.plot([-22, -14], [0, 0], color="black", lw=0.7)
+    ax.plot([-22, -14], [height, height], color="black", lw=0.7)
+    ax.text(-24, 28, r"$80.0\ \mathrm{mm}$", ha="right", va="center", fontsize=10, rotation=90)
+
+    # Station P on the upper wall, 180 mm downstream of the ramp corner.
+    ax.plot([180, 180], [height, height - 6], color="black", lw=1.2)
+    ax.plot(180, height, marker="o", ms=4.5, color="black")
+    ax.text(180, height + 16, "P", ha="center", va="bottom", fontsize=12)
+
+    # Horizontal distance from the ramp corner to station P.
+    ax.plot([0, 0], [height, 108], color="black", lw=0.7)
+    ax.plot([180, 180], [height, 108], color="black", lw=0.7)
+    ax.annotate("", xy=(180, 104), xytext=(0, 104), arrowprops=dict(arrowstyle="<->", color="black", lw=1.0))
+    ax.text(90, 107.5, r"$180\ \mathrm{mm}$", ha="center", va="bottom", fontsize=10)
+
+    # Ramp run.
+    dim_h(ax, 0, ramp_run, -28, r"$240\ \mathrm{mm}$")
+
+    ax.text(120, 122, "Ramp in a straight channel", ha="center", va="center", fontsize=13)
+    ax.text(120, -42, "Dimensions in mm", ha="center", va="center", fontsize=10)
+
     fig.savefig(OUT, dpi=200)
     plt.close(fig)
     print(OUT)
