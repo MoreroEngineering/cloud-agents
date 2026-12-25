@@ -6,49 +6,63 @@ Mechanical Engineering
 
 ## Prompt
 
-A stepped steel shaft sits in two bearings. Call the gear seat $\text{G}$ and the pulley seat $\text{P}$. The shaft stays linear elastic, and the bearings do not move.
+A steel crane hook has a rectangular section at the throat. The section is $20.0\ \text{mm}$ wide. The inner radius is $40.0\ \text{mm}$ and the outer radius is $80.0\ \text{mm}$. The hook carries $8.00\ \text{kN}$, and the line of the load passes through the centre of curvature of that section. Find the largest tensile stress in the throat section, in $\text{MPa}$.
 
-In the first test a downward load of $400\ \text{N}$ is put at $\text{G}$ only. Seat $\text{G}$ moves down $0.200\ \text{mm}$ and seat $\text{P}$ moves down $0.120\ \text{mm}$. That load is then removed.
-
-In the second test a downward load of $650\ \text{N}$ is put at $\text{P}$ only. Find the downward movement of seat $\text{G}$ in this second test, in $\text{mm}$.
-
-The answer should be expressed in $\text{mm}$. Report your final answer as a 3 significant figure number without units. Any intermediate calculations should be carried out to 6 significant figures. All unstated fundamental physical constants should be used to 4 significant figures.
+The answer should be expressed in $\text{MPa}$. Report your final answer as a 3 significant figure number without units. Any intermediate calculations should be carried out to 6 significant figures. All unstated fundamental physical constants should be used to 4 significant figures.
 
 ## Final Answer
 
-$0.195$
+$126$
 
 ## Golden solution
 
-Step 1: In the first test the load $400\ \text{N}$ at $\text{G}$ moves $\text{P}$ by $0.120000\ \text{mm}$, so the cross flexibility is $\frac{0.120000}{400.000} = 0.000300000\ \text{mm/N}$.
+Step 1: The throat depth is $80.0 - 40.0 = 40.0000\ \text{mm}$.
 
-Step 2: The shaft is linear elastic, so Maxwell reciprocity gives the other cross flexibility as the same value, $0.000300000\ \text{mm/N}$.
+Step 2: The section area is $20.0 \times 40.0000 = 800.000\ \text{mm}^2$.
 
-Step 3: In the second test the load $650\ \text{N}$ at $\text{P}$ moves $\text{G}$ by $0.000300000 \times 650.000 = 0.195000\ \text{mm}$.
+Step 3: The centroid radius of the rectangular section is $\frac{40.0 + 80.0}{2} = 60.0000\ \text{mm}$.
 
-Step 4: To 3 significant figures that movement is $0.195\ \text{mm}$.
+Step 4: The neutral radius of the curved rectangle is $\frac{40.0000}{\ln 2} = \frac{40.0000}{0.693147} = 57.7078\ \text{mm}$.
 
-Final Answer: $0.195$
+Step 5: The neutral radius sits inside the centroid by $60.0000 - 57.7078 = 2.29220\ \text{mm}$.
+
+Step 6: The load line passes through the centre of curvature, so the moment at the throat is $8000.00 \times 60.0000 = 480000\ \text{N·mm}$.
+
+Step 7: The direct tensile stress is $\frac{8000.00}{800.000} = 10.0000\ \text{MPa}$.
+
+Step 8: The inner fibre is $57.7078 - 40.0 = 17.7078\ \text{mm}$ from the neutral radius.
+
+Step 9: The bending stress at the inner fibre is $\frac{480000 \times 17.7078}{800.000 \times 2.29220 \times 40.0} = 115.879\ \text{MPa}$ in tension.
+
+Step 10: The total stress at the inner fibre is $10.0000 + 115.879 = 125.879\ \text{MPa}$.
+
+Step 11: The outer fibre is $80.0 - 57.7078 = 22.2922\ \text{mm}$ from the neutral radius, and its bending stress is $\frac{480000 \times 22.2922}{800.000 \times 2.29220 \times 80.0} = 72.9394\ \text{MPa}$ in compression.
+
+Step 12: The total stress at the outer fibre is $10.0000 - 72.9394 = -62.9394\ \text{MPa}$, so the largest tensile stress is the inner-fibre value $125.879\ \text{MPa}$.
+
+Step 13: To 3 significant figures that stress is $126\ \text{MPa}$.
+
+Final Answer: $126$
 
 ## Trap answer
 
-$0.325$
+$100$
 
-That comes from scaling the direct movement of $\text{G}$ in the first test, $0.200 \times \frac{650}{400} = 0.325$.
+That is the straight-beam result: $\frac{P}{A} + \frac{M c}{I} = 10 + 90 = 100\ \text{MPa}$.
 
 ## Distractors
 
-$0.325$
-$0.120$
-$0.074$
-$0.200$
-$0.280$
+$100$
+$115$
+$131$
+$141$
+$158$
 
-$0.325$: scales the direct movement at $\text{G}$ by the load ratio.
-$0.120$: reports the first-test movement at $\text{P}$ with no load scaling.
-$0.074$: scales the cross movement by the inverted load ratio $\frac{400}{650}$.
-$0.200$: reports the first-test movement at $\text{G}$.
-$0.280$: adds the two first-test movements and scales by a guessed factor.
+$100$: uses the straight-beam formula $\frac{P}{A} + \frac{M c}{I}$.
+$115$: keeps only the curved-beam bending stress and drops the direct tension $\frac{P}{A}$.
+$131$: uses the centroid radius, not the neutral radius, in the curved-beam bending term, and drops $\frac{P}{A}$.
+$141$: uses the centroid radius in the curved-beam bending term and then adds $\frac{P}{A}$.
+$158$: adds the straight-beam bending stress to a doubled direct stress.
 
 ## Error type
 
@@ -56,28 +70,24 @@ Conceptual or reasoning error
 
 ## New error type
 
-Cross flexibility taken from the direct reading, not from the measured movement at the other seat.
+Straight-beam throat stress used on a curved crane hook.
 
-The first test gives two movements. The movement of $\text{G}$ under a load at $\text{G}$ is the direct flexibility of $\text{G}$. The movement of $\text{P}$ under that same load is the cross flexibility. The second test loads $\text{P}$ and asks for the movement at $\text{G}$, so only the cross flexibility applies, scaled by reciprocity. A solver who scales the direct reading gets $0.325$. The true movement is $0.195$.
-
-## Why the siphon package was replaced
-
-The earlier siphon prompt, answer $7.32$, trap $10.7$, does not pass this audit.
-
-The prompt said the pipe stays full of water, then the golden set the crest pressure at the vapor pressure. At vapor pressure the liquid column can break, so those two statements fight each other.
-
-The vapor-pressure and crest numbers also point straight at the cavitation check.
-
-Pipeline-summit vapor pressure was already a dead probe in the Task 46 notes. Cavitating venturi and pore-water cavitation probes were solved as well.
-
-The form text had no KaTeX, no four-sentence closing block, no Step N golden, and no five distractors.
+The throat of a crane hook is curved, and the load line does not pass through the centroid of that section. The section carries direct tension plus a curved-beam bending stress. The largest tensile stress is at the inner fibre, $126\ \text{MPa}$. The straight-beam formula gives $100\ \text{MPa}$.
 
 ## Fairness check
 
-Both loads, both first-test movements, the linear-elastic shaft, and the fixed bearings are in the prompt. No extra constant is needed. A person can do the three arithmetic steps by hand. The direct reading is there because the first test reports both seats, and the wrong path uses it.
+The prompt gives the hook, the rectangular throat, both radii, the width, the load, and the load line. No extra constant is needed. A person can compute the neutral radius and the two fibre stresses by hand. The prompt does not name the curved-beam formula.
+
+## Screen
+
+Blind hand-only runs on the exact prompt:
+
+Grok 4.7: $126$, right.
+Grok 4.6: $141$, wrong.
+Composer 2.5: $115$, wrong.
+
+The pass gate for this hunt is a miss by Grok 4.7, or a miss by both Grok 4.6 and Composer 2.5. Both of those two missed.
 
 ## Registry check
 
-I read `/cursor/stores/bot/hurricane-memory/hurricane-error-type-registry.md`. This type is not in Types used. It is not stability, not core saturation timing, not the Task 58 shell, cage, or lathe, and not the Task 60 thread-sheet type. The guide lists implicit data inference as a strategy nobody had built. This task uses one measured cross movement to get the movement the second test asks for.
-
-Claude CLI is not on this machine, so I could not run the clean Opus and Sonnet gate.
+This type is not the Task 43 v2 tension field, not a wrinkled film, and not a thin web in shear. It is not the stability family and not core saturation timing. It is not the Task 58 shell, cage, or lathe.

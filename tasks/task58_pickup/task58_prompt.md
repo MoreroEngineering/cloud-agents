@@ -1,7 +1,3 @@
-A stepped steel shaft sits in two bearings. Call the gear seat $\text{G}$ and the pulley seat $\text{P}$. The shaft stays linear elastic, and the bearings do not move.
+A steel crane hook has a rectangular section at the throat. The section is $20.0\ \text{mm}$ wide. The inner radius is $40.0\ \text{mm}$ and the outer radius is $80.0\ \text{mm}$. The hook carries $8.00\ \text{kN}$, and the line of the load passes through the centre of curvature of that section. Find the largest tensile stress in the throat section, in $\text{MPa}$.
 
-In the first test a downward load of $400\ \text{N}$ is put at $\text{G}$ only. Seat $\text{G}$ moves down $0.200\ \text{mm}$ and seat $\text{P}$ moves down $0.120\ \text{mm}$. That load is then removed.
-
-In the second test a downward load of $650\ \text{N}$ is put at $\text{P}$ only. Find the downward movement of seat $\text{G}$ in this second test, in $\text{mm}$.
-
-The answer should be expressed in $\text{mm}$. Report your final answer as a 3 significant figure number without units. Any intermediate calculations should be carried out to 6 significant figures. All unstated fundamental physical constants should be used to 4 significant figures.
+The answer should be expressed in $\text{MPa}$. Report your final answer as a 3 significant figure number without units. Any intermediate calculations should be carried out to 6 significant figures. All unstated fundamental physical constants should be used to 4 significant figures.
