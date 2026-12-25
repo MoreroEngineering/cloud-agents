@@ -1,78 +1,90 @@
-# Task 47 slot (v2 pickup), picture task: steady output of a two-loop controller
+# Task 47 slot (v2 pickup), picture task: counter value after twelve rising edges
 
 Picture: `task47v2_diagram.png` (made by `make_diagram.py`). Check script: `verify_task47v2.py`.
 
 ## Subdomain
 
-Control Systems. The answer is the steady plant output of a two-loop controller.
+Computer Engineering. The answer is the counter value after the last rising clock edge.
 
 ## Prompt
 
-The picture shows a two-loop controller. The reference is $2.40$ and the disturbance is $0.800$. Both have been constant for a long time. What is the steady value of the plant output $y$?
+The picture shows the inputs of a 4-bit counter. What is the counter value after rising edge $12$?
 
-The answer should be expressed as a pure number. Report your final answer as a 3 significant figure number without units. Any intermediate calculations should be carried out to 6 significant figures. All unstated fundamental physical constants should be used to 4 significant figures.
+Answer with the exact integer.
 
 ## Answer type
 
-Decimal.
+Integer.
 
 ## Final Answer field
 
 ```
-$1.60$
+$13$
 ```
 
 ## Image description
 
-The picture shows a two-loop controller. The reference $2.40$ enters the first summing junction from the left. A plus sign sits above that left input. The first summing junction output enters a block labeled $\frac{1}{s}$.
+The picture is a timing diagram of the counter inputs. A note says that the counter acts on the rising edge, that $\text{RST\_N}$ is active low, and that reset wins over load, and load wins over enable.
 
-The integrator output enters the second summing junction from the left. A plus sign sits above that left input. A minus sign sits below the second summing junction, next to the upward feedback arrow. The second summing junction output enters a block labeled $3.00$.
+The horizontal axis marks rising edges $1$ through $12$. A vertical grid line stands at each rising edge. The clock trace is labeled $\text{CLK}$. Each rising edge of $\text{CLK}$ sits on one numbered grid line.
 
-The output of the block labeled $3.00$ is marked by a filled dot. The label $u$ sits just to the right of that dot. From the dot, the forward arrow continues into the third summing junction. A plus sign sits above that left input. The disturbance $0.800$ enters the third summing junction from above. A plus sign sits below that junction.
+The trace labeled $\text{RST\_N}$ is low at rising edge $1$. It is high at rising edges $2$ through $7$. It is low at rising edge $8$. It is high at rising edges $9$ through $12$.
 
-The third summing junction output enters the plant block labeled $\frac{1}{s+2}$. The plant output arrow is labeled $y$ and ends at a filled dot.
+The trace labeled $\text{EN}$ is low at rising edge $1$. It is high at rising edges $2$ and $3$. It is low at rising edge $4$. It is high at rising edges $5$ through $10$. It is low at rising edge $11$. It is high at rising edge $12$.
 
-The outer feedback starts at the dot marked $u$. The line runs upward, then left above the forward path, then downward into the top of the first summing junction. A minus sign sits to the right of the first summing junction, next to that downward arrow.
+The trace labeled $\text{LD}$ is high at rising edge $5$ and at rising edge $9$. It is low at every other rising edge.
 
-The inner feedback starts at the dot on the plant output $y$. The line runs downward, then left into a block labeled $0.500$. From that block the line runs left and then upward into the bottom of the second summing junction.
+The bus labeled $D$ shows $8$ at rising edge $5$ and $11$ at rising edge $9$. It shows $0$ at the other rising edges. The load windows sit on the same grid lines as the high pulses of $\text{LD}$.
 
-The outer return path stays above the forward blocks. The inner return path stays below the forward blocks. The dot marked $u$ lies after the block labeled $3.00$ and before the third summing junction. The dot marked $y$ lies after the plant block.
+The clock rises at each numbered grid line. The reset pulse at rising edge $8$ is low only around that grid line. The enable pulse is low around rising edge $4$ and around rising edge $11$. The first load pulse covers rising edge $5$, and the second load pulse covers rising edge $9$.
 
 ## Golden solution
 
-Step 1: After a long time the integrator input is zero, so the outer feedback signal equals the reference $2.40000$.
+Step 1: At rising edge $1$, $\text{RST\_N}$ is low, so the counter resets to $0$.
 
-Step 2: The outer feedback is tapped at $u$, so the steady value of $u$ is $2.40000$.
+Step 2: At rising edge $2$, reset is off, load is low, and enable is high, so the counter goes to $1$.
 
-Step 3: The disturbance summer adds $0.800000$, so the plant input is $2.40000 + 0.800000 = 3.20000$.
+Step 3: At rising edge $3$, the same inputs hold, so the counter goes to $2$.
 
-Step 4: The plant block is $\frac{1}{s+2}$, so at steady state $2.00000\, y = 3.20000$.
+Step 4: At rising edge $4$, enable is low, so the counter stays at $2$.
 
-Step 5: The steady plant output is $y = \frac{3.20000}{2.00000} = 1.60000$.
+Step 5: At rising edge $5$, load is high and $D$ is $8$, so the counter loads $8$.
 
-Step 6: To 3 significant figures the output is $1.60$.
+Step 6: At rising edge $6$, enable is high, so the counter goes to $9$.
 
-Final Answer: $1.60$
+Step 7: At rising edge $7$, enable is high, so the counter goes to $10$.
+
+Step 8: At rising edge $8$, $\text{RST\_N}$ is low, so the counter resets to $0$.
+
+Step 9: At rising edge $9$, load is high and $D$ is $11$, so the counter loads $11$.
+
+Step 10: At rising edge $10$, enable is high, so the counter goes to $12$.
+
+Step 11: At rising edge $11$, enable is low, so the counter stays at $12$.
+
+Step 12: At rising edge $12$, enable is high, so the counter goes to $13$.
+
+Final Answer: $13$
 
 ## Distractors
 
 ```
-$1.20$
-$2.40$
-$3.20$
-$4.00$
-$4.80$
+$10$
+$11$
+$12$
+$14$
+$15$
 ```
 
-- $1.20$: leaves out the disturbance and sets $y = \frac{2.40}{2}$.
-- $2.40$: takes the outer feedback from $y$ and sets the plant output equal to the reference.
-- $3.20$: reports the plant input and stops before dividing by $2$.
-- $4.00$: uses the inner gain in place of the plant constant.
-- $4.80$: doubles the reference and leaves out the plant balance.
+- $10$: stops after the count at rising edge $7$ and does not continue.
+- $11$: takes the second load value and does not count afterward.
+- $12$: holds the value from rising edge $11$ and misses the last count.
+- $14$: counts on rising edge $11$ even though enable is low.
+- $15$: counts one extra time after rising edge $12$.
 
 ## Trap answer
 
-$2.40$
+$3$
 
 ## Error type
 
@@ -80,30 +92,30 @@ Reasoning error (image read correctly).
 
 ## Failure justification (draft until a platform block is picked)
 
-The mistake is the outer feedback tap. The response treats the outer loop as ordinary plant-output feedback and reports $y = 2.40$.
+The mistake is at the two load edges. The response counts through rising edges $5$ and $9$ and reports $3$.
 
-The picture taps the outer feedback at $u$, after the block labeled $3.00$ and before the disturbance summer. At steady state $u = 2.40$. The disturbance raises the plant input to $3.20$, and the plant block gives $y = 1.60$.
+At rising edge $5$, $\text{LD}$ is high and $D$ is $8$, so the counter loads $8$. At rising edge $9$, $\text{LD}$ is high and $D$ is $11$, so the counter loads $11$. After the last rising edge the counter is $13$.
 
-Setting the plant output equal to the reference ignores the tap point and the disturbance. The reported value is the reference, not the steady plant output.
+Counting through a load edge skips both loaded values. The reported value is the count that would remain if the loads were ignored.
 
 ## Fairness check
 
-The picture gives the reference, the disturbance, both feedback paths, the tap dot at $u$, and every block gain. The prompt asks for the steady plant output and does not restate the tap point. A reader who sets $y$ equal to the reference gets $2.40$. A reader who follows the tap at $u$ gets $1.60$. The two values differ by more than $2\%$.
+The picture gives every input at every rising edge, the active-low reset, and the priority order. A reader who counts through the load edges gets $3$. A reader who applies reset, then load, then enable at each rising edge gets $13$. The two values differ by more than $2\%$.
 
-The closed-loop poles are $-1.11400$ and $-5.38600$, both in the open left half-plane. A time step settles to $y = 1.60000$, and a kick decays back to the same output.
+The same edge table, stepped in the check script, ends at $13$. Pixel samples of the rendered traces match that table at every rising edge.
 
-The figure is a plain block diagram. Each sign, dot, and gain is drawn clear of the arrowheads.
+The figure is a plain timing diagram. Each grid line marks one rising edge, and each trace is labeled.
 
 ## Why this does not repeat the registry
 
-The single-loop prompt is withdrawn. One summing-junction sign was covered by an arrow, and the steady output was one line of arithmetic.
+The two-loop prompt is withdrawn. Both blind solvers parsed the sparse diagram and solved $1.60$ on the first try.
 
-This item is a two-loop controller with a disturbance. The miss is taking the outer feedback from the plant output when the picture taps it at $u$. The solve then needs the steady integrator condition, the disturbance sum, and the plant balance. It is not a shock reflection and not a lumped wave model.
+This item asks for the counter value after twelve rising edges. The miss is counting through a load edge, or missing the active-low reset, while tracing the timing diagram. It is not a two-loop steady-state balance and not a shock reflection.
 
 ## Notes (not for the form)
 
-- Hand check: steady $u = 2.40$, plant input $3.20$, $y = 1.60$.
-- Trap: plant-output feedback gives $y = 2.40$.
-- Poles: $-1.11400$ and $-5.38600$.
-- `verify_task47v2.py` checks the poles, the settled output, and the hand chain.
+- Hand trace: $0, 1, 2, 2, 8, 9, 10, 0, 11, 12, 12, 13$.
+- Trap if the loads are ignored: $3$.
+- `verify_task47v2.py` repeats the trace.
+- Pixel samples of the PNG match the edge table.
 - This prompt still needs the external blind vision check.

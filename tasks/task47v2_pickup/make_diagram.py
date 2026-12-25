@@ -1,101 +1,82 @@
-"""Draw the Task 47 v2 multi-loop block diagram."""
+"""Draw the Task 47 v2 counter timing diagram."""
 
 from pathlib import Path
 
 import matplotlib.pyplot as plt
-from matplotlib.patches import Circle, FancyArrowPatch, Rectangle
 
 OUT = Path(__file__).resolve().parent / "task47v2_diagram.png"
 
 
-def arrow(ax, x0, y0, x1, y1):
-    ax.add_patch(
-        FancyArrowPatch(
-            (x0, y0),
-            (x1, y1),
-            arrowstyle="-|>",
-            mutation_scale=13,
-            lw=1.5,
-            color="black",
-            shrinkA=0,
-            shrinkB=0,
-        )
-    )
-
-
-def line(ax, xs, ys):
-    ax.plot(xs, ys, color="black", lw=1.5, solid_capstyle="butt")
-
-
-def block(ax, x, y, w, h, text):
-    ax.add_patch(Rectangle((x, y), w, h, facecolor="white", edgecolor="black", lw=1.5))
-    ax.text(x + w / 2, y + h / 2, text, ha="center", va="center", fontsize=13)
-
-
-def summer(ax, x, y, left_sign, other_sign, other="bottom"):
-    ax.add_patch(Circle((x, y), 4.0, facecolor="white", edgecolor="black", lw=1.5))
-    # Signs sit outside the circle, clear of the arrowheads and the border.
-    ax.text(x - 6.3, y + 3.4, left_sign, ha="center", va="center", fontsize=13)
-    if other == "bottom":
-        ax.text(x + 5.6, y - 5.4, other_sign, ha="center", va="center", fontsize=13)
-    else:
-        ax.text(x + 5.6, y + 5.6, other_sign, ha="center", va="center", fontsize=13)
+def step_wave(ax, y, segments, high=0.70):
+    """segments: list of (t_start, t_end, level)."""
+    xs = []
+    ys = []
+    for t0, t1, level in segments:
+        yy = y + (high if level else 0.0)
+        if not xs:
+            xs.append(t0)
+            ys.append(yy)
+        else:
+            xs.append(t0)
+            ys.append(yy)
+        xs.append(t1)
+        ys.append(yy)
+    ax.plot(xs, ys, color="black", lw=1.7, solid_capstyle="butt")
 
 
 def main():
-    fig = plt.figure(figsize=(14.2, 7.2), dpi=200, facecolor="white")
-    ax = fig.add_axes([0.02, 0.04, 0.96, 0.90])
-    ax.set_xlim(0, 168)
-    ax.set_ylim(0, 86)
-    ax.set_aspect("equal")
+    fig = plt.figure(figsize=(13.8, 7.6), dpi=200, facecolor="white")
+    ax = fig.add_axes([0.09, 0.08, 0.87, 0.84])
+    ax.set_xlim(0, 13.2)
+    ax.set_ylim(-0.55, 8.7)
     ax.axis("off")
 
-    ax.text(84, 81, "Two-loop controller", ha="center", va="center", fontsize=15)
+    ax.text(6.5, 8.35, "Counter inputs", ha="center", va="center", fontsize=15)
+    ax.text(
+        6.5,
+        7.85,
+        "Rising edge.   RST_N active low.   Reset, then load, then enable.",
+        ha="center",
+        va="center",
+        fontsize=10,
+    )
 
-    y0 = 58
+    for edge in range(1, 13):
+        ax.plot([edge, edge], [0.2, 7.25], color="#bdbdbd", lw=0.7, zorder=0)
+        ax.text(edge, -0.15, str(edge), ha="center", va="top", fontsize=10)
 
-    # Reference.
-    ax.text(5, y0, r"$2.40$", ha="center", va="center", fontsize=13)
-    arrow(ax, 9, y0, 18, y0)
+    clk = []
+    for edge in range(1, 13):
+        clk.append((edge - 0.5, edge, 0))
+        clk.append((edge, edge + 0.5, 1))
+    clk.append((12.5, 13.0, 0))
+    step_wave(ax, 6.35, clk)
+    ax.text(-0.2, 6.7, "CLK", ha="right", va="center", fontsize=12)
 
-    summer(ax, 23, y0, r"$+$", r"$-$", other="top")
-    arrow(ax, 27, y0, 36, y0)
+    step_wave(ax, 5.15, [(0.15, 1.4, 0), (1.4, 7.6, 1), (7.6, 8.4, 0), (8.4, 13.0, 1)])
+    ax.text(-0.2, 5.5, "RST_N", ha="right", va="center", fontsize=12)
 
-    block(ax, 36, y0 - 5, 14, 10, r"$\dfrac{1}{s}$")
-    arrow(ax, 50, y0, 58, y0)
+    step_wave(
+        ax,
+        3.95,
+        [(0.15, 1.5, 0), (1.5, 3.5, 1), (3.5, 4.5, 0), (4.5, 10.5, 1), (10.5, 11.5, 0), (11.5, 13.0, 1)],
+    )
+    ax.text(-0.2, 4.3, "EN", ha="right", va="center", fontsize=12)
 
-    summer(ax, 63, y0, r"$+$", r"$-$")
-    arrow(ax, 67, y0, 76, y0)
+    step_wave(ax, 2.75, [(0.15, 4.6, 0), (4.6, 5.4, 1), (5.4, 8.6, 0), (8.6, 9.4, 1), (9.4, 13.0, 0)])
+    ax.text(-0.2, 3.1, "LD", ha="right", va="center", fontsize=12)
 
-    block(ax, 76, y0 - 5, 14, 10, r"$3.00$")
-    arrow(ax, 90, y0, 98, y0)
-
-    # Tap for the outer loop, taken after the gain block and before the disturbance summer.
-    ax.plot(94, y0, marker="o", ms=7, color="black", zorder=4)
-    ax.text(97.2, y0 - 3.4, r"$u$", ha="left", va="top", fontsize=12)
-
-    summer(ax, 103, y0, r"$+$", r"$+$")
-    # Disturbance enters the top of the second summer.
-    ax.text(103, 78, r"$0.800$", ha="center", va="center", fontsize=13)
-    arrow(ax, 103, 75, 103, y0 + 4.0)
-
-    arrow(ax, 107, y0, 116, y0)
-    block(ax, 116, y0 - 5, 18, 10, r"$\dfrac{1}{s+2}$")
-    arrow(ax, 134, y0, 152, y0)
-    ax.text(143, y0 + 3.2, r"$y$", ha="center", va="bottom", fontsize=12)
-    ax.plot(152, y0, marker="o", ms=6, color="black")
-
-    # Outer feedback returns above the forward path, so it does not cross the inner loop.
-    line(ax, [94, 94], [y0, 70])
-    line(ax, [94, 23], [70, 70])
-    arrow(ax, 23, 70, 23, y0 + 4.0)
-
-    # Inner feedback: from y, down, left through the gain, and up into the second summer.
-    line(ax, [146, 146], [y0, 24])
-    line(ax, [146, 92], [24, 24])
-    block(ax, 74, 19, 18, 10, r"$0.500$")
-    line(ax, [74, 63], [24, 24])
-    arrow(ax, 63, 24, 63, y0 - 4.0)
+    yb = 1.25
+    ax.plot([0.2, 12.8], [yb + 0.38, yb + 0.38], color="black", lw=1.5)
+    ax.plot([0.2, 12.8], [yb - 0.38, yb - 0.38], color="black", lw=1.5)
+    for x in (4.6, 5.4, 8.6, 9.4):
+        ax.plot([x, x], [yb - 0.38, yb + 0.38], color="black", lw=1.5)
+    ax.text(2.3, yb, "0", ha="center", va="center", fontsize=12)
+    ax.text(5.0, yb, "8", ha="center", va="center", fontsize=13)
+    ax.text(7.0, yb, "0", ha="center", va="center", fontsize=12)
+    ax.text(9.0, yb, "11", ha="center", va="center", fontsize=13)
+    ax.text(11.1, yb, "0", ha="center", va="center", fontsize=12)
+    ax.text(-0.2, yb, "D", ha="right", va="center", fontsize=12)
 
     fig.savefig(OUT, dpi=200)
     plt.close(fig)
