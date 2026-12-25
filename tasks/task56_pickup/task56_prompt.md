@@ -1,0 +1,3 @@
+Two straight parallel wires are each $80.0\ \text{mm}$ long. The distance between their centres is $20.0\ \text{mm}$. Each wire carries $50.0\ \text{A}$, in opposite directions. The wires are thin. No other conductor is within $2.00\ \text{m}$ of either wire. Take the permeability of free space as $1.257 \times 10^{-6}\ \text{H/m}$. What is the magnitude of the force on one wire?
+
+The answer should be expressed in $\text{mN}$. Report your final answer as a 3 significant figure number without units. Any intermediate calculations should be carried out to 6 significant figures. All unstated fundamental physical constants should be used to 4 significant figures.
