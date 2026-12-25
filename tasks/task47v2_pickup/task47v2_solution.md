@@ -1,27 +1,21 @@
 # Golden solution
 
-Step 1: The picture gives the wall thickness as $160.0\ \text{mm} = 0.160000\ \text{m}$.
+Step 1: The picture gives the heated-tube diameter as $d_A = 12.0\ \text{mm} = 0.0120000\ \text{m}$.
 
-Step 2: The bore axis is $40.0^\circ$ from the face normal, and $\cos 40.0^\circ = 0.766044$.
+Step 2: The bypass diameter is $d_B = 6.00\ \text{mm} = 0.00600000\ \text{m}$.
 
-Step 3: The path along the bore is $L = \frac{0.160000}{0.766044} = 0.208865\ \text{m}$.
+Step 3: For laminar flow in tubes with the same length and pressure drop, the volume flows follow $\frac{Q_A}{Q_B} = \left(\frac{d_A}{d_B}\right)^{4} = \left(\frac{0.0120000}{0.00600000}\right)^{4} = 16.0000$.
 
-Step 4: The bore diameter is $24.0\ \text{mm}$, so the radius is $R = 12.0000\ \text{mm} = 0.0120000\ \text{m}$.
+Step 4: The heated tube takes the fraction $\frac{16.0000}{17.0000} = 0.941176$ of the inlet flow.
 
-Step 5: The half-angle obeys $\frac{R}{L} = \frac{0.0120000}{0.208865} = 0.0574534$.
+Step 5: The inlet volume flow is $1.70000 \times 10^{-4}\ \text{m}^{3}\,\text{s}^{-1}$, so $Q_A = 1.70000 \times 10^{-4} \times 0.941176 = 1.60000 \times 10^{-4}\ \text{m}^{3}\,\text{s}^{-1}$.
 
-Step 6: So $\alpha = \arctan(0.0574534) = 0.0573903\ \text{rad}$.
+Step 6: The mass flow in the heated tube is $998.000 \times 1.60000 \times 10^{-4} = 0.159680\ \text{kg}\,\text{s}^{-1}$.
 
-Step 7: Half of that angle is $\frac{\alpha}{2} = 0.0286952\ \text{rad}$.
+Step 7: Then $\dot{m} c_p = 0.159680 \times 4180.00 = 667.462\ \text{W}\,\text{K}^{-1}$.
 
-Step 8: Then $\sin\left(\frac{\alpha}{2}\right) = 0.0286913$.
+Step 8: The temperature rise is $\frac{800.000}{667.462} = 1.19857\ \text{K}$.
 
-Step 9: The share of isotropic emissions that leave through the bore is $\sin^{2}\left(\frac{\alpha}{2}\right) = 8.23191 \times 10^{-4}$.
+Step 9: To 3 significant figures the answer is $1.20$.
 
-Step 10: The activity is $A = 4.80\ \text{GBq} = 4.80000 \times 10^{9}\ \text{s}^{-1}$.
-
-Step 11: The exit rate is $4.80000 \times 10^{9} \times 8.23191 \times 10^{-4} = 3.95132 \times 10^{6}\ \text{s}^{-1}$.
-
-Step 12: In the requested unit that is $3.95132$. To 3 significant figures the answer is $3.95$.
-
-Final Answer: $3.95$
+Final Answer: $1.20$

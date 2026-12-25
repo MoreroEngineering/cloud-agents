@@ -1,9 +1,11 @@
-"""Reproduce the slanted-bore exit rate and the main wrong paths."""
+"""Reproduce the heated-tube temperature rise and the main wrong flow splits."""
 
-import math
 from decimal import Decimal, ROUND_HALF_UP
 
-A = 4.80000e9  # Bq
+P = 800.000  # W
+RHO = 998.000  # kg/m^3
+CP = 4180.00  # J/(kg K)
+VT = 1.70000e-4  # m^3/s
 
 
 def round6(x):
@@ -18,54 +20,45 @@ def three_sig(x):
     return float(f"{x:.3g}")
 
 
-def exit_rate(radius_m, path_m):
-    alpha = math.atan(radius_m / path_m)
-    return A * math.sin(alpha / 2.0) ** 2
+def rise(volume_flow):
+    return P / (RHO * volume_flow * CP)
 
 
 def golden_chain():
-    cosine = round6(math.cos(math.radians(40.0)))
-    path = round6(0.160000 / cosine)
-    ratio = round6(0.0120000 / path)
-    alpha = round6(math.atan(ratio))
-    half = round6(alpha / 2.0)
-    sine = round6(math.sin(half))
-    frac = round6(sine * sine)
-    rate = round6(A * frac)
-    return {
-        "cosine": cosine,
-        "path": path,
-        "ratio": ratio,
-        "alpha": alpha,
-        "half": half,
-        "sine": sine,
-        "frac": frac,
-        "rate": rate,
-    }
+    ratio = round6((0.0120000 / 0.00600000) ** 4)
+    frac = round6(ratio / (ratio + 1.0))
+    qa = round6(VT * frac)
+    mass = round6(RHO * qa)
+    mcp = round6(mass * CP)
+    dt = round6(P / mcp)
+    return {"ratio": ratio, "frac": frac, "qa": qa, "mass": mass, "mcp": mcp, "dt": dt}
 
 
 def main():
-    path = 0.160 / math.cos(math.radians(40.0))
-    true = exit_rate(0.012, path)
+    ratio = (12.0 / 6.00) ** 4
+    qa = VT * ratio / (ratio + 1.0)
+    true = rise(qa)
     chain = golden_chain()
-    print(f"path = {path:.6f} m")
-    print(f"rate = {true:.6e} s^-1")
+    print(f"QA/QB = {ratio:.6f}")
+    print(f"QA = {qa:.6e} m^3/s")
+    print(f"rise = {true:.6f} K")
     print("golden chain", chain)
-    print(f"answer in 1e6 units = {true / 1e6:.6f} -> {three_sig(true / 1e6)}")
+    print(f"answer = {true:.6f} -> {three_sig(true)}")
 
     traps = {
-        "wall thickness as path": exit_rate(0.012, 0.160),
-        "no half": 2.0 * true,
-        "path from sine": exit_rate(0.012, 0.160 / math.sin(math.radians(40.0))),
-        "half rate": true / 2.0,
-        "divide by cosine": true / math.cos(math.radians(40.0)),
+        "all flow in heated tube": rise(VT),
+        "split by diameter": rise(VT * 12.0 / (12.0 + 6.00)),
+        "split by area": rise(VT * 4.0 / 5.0),
+        "split by diameter cubed": rise(VT * 8.0 / 9.0),
+        "equal split": rise(VT / 2.0),
     }
     for name, value in traps.items():
-        print(f"{name}: {value / 1e6:.6f} -> {three_sig(value / 1e6)}")
+        print(f"{name}: {value:.6f} -> {three_sig(value)}")
 
-    assert three_sig(true / 1e6) == 3.95
-    assert three_sig(chain["rate"] / 1e6) == 3.95
-    assert three_sig(traps["wall thickness as path"] / 1e6) == 6.72
+    assert abs(qa - 1.60e-4) < 1e-12
+    assert three_sig(true) == 1.20
+    assert three_sig(chain["dt"]) == 1.20
+    assert three_sig(traps["split by area"]) == 1.41
     print("ok")
 
 

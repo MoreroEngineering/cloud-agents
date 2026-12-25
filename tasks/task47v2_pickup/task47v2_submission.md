@@ -1,16 +1,16 @@
-# Task 47 slot (v2 pickup), picture task: particles leaving a slanted bore
+# Task 47 slot (v2 pickup), picture task: temperature rise in a heated tube with a bypass
 
 Picture: `task47v2_diagram.png` (made by `make_diagram.py`). Check script: `verify_task47v2.py`.
 
 ## Subdomain
 
-Nuclear Engineering. The answer is a particle exit rate through a shield bore.
+Nuclear Engineering. The picture is a heated coolant tube with a bypass, and the answer is a coolant temperature rise.
 
 ## Prompt
 
-The picture shows a shield wall with a slanted bore. A point source sits on the bore axis at the inner face. Its activity is $4.80\ \text{GBq}$. The source emits particles isotropically. The wall absorbs every particle that reaches it. There is no scatter, and the bore is empty. How many particles leave the wall each second through the opening on the outer face?
+The picture shows a heated tube and a bypass tube between the same two headers. The inlet volume flow is $1.70 \times 10^{-4}\ \text{m}^{3}\,\text{s}^{-1}$. The fluid density is $998\ \text{kg}\,\text{m}^{-3}$ and the specific heat is $4180\ \text{J}\,\text{kg}^{-1}\,\text{K}^{-1}$. The heater adds $800\ \text{W}$ to the fluid in the heated tube. The bypass tube has no heater. Both tubes have the same length, the same pressure drop, and the same fluid. The flow in both tubes is laminar. What is the temperature rise of the fluid that leaves the heated tube?
 
-The answer should be expressed in $10^{6}\ \text{s}^{-1}$. Report your final answer as a 3 significant figure number without units. Any intermediate calculations should be carried out to 6 significant figures. All unstated fundamental physical constants should be used to 4 significant figures.
+The answer should be expressed in $\text{K}$. Report your final answer as a 3 significant figure number without units. Any intermediate calculations should be carried out to 6 significant figures. All unstated fundamental physical constants should be used to 4 significant figures.
 
 ## Answer type
 
@@ -19,72 +19,64 @@ Decimal.
 ## Final Answer field
 
 ```
-$3.95$
+$1.20$
 ```
 
 ## Image description
 
-The picture is a section through a shield wall. A note says that the dimensions are in $\text{mm}$.
+The picture shows two tubes between two headers. A note says that the dimensions are in $\text{mm}$.
 
-The wall is a rectangle. The left side is labelled $\text{Inner face}$. The right side is labelled $\text{Outer face}$. A horizontal dimension under the wall gives the wall thickness as $160.0$. The extension lines of that dimension drop from the inner face and from the outer face.
+The lower rectangle is labelled $\text{Inlet header}$. An arrow inside that header points to the right. The label under the left end of the header reads $\text{Inlet}$.
 
-A bore runs through the wall from the inner face to the outer face. The label inside the bore reads $\text{Bore}$. The bore is straight, and its axis rises from left to right. A dashed line runs along that axis. The axis crosses the inner face and continues a short way past the outer face.
+The upper rectangle is labelled $\text{Outlet header}$. An arrow inside that header points to the right. The label above the right end of the header reads $\text{Outlet}$.
 
-A black dot sits on the inner face, on the bore axis. The label under the dot reads $\text{Source}$.
+The left tube runs from the inlet header up to the outlet header. The label to the left of that tube reads $\text{Heated tube}$. A sleeve sits on the middle of that tube. The label inside the sleeve reads $\text{Heater}$. A horizontal dimension under the heated tube gives its inside diameter as $12.0$. The extension lines of that dimension drop from the two sides of the heated tube.
 
-A second dashed line runs left from the source, square to the inner face. That line is the face normal. An arc joins the face normal and the bore axis, to the left of the inner face. The angle on that arc is $40.0^\circ$.
+The right tube runs from the inlet header up to the outlet header. The label to the right of that tube reads $\text{Bypass tube}$. A horizontal dimension under the bypass tube gives its inside diameter as $6.00$. The extension lines of that dimension drop from the two sides of the bypass tube.
 
-Outside the outer face, a dimension crosses the bore square to the bore axis. That dimension gives the bore diameter as $24.0$. The extension lines of that dimension run from the two sides of the outer opening, parallel to the bore axis.
-
-The source dot lies on the bore axis, in the plane of the inner face. The $40.0^\circ$ angle is the angle between the face normal and the bore axis. The $160.0$ dimension is the distance from the inner face to the outer face, square to both faces. The $24.0$ dimension is the bore diameter, square to the bore axis. The bore opens on the inner face and on the outer face. The wall fills the section above the bore and below the bore.
+Both tubes open into the inlet header and into the outlet header. The heated tube is the wider tube. The bypass tube is the narrower tube. The heater sleeve is on the heated tube only. The inlet flow enters the inlet header, splits into the two tubes, and leaves through the outlet header.
 
 ## Golden solution
 
-Step 1: The picture gives the wall thickness as $160.0\ \text{mm} = 0.160000\ \text{m}$.
+Step 1: The picture gives the heated-tube diameter as $d_A = 12.0\ \text{mm} = 0.0120000\ \text{m}$.
 
-Step 2: The bore axis is $40.0^\circ$ from the face normal, and $\cos 40.0^\circ = 0.766044$.
+Step 2: The bypass diameter is $d_B = 6.00\ \text{mm} = 0.00600000\ \text{m}$.
 
-Step 3: The path along the bore is $L = \frac{0.160000}{0.766044} = 0.208865\ \text{m}$.
+Step 3: For laminar flow in tubes with the same length and pressure drop, the volume flows follow $\frac{Q_A}{Q_B} = \left(\frac{d_A}{d_B}\right)^{4} = \left(\frac{0.0120000}{0.00600000}\right)^{4} = 16.0000$.
 
-Step 4: The bore diameter is $24.0\ \text{mm}$, so the radius is $R = 12.0000\ \text{mm} = 0.0120000\ \text{m}$.
+Step 4: The heated tube takes the fraction $\frac{16.0000}{17.0000} = 0.941176$ of the inlet flow.
 
-Step 5: The half-angle obeys $\frac{R}{L} = \frac{0.0120000}{0.208865} = 0.0574534$.
+Step 5: The inlet volume flow is $1.70000 \times 10^{-4}\ \text{m}^{3}\,\text{s}^{-1}$, so $Q_A = 1.70000 \times 10^{-4} \times 0.941176 = 1.60000 \times 10^{-4}\ \text{m}^{3}\,\text{s}^{-1}$.
 
-Step 6: So $\alpha = \arctan(0.0574534) = 0.0573903\ \text{rad}$.
+Step 6: The mass flow in the heated tube is $998.000 \times 1.60000 \times 10^{-4} = 0.159680\ \text{kg}\,\text{s}^{-1}$.
 
-Step 7: Half of that angle is $\frac{\alpha}{2} = 0.0286952\ \text{rad}$.
+Step 7: Then $\dot{m} c_p = 0.159680 \times 4180.00 = 667.462\ \text{W}\,\text{K}^{-1}$.
 
-Step 8: Then $\sin\left(\frac{\alpha}{2}\right) = 0.0286913$.
+Step 8: The temperature rise is $\frac{800.000}{667.462} = 1.19857\ \text{K}$.
 
-Step 9: The share of isotropic emissions that leave through the bore is $\sin^{2}\left(\frac{\alpha}{2}\right) = 8.23191 \times 10^{-4}$.
+Step 9: To 3 significant figures the answer is $1.20$.
 
-Step 10: The activity is $A = 4.80\ \text{GBq} = 4.80000 \times 10^{9}\ \text{s}^{-1}$.
-
-Step 11: The exit rate is $4.80000 \times 10^{9} \times 8.23191 \times 10^{-4} = 3.95132 \times 10^{6}\ \text{s}^{-1}$.
-
-Step 12: In the requested unit that is $3.95132$. To 3 significant figures the answer is $3.95$.
-
-Final Answer: $3.95$
+Final Answer: $1.20$
 
 ## Distractors
 
 ```
-$1.98$
-$2.78$
-$5.16$
-$6.72$
-$7.90$
+$1.13$
+$1.27$
+$1.41$
+$1.69$
+$2.26$
 ```
 
-- $1.98$: halves the exit rate.
-- $2.78$: uses $\frac{160.0}{\sin 40.0^\circ}$ as the path along the bore.
-- $5.16$: divides the exit rate by $\cos 40.0^\circ$.
-- $6.72$: uses the $160.0\ \text{mm}$ wall thickness as the path along the bore.
-- $7.90$: uses $1 - \cos\alpha$ and drops the factor $\frac{1}{2}$.
+- $1.13$: puts the whole inlet flow through the heated tube.
+- $1.27$: splits the flow by the cube of the diameter ratio.
+- $1.41$: splits the flow by the tube areas.
+- $1.69$: splits the flow by the diameters.
+- $2.26$: splits the inlet flow equally between the two tubes.
 
 ## Trap answer
 
-$6.72$
+$1.41$
 
 ## Error type
 
@@ -92,26 +84,26 @@ Reasoning error (image read correctly).
 
 ## Failure justification (draft until a platform block is picked)
 
-The mistake is in the step that sets the path along the bore. The response reads the $160.0\ \text{mm}$ thickness and the $24.0\ \text{mm}$ diameter, then uses $160.0\ \text{mm}$ as the path and reports $6.72$.
+The mistake is in the step that splits the flow. The response reads the $12.0\ \text{mm}$ and $6.00\ \text{mm}$ diameters, splits the flow by area, and reports $1.41$.
 
-The picture shows the bore at $40.0^\circ$ to the face normal. The path from the source to the outer face is longer than the wall thickness. A longer path makes the exit cone narrower.
+The prompt says the flow is laminar and the two tubes have the same pressure drop. In that case the wider tube takes a larger share than its area alone would give. The area split leaves too little flow in the heated tube.
 
-The exit rate from the slanted path is $3.95$ in the requested unit. Using the wall thickness makes the rate about $70\%$ high.
+The temperature rise with the laminar split is $1.20\ \text{K}$. The area split makes the rise about $18\%$ high.
 
 ## Fairness check
 
-The prompt states a point source, isotropic emission, an empty bore, and absorption in the wall. The picture gives the wall thickness, the bore diameter, and the $40.0^\circ$ angle, each with its own dimension and reference line. A reader who uses the wall thickness as the path gets $6.72$. A reader who takes the path along the slanted bore reaches $3.95$ by hand. The two values differ by more than $2\%$.
+The prompt states the inlet flow, the density, the specific heat, the heater power, laminar flow, and the same length and pressure drop. The picture shows which tube is heated and gives both diameters. A reader who splits the flow by area gets $1.41$. A reader who uses the laminar tube law reaches $1.20$ by hand. The two values differ by more than $2\%$.
 
-The figure is a plain section. The angle arc sits on the face normal and the bore axis, and no dimension crosses another mark.
+The figure is a plain header-and-tube drawing. Both diameters are written as numbers, and the heater is marked on one tube only.
 
 ## Why this does not repeat the registry
 
-The tilted-detector prompt was solved by a blind hand solver. Its diagram also left the angle arc and the normal unclear. That package is withdrawn.
+The slanted-bore prompt was solved by a blind hand solver. That package is withdrawn, and so are the stepped-hole and tilted-detector prompts. Those three were point-source solid-angle problems.
 
-This item asks for the exit rate through a slanted bore. The miss is using the wall thickness as the path, not a one-step cosine on a detector face, not a stepped collimator, and not a disk-source fluence.
+This item asks for a temperature rise after a laminar flow split. The miss is splitting the flow by area, not a solid angle, not a stability check, and not a saturation timing.
 
 ## Notes (not for the form)
 
-- Blind solver 2 answered the tilted-detector prompt with $1.02$. Blind solver 1 answered $1.25$ on an ambiguous diagram. That prompt is replaced.
-- `verify_task47v2.py` checks the slanted path and the 3 significant figure values.
-- The new prompt still needs a fresh blind solver check.
+- The blind solver answered the slanted-bore prompt with $3.95$. That prompt is dead.
+- `verify_task47v2.py` checks the laminar split and the 3 significant figure values.
+- No clean solver CLI is installed on this VM, so this prompt still needs the external blind check.
