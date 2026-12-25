@@ -1,16 +1,16 @@
-# Task 47 slot (v2 pickup), picture task: wall pressure above a channel ramp
+# Task 47 slot (v2 pickup), picture task: steady output of a feedback loop
 
 Picture: `task47v2_diagram.png` (made by `make_diagram.py`). Check script: `verify_task47v2.py`.
 
 ## Subdomain
 
-Aerospace Engineering. The answer is the air pressure on the upper wall of a supersonic channel.
+Control Systems. The answer is the steady plant output of a feedback loop.
 
 ## Prompt
 
-The picture shows a ramp in a straight channel. Air flows from the left at Mach $2.50$. The freestream pressure is $80.0\ \text{kPa}$. The ratio of specific heats is $1.40$. The flow is steady. What is the air pressure on the upper wall at station $\text{P}$?
+The picture shows a feedback loop. The reference is $1.50$. The loop has been running for a long time. What is the steady value of the plant output $y$?
 
-The answer should be expressed in $\text{kPa}$. Report your final answer as a 3 significant figure number without units. Any intermediate calculations should be carried out to 6 significant figures. All unstated fundamental physical constants should be used to 4 significant figures.
+The answer should be expressed as a pure number. Report your final answer as a 3 significant figure number without units. Any intermediate calculations should be carried out to 6 significant figures. All unstated fundamental physical constants should be used to 4 significant figures.
 
 ## Answer type
 
@@ -19,100 +19,60 @@ Decimal.
 ## Final Answer field
 
 ```
-$258$
+$3.00$
 ```
 
 ## Image description
 
-The picture is a side view of a straight channel with a ramp on the lower wall. A note says that the dimensions are in $\text{mm}$.
+The picture shows a feedback loop drawn from left to right. The reference value $1.50$ is written at the left. An arrow runs from that value to a summing junction. The label on that arrow is $r$.
 
-Air enters from the left. A flow arrow in the inlet points to the right. The label above the arrow reads Flow.
+The summing junction is a circle. A plus sign is drawn on the left side of the circle, next to the reference arrow. A second plus sign is drawn on the lower side of the circle, next to the feedback arrow. An arrow leaves the right side of the circle. The label on that arrow is $e$.
 
-The upper wall is straight and horizontal. It runs from the inlet to the right end of the channel. The lower wall is straight and horizontal in the inlet, then rises on a ramp, then runs straight and horizontal again.
+The arrow labeled $e$ enters a block. The block is labeled $\frac{1}{s}$. An arrow leaves the right side of that block. The label on that arrow is $x$.
 
-The ramp starts at a corner on the lower wall. A horizontal reference line leaves that corner, and an arc between the reference line and the ramp gives the ramp angle as $10.0^\circ$.
+The arrow labeled $x$ enters a block. The block is labeled $2.00$. An arrow leaves the right side of that block. The label on that arrow is $y$. The arrow labeled $y$ ends at a dot on the right.
 
-A vertical dimension at the ramp corner gives the inlet height from the lower wall to the upper wall as $80.0\ \text{mm}$.
+A line leaves the arrow labeled $y$ and runs downward. That line turns left and enters a block. The block is labeled $-0.500$. An arrow leaves the left side of that block and runs left. The arrow then turns upward and enters the lower side of the summing junction. The plus sign on the lower side of the circle sits next to that upward arrow.
 
-Station $\text{P}$ is marked on the upper wall. A tick and a dot mark the station. A horizontal dimension above the upper wall runs from the ramp corner to station $\text{P}$ and gives that distance as $180\ \text{mm}$.
-
-A horizontal dimension under the ramp gives the horizontal run of the ramp as $240\ \text{mm}$. The ramp ends at that run, and the lower wall is horizontal after the ramp.
-
-The inlet height is measured at the ramp corner. Station $\text{P}$ lies on the upper wall, downstream of the ramp corner and above the ramp. The ramp run of $240\ \text{mm}$ ends before the right end of the channel. The upper wall continues past station $\text{P}$ to the right end of the channel.
-
-The lower wall upstream of the ramp is horizontal. The upper wall is horizontal over the whole channel. The flow arrow sits in the inlet, upstream of the ramp corner. The $180\ \text{mm}$ dimension is measured along the channel from the ramp corner to station $\text{P}$.
+The integrator block sits between the summing junction and the block labeled $2.00$. The feedback block labeled $-0.500$ sits on the lower path. The output $y$ is the signal on the right-hand arrow. The signal $x$ is the signal between the integrator block and the block labeled $2.00$.
 
 ## Golden solution
 
-Step 1: The ramp angle is $10.0000^\circ$, the inlet height is $80.0000\ \text{mm}$, and station $\text{P}$ is $180.000\ \text{mm}$ downstream of the ramp corner.
+Step 1: The reference entering the summing junction is $1.50000$.
 
-Step 2: At Mach $2.50000$ and a deflection of $10.0000^\circ$, the weak wave angle is $31.8506^\circ$.
+Step 2: The feedback block multiplies $y$ by $-0.500000$, so the feedback signal is $-0.500000\, y$.
 
-Step 3: At that wave angle the shock relation returns a deflection of $10.0000^\circ$.
+Step 3: Both inputs of the summing junction are marked plus, so the junction output is $1.50000 - 0.500000\, y$.
 
-Step 4: The upstream normal Mach number is $2.50000 \times \sin 31.8506^\circ = 1.31927$.
+Step 4: After a long time the integrator input is zero, so $1.50000 - 0.500000\, y = 0$.
 
-Step 5: The square of that normal Mach number is $1.31927^{2} = 1.74047$.
+Step 5: Then $0.500000\, y = 1.50000$.
 
-Step 6: The pressure ratio across the first wave is $1 + 1.16667 \times (1.74047 - 1) = 1.86388$.
+Step 6: The steady plant output is $y = \frac{1.50000}{0.500000} = 3.00000$.
 
-Step 7: The pressure behind the first wave is $80.0000 \times 1.86388 = 149.110\ \text{kPa}$.
+Step 7: To 3 significant figures the output is $3.00$.
 
-Step 8: The normal Mach number behind the first wave is $0.776353$.
-
-Step 9: The flow angle behind the first wave is $31.8506^\circ - 10.0000^\circ = 21.8506^\circ$.
-
-Step 10: The Mach number behind the first wave is $\frac{0.776353}{\sin 21.8506^\circ} = 2.08592$.
-
-Step 11: At Mach $2.08592$ the returning wave turns the flow by $10.0000^\circ$, and the weak wave angle is $37.6827^\circ$.
-
-Step 12: At that wave angle the shock relation returns a deflection of $10.0000^\circ$.
-
-Step 13: The normal Mach number into the returning wave is $2.08592 \times \sin 37.6827^\circ = 1.27510$.
-
-Step 14: The square of that normal Mach number is $1.27510^{2} = 1.62588$.
-
-Step 15: The pressure ratio across the returning wave is $1 + 1.16667 \times (1.62588 - 1) = 1.73020$.
-
-Step 16: The pressure behind the returning wave is $149.110 \times 1.73020 = 257.990\ \text{kPa}$.
-
-Step 17: The first wave meets the upper wall at $\frac{80.0000}{\tan 31.8506^\circ} = 128.773\ \text{mm}$.
-
-Step 18: The returning wave leaves the upper wall at $37.6827^\circ - 10.0000^\circ = 27.6827^\circ$ to that wall.
-
-Step 19: The returning wave meets the ramp at $210.510\ \text{mm}$.
-
-Step 20: The Mach number behind the returning wave is $1.71967$.
-
-Step 21: The next wave angle on the ramp is $46.5013^\circ$.
-
-Step 22: That next wave returns to the upper wall at $251.201\ \text{mm}$.
-
-Step 23: Station $\text{P}$ is at $180.000\ \text{mm}$, after $128.773\ \text{mm}$ and before $251.201\ \text{mm}$, so the wall pressure there is $257.990\ \text{kPa}$.
-
-Step 24: To 3 significant figures the pressure is $258\ \text{kPa}$.
-
-Final Answer: $258$
+Final Answer: $3.00$
 
 ## Distractors
 
 ```
-$149$
-$133$
-$278$
-$425$
-$570$
+$1.50$
+$2.00$
+$4.50$
+$6.00$
+$7.50$
 ```
 
-- $149$: uses the pressure behind the first wave and stops there.
-- $133$: uses the linearized ramp pressure rise.
-- $278$: applies the first-wave pressure ratio a second time.
-- $425$: carries the wave train one step past station $\text{P}$.
-- $570$: uses a normal shock at Mach $2.50$.
+- $1.50$: sets the plant output equal to the reference and leaves out the feedback gain.
+- $2.00$: reports the plant gain as the output.
+- $4.50$: uses a feedback gain of $0.333$ in place of $0.500$.
+- $6.00$: uses a feedback gain of $0.250$ in place of $0.500$.
+- $7.50$: multiplies the reference by the plant gain and leaves out the feedback gain.
 
 ## Trap answer
 
-$149$
+$1.50$
 
 ## Error type
 
@@ -120,29 +80,30 @@ Reasoning error (image read correctly).
 
 ## Failure justification (draft until a platform block is picked)
 
-The mistake is at station $\text{P}$. The response computes the pressure behind the ramp wave, gets $149\ \text{kPa}$, and reports that pressure on the upper wall.
+The mistake is at the summing junction. The response treats the loop as ordinary unity negative feedback and reports the plant output as $1.50$.
 
-The first wave meets the upper wall at $128.8\ \text{mm}$. Station $\text{P}$ is at $180\ \text{mm}$, so the returning wave has already crossed the channel. The wall pressure at $\text{P}$ is $258\ \text{kPa}$.
+The feedback block is labeled $-0.500$, and both summing-junction inputs are marked plus. The steady junction output is $1.50 - 0.500\, y$. Setting that input to zero gives $y = 3.00$.
 
-Stopping after the first wave leaves out the second pressure rise. The reported pressure is well below the wall pressure at $\text{P}$.
+Leaving out the feedback gain makes the output equal to the reference. The reported value is half the steady plant output.
 
 ## Fairness check
 
-The picture gives the ramp angle, the inlet height, the ramp run, and the station. The prompt gives the Mach number, the freestream pressure, and the ratio of specific heats. A reader who stops after the first wave gets $149\ \text{kPa}$. A reader who follows the returning wave to station $\text{P}$ gets $258\ \text{kPa}$. The two values differ by more than $2\%$.
+The picture gives the reference, both summing-junction signs, the integrator, the plant gain, and the feedback gain. The prompt asks for the steady plant output. A reader who sets the output equal to the reference gets $1.50$. A reader who uses the drawn signs and the feedback gain gets $3.00$. The two values differ by more than $2\%$.
 
-The first wave meets the upper wall at $128.773\ \text{mm}$. The next wave returns to the upper wall at $251.201\ \text{mm}$. Station $\text{P}$ lies between those two places. A direct evaluation of the same wave angles gives $257.990\ \text{kPa}$.
+A time step of the same loop, started from rest, settles to $3.00000$. A small kick away from that output decays back to $3.00000$. The loop is stable.
 
-The figure is a plain channel section. Each dimension is tied to the feature it measures.
+The figure is a plain block diagram. Each gain and each sign is written next to the block or junction it belongs to.
 
 ## Why this does not repeat the registry
 
-The lung-mixing prompt is withdrawn. The prompt listed the content constants and the saturation table, and the blind solver used the textbook mixing formula at once.
+The ramp-channel prompt is withdrawn. Both blind solvers treated it as the standard shock-reflection example and solved $258$ on the first try.
 
-This item asks for the upper-wall pressure above a ramp. The miss is stopping after the first wave, when the station sits behind the returning wave. It is not a content mix, not a shield path, and not a lumped wave model.
+This item asks for the steady output of a feedback loop. The miss is using the textbook unity-feedback diagram in place of the signs and the feedback gain drawn in the picture. It is not a shock reflection, not a content mix, and not a lumped wave model.
 
 ## Notes (not for the form)
 
-- Hand check: first wave angle $31.8506^\circ$, pressure $149.110\ \text{kPa}$, returning wave angle $37.6827^\circ$, wall pressure $257.990\ \text{kPa}$, which rounds to $258$.
-- Station window: $128.773\ \text{mm}$ to $251.201\ \text{mm}$. Station $\text{P}$ is at $180\ \text{mm}$.
-- `verify_task47v2.py` repeats the rounded chain and a direct evaluation.
-- No local blind solver is installed in this workspace. This prompt still needs the external blind check.
+- Hand check: steady junction input $1.50 - 0.500\, y = 0$, so $y = 3.00$.
+- Unity negative-feedback trap: $y = 1.50$.
+- `verify_task47v2.py` settles the loop to $3.00000$ and checks that a kick decays.
+- The prompt does not restate the summing-junction signs or the feedback gain. Those are only in the picture.
+- This prompt still needs the external blind vision check.
